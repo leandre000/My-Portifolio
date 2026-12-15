@@ -12,7 +12,6 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Local env files
-.env.local
 .env.development.local
 .env.test.local
 .env.production.local
@@ -22,7 +21,6 @@ pnpm-debug.log*
 Thumbs.db
 
 # Editor folders
-.vscode/
 .idea/
 
 # Optional: skip lock files if not needed
@@ -30,3 +28,4 @@ Thumbs.db
 # yarn.lock
 # pnpm-lock.yaml
 .vercel
+config.bat
