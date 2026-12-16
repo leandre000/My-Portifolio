@@ -27,3 +27,11 @@ export const experience: ExperienceRole[] = [
     summary: "Built mobile features for event ticketing and real-time booking.",
   },
 ]
+
+const coveredYears = new Set<number>()
+for (const { period } of experience) {
+  const [first, last = first] = period.match(/\d{4}/g)?.map(Number) ?? []
+  if (first === undefined) continue
+  for (let year = first; year <= last; year++) coveredYears.add(year)
+}
+export const experienceYears = coveredYears.size

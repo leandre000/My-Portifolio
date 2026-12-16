@@ -6,7 +6,9 @@ const formatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Africa/Kigali", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
 })
 
-export function StatusStrip({ stats }: { stats: readonly { label: string; value: number }[] }) {
+type Stat = { label: string; value: number; suffix?: string }
+
+export function StatusStrip({ stats }: { stats: readonly Stat[] }) {
   const [time, setTime] = useState("")
   const [count, setCount] = useState<number[] | null>(null)
   const numbers = useRef<HTMLDListElement>(null)
@@ -30,6 +32,7 @@ export function StatusStrip({ stats }: { stats: readonly { label: string; value:
         setCount(stats.map(({ value }) => Math.round(value * (1 - Math.pow(1 - progress, 3)))))
         if (progress < 1) frame = requestAnimationFrame(animate)
       }
+      setCount(stats.map(() => 0))
       frame = requestAnimationFrame(animate)
     }, { threshold: 0.35 })
     observer.observe(numbers.current)
@@ -47,10 +50,11 @@ export function StatusStrip({ stats }: { stats: readonly { label: string; value:
         </p>
       </div>
       <dl ref={numbers} className="grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-line bg-line sm:grid-cols-4 mt-5">
-        {stats.map(({ label, value }, index) => <div key={label} className="flex flex-col-reverse bg-surface px-4 py-5 sm:px-6">
+        {stats.map(({ label, value, suffix = "" }, index) => <div key={label} className="flex flex-col-reverse bg-surface px-4 py-5 sm:px-6">
           <dt className="mt-2 font-mono text-xs text-mute">{label}</dt>
           <dd className="text-3xl font-semibold tabular-nums tracking-tight sm:text-4xl">
-            <span aria-hidden>{count?.[index] ?? value}</span><span className="sr-only">{value}</span>
+            <span aria-hidden>{String(count?.[index] ?? value) + ((count?.[index] ?? value) === value ? suffix : "")}</span>
+            <span className="sr-only">{String(value) + suffix}</span>
           </dd>
         </div>)}
       </dl>

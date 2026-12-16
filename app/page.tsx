@@ -9,20 +9,14 @@ import { Certifications, Education, References, Services, Testimonials } from "@
 import { ProjectIndex } from "@/components/project-index"
 import { ProjectArchive } from "@/components/project-archive"
 import { designProjects, projectIndexItems, projects } from "@/data/projects"
-import { experience } from "@/data/experience"
+import { experienceYears } from "@/data/experience"
 import { skillGroups } from "@/data/skills"
 import { faqJsonLd } from "@/data/faq"
-
-const years = new Set<number>()
-for (const item of experience) {
-  const bounds = item.period.match(/\d{4}/g)?.map(Number) ?? []
-  if (bounds.length) for (let year = bounds[0]; year <= (bounds[1] ?? bounds[0]); year++) years.add(year)
-}
 
 const stats = [
   { label: "Case studies", value: projects.length },
   { label: "Live products", value: projects.filter(item => item.status === "Live" && item.liveUrl).length },
-  { label: "Years covered", value: years.size },
+  { label: "Years covered", value: experienceYears, suffix: "+" },
   { label: "Listed skills", value: new Set(skillGroups.flatMap(group => group.items)).size },
 ]
 
