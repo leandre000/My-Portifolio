@@ -1,4 +1,5 @@
 import { ProjectMedia } from "@/components/project-media"
+import { MotionScene } from "@/components/motion-scene"
 import { ProjectFrame } from "@/components/project-frame"
 import { ProjectDetails, ProjectBadge } from "@/components/project-details"
 import { ProjectGallery } from "@/components/project-gallery"
@@ -33,7 +34,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const shots = [...project.screenshots, project.mobileHero].filter((shot): shot is Shot => !!shot?.src)
     .filter((shot, index, all) => all.findIndex(candidate => candidate.src === shot.src) === index)
 
-  return <article>
+  return <MotionScene><article>
     <div className="site-shell pt-8 sm:pt-12">
       <Link href="/work" prefetch={false} className="action-pill !px-0 text-mute hover:text-brand"><ArrowLeft size={16} aria-hidden /> All projects</Link>
       <div className="mt-4 flex flex-wrap items-center gap-3"><ProjectBadge status={project.status} /><p className="font-mono text-xs text-mute">{project.tags.join(" · ")}</p></div>
@@ -66,7 +67,7 @@ export default async function CaseStudyPage({ params }: Props) {
         {next.hero.src && <ProjectMedia slug={next.slug}><ProjectFrame shot={next.hero} title={next.title} framed={false} sizes="260px" /></ProjectMedia>}
       </Link>
     </div>
-  </article>
+  </article></MotionScene>
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {

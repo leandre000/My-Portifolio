@@ -1,9 +1,7 @@
 "use client"
 
 import { site } from "@/data/site"
-import { m, useReducedMotion } from "framer-motion"
 import { ArrowUp, Menu, Moon, Sun, X } from "lucide-react"
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
@@ -19,10 +17,10 @@ const links = [
 
 export function SiteHeader() {
   const path = usePathname()
-  const reduced = useReducedMotion()
   const { resolvedTheme, setTheme } = useTheme()
   const menu = useRef<HTMLDialogElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
+  const nav = useRef<HTMLElement>(null)
   const [section, setSection] = useState("home")
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -58,30 +56,49 @@ export function SiteHeader() {
 
   const active = path.startsWith("/work") ? "work" : path.startsWith("/design") ? "design" : path === "/" ? section : ""
   const shouldHide = hidden && !focused && !open
+  useEffect(() => {
+    const element = nav.current
+    if (!element) return
+    const selected = element.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!selected) {
+      element.removeAttribute("data-indicator")
+      return
+    }
+    const position = () => {
+      element.style.setProperty("--nav-highlight-x", selected.offsetLeft + "px")
+      element.style.setProperty("--nav-highlight-width", selected.offsetWidth + "px")
+      element.setAttribute("data-indicator", "")
+    }
+    position()
+    if (!("ResizeObserver" in window)) return
+    const observer = new ResizeObserver(position)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [active])
 
   return (
     <header className="sticky top-0 z-50 h-[80px] px-4 pt-3 sm:px-6">
-      <m.div initial={false} animate={{ y: shouldHide && !reduced ? -86 : 0, opacity: shouldHide ? 0 : 1, scale: compact && !reduced ? 0.975 : 1 }} transition={{ duration: 0.24 }}
+      <div data-hidden={shouldHide} data-compact={compact}
         className="nav-pill mx-auto flex max-w-[1120px] items-center justify-between gap-2 rounded-full border border-line px-2 py-1.5"
         onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
         style={{ pointerEvents: shouldHide ? "none" : undefined }}>
         <Link href="/" aria-label="Shema Leandre home" prefetch={false} className="flex min-h-11 min-w-11 items-center gap-2 rounded-full">
-          <Image src="/shema-leandre-avatar.webp" alt="" width={38} height={38} unoptimized className="rounded-full" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/shema-leandre-avatar.webp" alt="" width={38} height={38} decoding="async" className="rounded-full" />
           <span className="hidden text-sm font-semibold md:inline">Shema Leandre</span>
         </Link>
-        <nav aria-label="Primary" className="hidden gap-1 md:flex">
+        <nav ref={nav} aria-label="Primary" className="nav-links relative isolate hidden gap-1 md:flex">
           {links.map(link => <Link key={link.id} href={link.href} prefetch={false} aria-current={active === link.id ? "page" : undefined} className="relative isolate flex min-h-11 items-center rounded-full px-4 text-sm text-mute hover:text-ink aria-current:text-ink">
-            {active === link.id && <m.span layoutId={reduced ? undefined : "nav-active"} className="absolute inset-0 -z-10 rounded-full bg-surface" />}
             {link.label}
           </Link>)}
         </nav>
         <div className="flex shrink-0 items-center gap-1">
           <button type="button" aria-label="Toggle colour theme" className="icon-pill" onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}><Sun size={18} className="theme-sun" aria-hidden /><Moon size={18} className="theme-moon" aria-hidden /></button>
           <Link href="/cv" prefetch={false} className="action-pill !px-3 border border-line bg-surface text-sm">CV</Link>
-          <button type="button" aria-label="Go to top" className="icon-pill" onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" })}><ArrowUp size={18} aria-hidden /></button>
+          <button type="button" aria-label="Go to top" className="icon-pill" onClick={() => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}><ArrowUp size={18} aria-hidden /></button>
           <button ref={menuButton} type="button" className="icon-pill md:hidden" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded={open} onClick={() => { menu.current?.showModal(); setOpen(true) }}><Menu size={20} aria-hidden /></button>
         </div>
-      </m.div>
+      </div>
       <dialog id="mobile-menu" ref={menu} aria-label="Mobile menu" className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-6 text-ink md:hidden" onClose={() => setOpen(false)}>
         <div className="flex justify-between"><span className="self-center font-semibold">{site.name}</span><button type="button" autoFocus aria-label="Close menu" className="icon-pill border border-line" onClick={() => { menu.current?.close(); menuButton.current?.focus() }}><X size={20} aria-hidden /></button></div>
         <nav className="my-8 flex flex-col" aria-label="Mobile">

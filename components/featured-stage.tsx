@@ -2,7 +2,6 @@ import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { ProjectFrame } from "./project-frame"
 import { ProjectBadge, StackChips } from "./project-details"
-import { ProjectMedia } from "./project-media"
 import type { Project } from "@/data/projects"
 
 export type Featured = Pick<Project, "slug" | "title" | "tags" | "hero" | "mobileHero" | "role" | "status" | "stack" | "oneLiner" | "outcome">
@@ -15,13 +14,13 @@ function StageCard({ project }: { project: Featured }) {
       <p className="mt-3 text-sm font-medium text-brand">{project.role}</p>
       <p className="mt-3 max-w-sm text-sm leading-relaxed text-mute sm:text-base">{project.outcome ?? project.oneLiner}</p>
       {!!project.stack.length && <div className="mt-4"><StackChips stack={project.stack} /></div>}
-      <Link href={"/work/" + project.slug} prefetch={false} className="action-pill mt-4 border border-line hover:text-brand">Read case study <ArrowUpRight size={17} aria-hidden /></Link>
+      <a href={"/work/" + project.slug} className="action-pill mt-4 border border-line hover:text-brand">Read case study <ArrowUpRight size={17} aria-hidden /></a>
     </div>
-    <ProjectMedia slug={project.slug}>
+    <div style={{ viewTransitionName: "project-" + project.slug }}>
       <div className="stage-media">
-        <ProjectFrame shot={project.hero} mobile={project.mobileHero} title={project.title} sizes="(min-width: 1280px) 650px, (min-width: 1024px) 54vw, 92vw" />
+        <ProjectFrame staticFrame shot={project.hero} mobile={project.mobileHero} title={project.title} sizes="(min-width: 1280px) 650px, (min-width: 1024px) 54vw, 92vw" />
       </div>
-    </ProjectMedia>
+    </div>
   </article>
 }
 

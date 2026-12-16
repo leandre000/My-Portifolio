@@ -12,7 +12,7 @@ export function CommonQueries({ callUrl }: { callUrl?: string }) {
   const [active, setActive] = useState<number | null>(null)
   const buttons = useRef<Array<HTMLButtonElement | null>>([])
 
-  return <section className="site-shell section-space below-fold" aria-labelledby={id + "-heading"}>
+  return <section id="common-queries" className="site-shell section-space below-fold" aria-labelledby={id + "-heading"}>
     <h2 id={id + "-heading"} className="section-heading !mb-3">Common Queries</h2>
     <p className="mb-7 text-mute">Questions about how I work and what I offer, answered simply.</p>
     <div className="grid max-w-4xl gap-2.5">

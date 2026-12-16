@@ -10,7 +10,7 @@ export function ProjectArchive({ expanded = false }: { expanded?: boolean }) {
     </summary>
     <ul className="grid gap-4 border-t border-line py-5 sm:grid-cols-2 lg:grid-cols-3">
       {archiveProjects().map(item => <li key={item.title} className="overflow-hidden rounded-2xl border border-line bg-canvas p-3">
-        {item.hero && <ProjectFrame shot={item.hero} title={item.title} framed={false} sizes="(min-width: 1024px) 360px, 90vw" />}
+        {item.hero && <ProjectFrame staticFrame shot={item.hero} title={item.title} framed={false} sizes="(min-width: 1024px) 360px, 90vw" />}
         <h3 className="mt-2 font-semibold">{item.title}</h3>
         <p className="mt-1 text-sm text-mute">{item.summary}</p>
         <div className="mt-1 flex flex-wrap gap-1">

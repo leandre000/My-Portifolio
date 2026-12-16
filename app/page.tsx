@@ -1,12 +1,10 @@
-import { Capabilities } from "@/components/capabilities"
-import { ContactSection } from "@/components/contact-section"
-import { CommonQueries } from "@/components/common-queries"
+import { DeferredCapabilities, DeferredContact, DeferredProjectIndex, DeferredQueries } from "@/components/home-island"
+import { CapabilitiesFallback, ContactFallback, ProjectIndexFallback, QueriesFallback } from "@/components/home-fallback"
 import { ExperienceTimeline } from "@/components/experience-timeline"
 import { Hero } from "@/components/hero"
 import { SelectedWork } from "@/components/selected-work"
 import { StatusStrip } from "@/components/status-strip"
 import { Certifications, Education, References, Services, Testimonials } from "@/components/credentials"
-import { ProjectIndex } from "@/components/project-index"
 import { ProjectArchive } from "@/components/project-archive"
 import { designProjects, projectIndexItems, projects } from "@/data/projects"
 import { experienceYears } from "@/data/experience"
@@ -22,6 +20,7 @@ const stats = [
 
 export default function HomePage() {
   const callUrl = process.env.NEXT_PUBLIC_CAL_URL || undefined
+  const index = projectIndexItems()
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
     <Hero />
@@ -29,17 +28,17 @@ export default function HomePage() {
     <SelectedWork />
     <section id="project-index" className="site-shell section-space below-fold">
       <h2 className="section-heading">Project index</h2>
-      <ProjectIndex items={projectIndexItems()} />
+      <DeferredProjectIndex items={index} fallback={<ProjectIndexFallback items={index} />} />
       <ProjectArchive />
     </section>
-    <Capabilities />
+    <DeferredCapabilities fallback={<CapabilitiesFallback />} />
     <ExperienceTimeline />
     <Services />
-    <CommonQueries callUrl={callUrl} />
+    <DeferredQueries callUrl={callUrl} fallback={<QueriesFallback />} />
     <Education />
     <Certifications />
     <References />
     <Testimonials />
-    <ContactSection designTargets={designProjects()} />
+    <DeferredContact designTargets={designProjects()} fallback={<ContactFallback />} />
   </>
 }
