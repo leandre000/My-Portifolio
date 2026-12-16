@@ -5,6 +5,15 @@ const nextConfig = {
   experimental: {
     inlineCss: true,
   },
+  async headers() {
+    return ["/robots.txt", "/sitemap.xml"].map(source => ({
+      source,
+      headers: [
+        { key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" },
+        { key: "Vercel-CDN-Cache-Control", value: "max-age=86400, stale-while-revalidate=604800" },
+      ],
+    }))
+  },
   async redirects() {
     return [
       { source: "/about", destination: "/#experience", permanent: true },
