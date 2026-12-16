@@ -47,6 +47,5 @@ export default function HomePage() {
     <References />
     <Testimonials />
     <ContactSection designTargets={designProjects()} />
-    <CommonQueries callUrl={callUrl} />
   </>
 }

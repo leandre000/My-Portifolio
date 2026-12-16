@@ -2,7 +2,7 @@
 
 import { faq } from "@/data/faq"
 import { site } from "@/data/site"
-import { m, useReducedMotion } from "framer-motion"
+import { AnimatePresence, m, useReducedMotion } from "framer-motion"
 import { CalendarDays, Mail, Plus } from "lucide-react"
 import { useId, useRef, useState } from "react"
 
@@ -36,11 +36,14 @@ export function CommonQueries({ callUrl }: { callUrl?: string }) {
               <Plus size={21} aria-hidden className={"shrink-0 text-brand motion-safe:transition-transform " + (open ? "rotate-45" : "")} />
             </button>
           </h3>
-          <m.div id={panel} role="region" aria-labelledby={control} aria-hidden={!open} initial={false}
-            animate={{ height: open ? "auto" : 0 }} transition={{ duration: reduce ? 0 : 0.24, ease: "easeOut" }}
-            className="overflow-hidden">
-            <p className="max-w-prose px-4 pb-5 leading-relaxed text-mute sm:px-6">{answer}</p>
-          </m.div>
+          <div id={panel} role="region" aria-labelledby={control} aria-hidden={!open}>
+            <AnimatePresence initial={false}>
+              {open && <m.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }}
+                transition={{ duration: reduce ? 0 : 0.24, ease: "easeOut" }} className="overflow-hidden">
+                <p className="max-w-prose px-4 pb-5 leading-relaxed text-mute sm:px-6">{answer}</p>
+              </m.div>}
+            </AnimatePresence>
+          </div>
         </div>
       })}
     </div>
