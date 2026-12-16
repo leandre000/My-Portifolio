@@ -12,14 +12,11 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Local env files
-.env
-.env.*
 !.env.example
 *.pem
 *.key
 *.pfx
 *.p12
-.env.local
 .env.development.local
 .env.test.local
 .env.production.local
@@ -29,7 +26,6 @@ pnpm-debug.log*
 Thumbs.db
 
 # Editor folders
-.vscode/
 .idea/
 
 # Optional: skip lock files if not needed
@@ -43,3 +39,4 @@ Thumbs.db
 
 # Original Playwright screenshots
 /assets-src/
+config.bat
