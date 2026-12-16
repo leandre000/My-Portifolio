@@ -1,11 +1,13 @@
 "use client"
 
+import { SocialLinks } from "./social-links"
 import { Reveal } from "@/components/reveal"
 import { site } from "@/data/site"
 import { contactSubjects, type ContactSubject } from "@/lib/contact-fields"
 import { m, useReducedMotion } from "framer-motion"
-import { Check, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react"
-import { useEffect, useState } from "react"
+import { Check, Mail, MapPin, Phone } from "lucide-react"
+import { useSearchParams } from "next/navigation"
+import { Suspense, useEffect, useState } from "react"
 
 type Status = "idle" | "loading" | "success" | "error"
 
@@ -18,15 +20,6 @@ export function ContactSection() {
   const [website, setWebsite] = useState("")
   const [status, setStatus] = useState<Status>("idle")
   const [formError, setFormError] = useState("")
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    const preset = contactSubjects.find((value) => value === params.get("subject"))
-    if (preset) setSubject(preset)
-    if (params.get("intent") === "design") {
-      setMessage("I would like to request the design files and prototypes.")
-    }
-  }, [])
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -64,7 +57,8 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-16 border-t border-line">
+    <section id="contact" className="scroll-mt-16 border-t border-line below-fold">
+      <Suspense fallback={null}><ContactPreset onSubject={setSubject} onMessage={setMessage} /></Suspense>
       <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[minmax(0,1fr)_280px]">
         <Reveal>
           <div className="mb-8 flex items-baseline justify-between gap-4">
@@ -182,7 +176,7 @@ export function ContactSection() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <aside className="border border-line bg-surface p-5 text-sm">
+          <aside className="soft-panel p-5 text-sm">
             <ul className="grid gap-3">
               <li>
                 <a className="inline-flex min-h-11 items-center gap-3" href={`mailto:${site.email}`}>
@@ -201,26 +195,7 @@ export function ContactSection() {
                 {site.location}
               </li>
             </ul>
-            <div className="mt-4 flex gap-2">
-              <a
-                href={site.github}
-                aria-label="GitHub"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex h-11 w-11 items-center justify-center border border-line"
-              >
-                <Github strokeWidth={1.5} size={18} />
-              </a>
-              <a
-                href={site.linkedin}
-                aria-label="LinkedIn"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex h-11 w-11 items-center justify-center border border-line"
-              >
-                <Linkedin strokeWidth={1.5} size={18} />
-              </a>
-            </div>
+            <div className="mt-4"><SocialLinks /></div>
             <a href={site.cvPath} download className="mt-6 inline-flex h-11 items-center text-sm underline underline-offset-4">
               Download CV
             </a>
@@ -229,6 +204,18 @@ export function ContactSection() {
       </div>
     </section>
   )
+}
+
+function ContactPreset({ onSubject, onMessage }: { onSubject: (subject: ContactSubject) => void; onMessage: (message: string) => void }) {
+  const params = useSearchParams()
+  const subject = params.get("subject")
+  const intent = params.get("intent")
+  useEffect(() => {
+    const preset = contactSubjects.find(value => value === subject)
+    if (preset) onSubject(preset)
+    if (intent === "design") onMessage("I would like to request the design files and prototypes.")
+  }, [subject, intent, onSubject, onMessage])
+  return null
 }
 
 const inputClass =

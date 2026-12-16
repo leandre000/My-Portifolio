@@ -1,188 +1,73 @@
 import { ProjectMedia } from "@/components/project-media"
-import { Reveal } from "@/components/reveal"
-import { ShotFrame } from "@/components/shot-frame"
-import { getProject, projects, type Project } from "@/data/projects"
+import { ProjectFrame } from "@/components/project-frame"
+import { ProjectDetails, ProjectBadge } from "@/components/project-details"
+import { ProjectGallery } from "@/components/project-gallery"
+import { getProject, projects } from "@/data/projects"
 import type { Metadata } from "next"
+import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import type { ReactNode } from "react"
 
 type Props = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }))
+  return projects.map(({ slug }) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params
-  const project = getProject(slug)
+  const project = getProject((await params).slug)
   if (!project) return { title: "Work" }
-  return {
-    title: project.title,
-    description: project.oneLiner,
-    alternates: { canonical: `/work/${project.slug}` },
+  const url = "/work/" + project.slug
+  return { title: project.title, description: project.oneLiner, alternates: { canonical: url },
     twitter: { card: "summary_large_image", title: project.title, description: project.oneLiner },
-    openGraph: {
-      title: project.title,
-      description: project.oneLiner,
-      url: `/work/${project.slug}`,
-    },
-  }
+    openGraph: { title: project.title, description: project.oneLiner, url } }
 }
 
 export default async function CaseStudyPage({ params }: Props) {
-  const { slug } = await params
+  const slug = (await params).slug
   const project = getProject(slug)
   if (!project) notFound()
-  return <CaseStudy project={project} />
-}
+  const next = projects[(projects.findIndex(item => item.slug === slug) + 1) % projects.length]
+  const shots = project.screenshots.filter(shot => shot.src)
 
-function CaseStudy({ project }: { project: Project }) {
-  const links = [
-    project.liveUrl ? { label: "Live", href: project.liveUrl } : null,
-    project.codeUrl ? { label: project.codeLabel ?? "Code", href: project.codeUrl } : null,
-  ].filter((link): link is { label: string; href: string } => Boolean(link))
+  return <article>
+    <div className="site-shell pt-8 sm:pt-12">
+      <Link href="/work" prefetch={false} className="action-pill !px-0 text-mute hover:text-brand"><ArrowLeft size={16} aria-hidden /> All projects</Link>
+      <div className="mt-4 flex flex-wrap items-center gap-3"><ProjectBadge status={project.status} /><p className="font-mono text-xs text-mute">{project.tags.join(" · ")}</p></div>
+      <h1 className="mt-4 text-[clamp(2.75rem,8vw,6.5rem)] font-semibold leading-none tracking-[-0.065em]">{project.title}</h1>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mute">{project.oneLiner}</p>
+    </div>
 
-  return (
-    <article className="mx-auto w-full max-w-[1080px] px-5 py-16 sm:px-8 md:py-20">
-      <Link href="/work" className="inline-flex h-11 items-center font-mono text-[12px] text-mute">
-        All work
-      </Link>
-      <p className="mt-8 font-mono text-[11px] tracking-[0.14em] text-mute">
-        {project.label ? `${project.label}  /  ` : ""}
-        {project.tags.join("  /  ")}
-      </p>
-      <h1 className="mt-3 max-w-3xl text-4xl font-medium tracking-tight md:text-6xl">{project.title}</h1>
-      <p className="mt-4 max-w-2xl text-lg leading-snug">{project.oneLiner}</p>
+    {project.hero.src && <div className="mx-auto mt-8 max-w-[1440px] px-4 sm:px-6">
+      <ProjectMedia slug={project.slug}><ProjectFrame shot={project.hero} mobile={project.mobileHero} title={project.title} priority framed={false} sizes="(min-width: 1440px) 1392px, 96vw" /></ProjectMedia>
+    </div>}
 
-      {project.hero.src && (
-        <div className="mt-10 max-w-4xl">
-          <ProjectMedia slug={project.slug}>
-            <ShotFrame src={project.hero.src} alt={project.hero.alt} priority />
-          </ProjectMedia>
-        </div>
-      )}
-
-      <div className="mt-12 border-t border-line pt-8">
-        <div className="max-w-2xl">
-          <Reveal>
-            <Section title="Overview">
-              <p>{project.overview}</p>
-            </Section>
-          </Reveal>
-
-          {project.problem && (
-            <Reveal>
-              <Section title="Problem">
-                <p>{project.problem}</p>
-              </Section>
-            </Reveal>
-          )}
-
-          {project.role && (
-            <Reveal>
-              <Section title="My role">
-                <p>{project.role}</p>
-              </Section>
-            </Reveal>
-          )}
-
-          {project.built.length > 0 && (
-            <Reveal>
-              <Section title="What I built">
-                <ul className="grid gap-2">
-                  {project.built.map((item) => (
-                    <li key={item} className="border-l border-line pl-4">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </Section>
-            </Reveal>
-          )}
-
-          {project.stack.length > 0 && project.stackConfirmed && (
-            <Reveal>
-              <Section title="Stack">
-                <ul className="flex flex-wrap gap-2">
-                  {project.stack.map((item) => (
-                    <li key={item} className="border border-line px-2.5 py-1 font-mono text-[13px]">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </Section>
-            </Reveal>
-          )}
-
-          {project.decisions && project.decisions.length > 0 && (
-            <Reveal>
-              <Section title="Decisions and trade-offs">
-                <ul className="grid gap-3">
-                  {project.decisions.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </Section>
-            </Reveal>
-          )}
-
-          {project.outcome && (
-            <Reveal>
-              <Section title="Outcome">
-                <p>{project.outcome}</p>
-              </Section>
-            </Reveal>
-          )}
-
-          {links.length > 0 && (
-            <Reveal>
-              <Section title="Links">
-                <ul className="flex flex-wrap gap-4 font-mono text-[13px]">
-                  {links.map((link) => (
-                    <li key={link.href}>
-                      <a href={link.href} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center text-brand underline underline-offset-4">
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </Section>
-            </Reveal>
-          )}
-
-          {project.video?.src && (
-            <Reveal>
-              <Section title="Demo">
-                <figure>
-                  <video controls preload="metadata" className="w-full border border-line" src={project.video.src} />
-                  <figcaption className="mt-2 text-mute">{project.video.caption}</figcaption>
-                </figure>
-              </Section>
-            </Reveal>
-          )}
-
-          {project.screenshots.some((shot) => shot.src) && (
-            <Reveal>
-              <Section title="Screenshots">
-                <div className="grid gap-4">
-                  {project.screenshots.filter((shot) => shot.src).map((shot) => (
-                    <ShotFrame key={shot.alt} src={shot.src} alt={shot.alt} />
-                  ))}
-                </div>
-              </Section>
-            </Reveal>
-          )}
-        </div>
+    <div className="site-shell grid gap-8 py-10 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12 lg:py-14">
+      <ProjectDetails project={project} />
+      <div className="min-w-0">
+        <Section title="Overview"><p>{project.overview}</p></Section>
+        {project.problem && <Section title="Problem"><p>{project.problem}</p></Section>}
+        {!!project.built.length && <Section title="What I built"><ul className="list-disc space-y-2 pl-5">{project.built.map(item => <li key={item}>{item}</li>)}</ul></Section>}
+        {!!project.decisions?.length && <Section title="Decisions"><ul className="list-disc space-y-2 pl-5">{project.decisions.map(item => <li key={item}>{item}</li>)}</ul></Section>}
+        {project.outcome && <Section title="Outcome"><p>{project.outcome}</p></Section>}
+        {project.video?.src && <Section title="Demo">
+          <video controls preload="metadata" src={project.video.src} className="w-full rounded-2xl" /><p className="mt-2 text-sm">{project.video.caption}</p>
+        </Section>}
+        <ProjectGallery title={project.title} shots={shots} />
       </div>
-    </article>
-  )
+    </div>
+    <div className="site-shell pb-14">
+      <Link prefetch={false} href={"/work/" + next.slug} className="soft-panel group grid items-center gap-4 p-5 hover:border-brand md:grid-cols-[1fr_260px] md:p-7">
+        <div><p className="text-sm text-mute">Next project</p><p className="mt-2 flex items-center gap-3 text-2xl font-semibold tracking-tight group-hover:text-brand">{next.title} <ArrowUpRight size={21} aria-hidden /></p></div>
+        {next.hero.src && <ProjectMedia slug={next.slug}><ProjectFrame shot={next.hero} title={next.title} framed={false} sizes="260px" /></ProjectMedia>}
+      </Link>
+    </div>
+  </article>
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="mb-10">
-      <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-mute">{title}</h2>
-      <div className="mt-3 text-sm leading-relaxed">{children}</div>
-    </section>
-  )
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return <section className="border-b border-line py-5 first:pt-0"><h2 className="mb-3 text-2xl font-semibold tracking-tight">{title}</h2>
+    <div className="max-w-prose leading-relaxed text-mute">{children}</div>
+  </section>
 }

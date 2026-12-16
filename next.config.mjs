@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 82] },
   experimental: {
     inlineCss: true,
   },

@@ -12,7 +12,9 @@ export const site = {
   location: "Kigali, Rwanda",
   availability: "Open to work",
   github: "https://github.com/leandre000",
-  linkedin: "https://www.linkedin.com/in/shema-leandre-122768454?",
+  linkedin: "https://www.linkedin.com/in/shema-leandre-122768454",
+  x: "https://x.com/shema_Leandre",
+  instagram: "https://www.instagram.com/leandre.rw",
   portrait: "/shema-leandre.webp",
   cvPath: "/Izere_Shema_Leandre_CV.pdf",
   now: "Software Engineer at Echo Sols Ltd",
@@ -43,5 +45,5 @@ export const personJsonLd = {
     "@type": "Organization",
     name: site.company,
   },
-  sameAs: [site.github, site.linkedin],
+  sameAs: [site.github, site.linkedin, site.x, site.instagram],
 }

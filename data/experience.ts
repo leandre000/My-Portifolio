@@ -27,8 +27,3 @@ export const experience: ExperienceRole[] = [
     summary: "Built mobile features for event ticketing and real-time booking.",
   },
 ]
-
-export const education = {
-  school: "Rwanda Coding Academy",
-  program: "Software Programming and Embedded Systems",
-}

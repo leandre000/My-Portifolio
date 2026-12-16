@@ -1,184 +1,93 @@
 "use client"
 
 import { site } from "@/data/site"
-import { cn } from "@/lib/utils"
 import { m, useReducedMotion } from "framer-motion"
-import { Menu, Moon, Sun, X } from "lucide-react"
+import { ArrowUp, Menu, Moon, Sun, X } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
 import { useEffect, useRef, useState } from "react"
+import { SocialLinks } from "./social-links"
 
 const links = [
-  { href: "/#work", label: "Work", id: "work" },
+  { href: "/", label: "Home", id: "home" },
+  { href: "/#work", label: "Projects", id: "work" },
   { href: "/design", label: "Design", id: "design" },
-  { href: "/#experience", label: "Experience", id: "experience" },
   { href: "/#contact", label: "Contact", id: "contact" },
 ]
 
 export function SiteHeader() {
-  const pathname = usePathname()
-  const reduce = useReducedMotion()
+  const path = usePathname()
+  const reduced = useReducedMotion()
   const { resolvedTheme, setTheme } = useTheme()
-  const [section, setSection] = useState<string | null>(null)
-  const [open, setOpen] = useState(false)
   const menu = useRef<HTMLDialogElement>(null)
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => setMounted(true), [])
-
-  useEffect(() => {
-    setOpen(false)
-  }, [pathname])
-
-  useEffect(() => {
-    const dialog = menu.current
-    if (open && !dialog?.open) dialog?.showModal()
-    if (!open && dialog?.open) dialog.close()
-
-    const desktop = window.matchMedia("(min-width: 768px)")
-    const closeOnDesktop = () => { if (desktop.matches) setOpen(false) }
-    desktop.addEventListener("change", closeOnDesktop)
-    return () => desktop.removeEventListener("change", closeOnDesktop)
-  }, [open])
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const [section, setSection] = useState("home")
+  const [open, setOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const [compact, setCompact] = useState(false)
+  const [focused, setFocused] = useState(false)
 
   useEffect(() => {
-    if (pathname !== "/") return
-
-    const nodes = ["work", "experience", "contact"]
-      .map((id) => document.getElementById(id))
-      .filter((node): node is HTMLElement => Boolean(node))
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible[0]) setSection(visible[0].target.id)
-      },
-      { rootMargin: "-35% 0px -50% 0px", threshold: 0 },
-    )
-
-    const start = () => nodes.forEach((node) => observer.observe(node))
-    if (window.location.hash || window.scrollY > 0) start()
-    else window.addEventListener("scroll", start, { once: true, passive: true })
-
-    return () => {
-      window.removeEventListener("scroll", start)
-      observer.disconnect()
+    let previous = scrollY
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const top = scrollY
+      setCompact(top > 48)
+      if (top < 100 || Math.abs(top - previous) >= 8) {
+        setHidden(top > 140 && top > previous)
+        previous = top
+      }
+      if (path === "/") {
+        const contact = document.getElementById("contact")
+        const work = document.getElementById("work")
+        setSection(contact && contact.getBoundingClientRect().top < innerHeight * 0.55 ? "contact" :
+          work && work.getBoundingClientRect().top < innerHeight * 0.55 ? "work" : "home")
+      }
     }
-  }, [pathname])
+    const scroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    const desktop = matchMedia("(min-width: 768px)")
+    const onResize = () => { if (desktop.matches) menu.current?.close() }
+    if (scrollY > 0) scroll()
+    window.addEventListener("scroll", scroll, { passive: true })
+    desktop.addEventListener("change", onResize)
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", scroll); desktop.removeEventListener("change", onResize) }
+  }, [path])
 
-  function active(id: string) {
-    if (id === "design") return pathname.startsWith("/design")
-    if (pathname.startsWith("/work") && id === "work") return true
-    if (pathname === "/") return section === id
-    return false
-  }
-
-  const dark = resolvedTheme === "dark"
+  const active = path.startsWith("/work") ? "work" : path.startsWith("/design") ? "design" : path === "/" ? section : ""
+  const shouldHide = hidden && !focused && !open
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-canvas theme-surface">
-      <div className="relative z-50 mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 bg-canvas px-5 sm:px-8">
-        <Link prefetch={false} href="/" className="inline-flex min-h-11 items-center text-sm font-semibold tracking-tight">
-          {site.name}
+    <header className="sticky top-0 z-50 h-[80px] px-4 pt-3 sm:px-6">
+      <m.div initial={false} animate={{ y: shouldHide && !reduced ? -86 : 0, opacity: shouldHide ? 0 : 1, scale: compact && !reduced ? 0.975 : 1 }} transition={{ duration: 0.24 }}
+        className="nav-pill mx-auto flex max-w-[1120px] items-center justify-between gap-2 rounded-full border border-line px-2 py-1.5"
+        onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
+        style={{ pointerEvents: shouldHide ? "none" : undefined }}>
+        <Link href="/" aria-label="Shema Leandre home" prefetch={false} className="flex min-h-11 min-w-11 items-center gap-2 rounded-full">
+          <Image src={site.portrait} alt="" width={38} height={38} unoptimized className="rounded-full" />
+          <span className="hidden text-sm font-semibold md:inline">Shema Leandre</span>
         </Link>
-
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-          {links.map((link) => {
-            const isActive = active(link.id)
-            return (
-              <Link
-                key={link.id}
-                prefetch={false}
-                href={link.href}
-                aria-current={isActive ? "true" : undefined}
-                className="relative inline-flex h-11 items-center px-3 text-sm text-mute hover:text-ink"
-              >
-                {link.label}
-                {isActive &&
-                  (reduce ? (
-                    <span className="absolute inset-x-3 bottom-2 h-px bg-brand" />
-                  ) : (
-                    <m.span
-                      layoutId="nav-underline"
-                      className="absolute inset-x-3 bottom-2 h-px bg-brand"
-                      transition={{ duration: 0.25, ease: "easeOut" }}
-                    />
-                  ))}
-              </Link>
-            )
-          })}
+        <nav aria-label="Primary" className="hidden gap-1 md:flex">
+          {links.map(link => <Link key={link.id} href={link.href} prefetch={false} aria-current={active === link.id ? "page" : undefined} className="relative isolate flex min-h-11 items-center rounded-full px-4 text-sm text-mute hover:text-ink aria-current:text-ink">
+            {active === link.id && <m.span layoutId={reduced ? undefined : "nav-active"} className="absolute inset-0 -z-10 rounded-full bg-surface" />}
+            {link.label}
+          </Link>)}
         </nav>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className="inline-flex h-11 w-11 items-center justify-center border border-line"
-            aria-label={mounted && dark ? "Switch to light theme" : "Switch to dark theme"}
-            onClick={() => setTheme(dark ? "light" : "dark")}
-          >
-            {mounted && dark ? <Sun strokeWidth={1.5} size={18} /> : <Moon strokeWidth={1.5} size={18} />}
-          </button>
-          <Link
-            prefetch={false}
-            href="/cv"
-            className="hidden h-11 items-center border border-line px-4 font-mono text-xs tracking-wide md:inline-flex"
-          >
-            CV
-          </Link>
-          <button
-            type="button"
-            className="inline-flex h-11 w-11 items-center justify-center border border-line md:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? <X strokeWidth={1.5} size={18} /> : <Menu strokeWidth={1.5} size={18} />}
-          </button>
+        <div className="flex shrink-0 items-center gap-1">
+          <button type="button" aria-label="Toggle colour theme" className="icon-pill" onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}><Sun size={18} className="theme-sun" aria-hidden /><Moon size={18} className="theme-moon" aria-hidden /></button>
+          <Link href="/cv" prefetch={false} className="action-pill !px-3 border border-line bg-surface text-sm">CV</Link>
+          <button type="button" aria-label="Go to top" className="icon-pill" onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" })}><ArrowUp size={18} aria-hidden /></button>
+          <button ref={menuButton} type="button" className="icon-pill md:hidden" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded={open} onClick={() => { menu.current?.showModal(); setOpen(true) }}><Menu size={20} aria-hidden /></button>
         </div>
-      </div>
-
-      <dialog
-        ref={menu}
-        id="mobile-menu"
-        aria-label="Mobile menu"
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-6 text-ink md:hidden"
-        onClose={() => setOpen(false)}
-      >
-        <div className="flex justify-end">
-          <button type="button" autoFocus aria-label="Close menu" onClick={() => setOpen(false)}
-            className="inline-flex size-11 items-center justify-center border border-line">
-            <X strokeWidth={1.5} size={18} aria-hidden />
-          </button>
-        </div>
-        {open && <nav aria-label="Mobile" className="mt-6 flex flex-col">
-          {links.map((link, index) => (
-            <m.div
-              key={link.id}
-              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: "easeOut", delay: 0.05 * index }}
-            >
-              <Link
-                prefetch={false}
-                href={link.href}
-                className={cn(
-                  "flex h-14 items-center border-b border-line text-2xl tracking-tight",
-                  active(link.id) ? "text-ink" : "text-mute",
-                )}
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </Link>
-            </m.div>
-          ))}
-          <Link prefetch={false} href="/cv" className="mt-8 inline-flex h-11 items-center font-mono text-sm" onClick={() => setOpen(false)}>
-            CV
-          </Link>
-        </nav>}
+      </m.div>
+      <dialog id="mobile-menu" ref={menu} aria-label="Mobile menu" className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-6 text-ink md:hidden" onClose={() => setOpen(false)}>
+        <div className="flex justify-between"><span className="self-center font-semibold">{site.name}</span><button type="button" autoFocus aria-label="Close menu" className="icon-pill border border-line" onClick={() => { menu.current?.close(); menuButton.current?.focus() }}><X size={20} aria-hidden /></button></div>
+        <nav className="my-8 flex flex-col" aria-label="Mobile">
+          {links.map(link => <Link href={link.href} key={link.id} prefetch={false} onClick={() => menu.current?.close()} className="flex min-h-14 items-center border-b border-line text-2xl" aria-current={active === link.id ? "page" : undefined}>{link.label}</Link>)}
+        </nav>
+        <SocialLinks />
       </dialog>
     </header>
   )

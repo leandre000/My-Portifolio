@@ -27,7 +27,10 @@ For initial testing, use `onboarding@resend.dev` as the sender and the email reg
 
 ## Update the portfolio
 
-- Add projects in `data/projects.ts`. Use a unique `slug`, set the matching filters, and assign `homeOrder` to feature a project. The first three entries get large cards.
+- Run `node scripts/capture.mjs` with Chrome installed to refresh public project captures. Set `CAPTURE_CHROME` to an alternate Chrome executable when needed. Pass project slugs to retry only those captures. Master PNGs stay in the ignored `assets-src/` folder. No account is required or used by the capture script.
+- Add verified certificates, references and testimonials to their typed files in `data/`. Set `NEXT_PUBLIC_CAL_URL` in Vercel if a scheduling link should appear.
+
+- Add projects in `data/projects.ts`. Use a unique `slug`, set the matching filters, and assign `homeOrder` to feature a project. The first four entries get large cards.
 - Add authentic media to `public/work/<slug>/`. Set `hero.src` and each `screenshots[].src` to its public path. Each image needs descriptive alt text. Update the demo path in the face recognition project when the clip is ready.
 - Keep short projects in `moreWork`. Check the destination before adding a public Live or Code link.
 - Add design exports to `public/design/` and update `data/design.ts` with their paths and tools.

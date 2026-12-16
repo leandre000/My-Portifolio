@@ -18,19 +18,19 @@ export function DesignGallery() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-8 md:py-20">
+    <div className="site-shell section-space">
       <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Interface design</h1>
       <p className="mt-4 max-w-xl leading-relaxed text-mute">
         Interfaces I have designed, from first sketch to shipped screen. Full files and prototypes available on request.
       </p>
-      <Link href="/?subject=Project&intent=design#contact" className="mt-6 inline-flex h-11 items-center bg-brand px-4 text-sm text-canvas">
+      <Link href="/?subject=Project&intent=design#contact" className="action-pill mt-6 bg-brand text-canvas">
         Request design files
       </Link>
 
       <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {designPieces.map((item, index) => (
           <li key={item.slug}>
-            <button type="button" className="block h-full w-full border border-line bg-surface text-left hover:border-brand"
+            <button type="button" className="soft-panel block h-full w-full overflow-hidden text-left hover:border-brand"
               onClick={() => { setActive(index); dialog.current?.showModal() }}>
               <Frame piece={item} />
               <span className="block p-5">
@@ -46,7 +46,7 @@ export function DesignGallery() {
       <dialog
         ref={dialog}
         aria-labelledby="design-preview-title"
-        className="m-auto max-h-[90dvh] w-[min(calc(100%-2rem),48rem)] overflow-y-auto border border-line bg-surface text-ink backdrop:bg-black/70"
+        className="m-auto max-h-[90dvh] w-[min(calc(100%-2rem),48rem)] overflow-y-auto rounded-[24px] border border-line bg-surface text-ink backdrop:bg-black/70"
         onKeyDown={(event) => {
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
             event.preventDefault()
@@ -82,15 +82,6 @@ export function DesignGallery() {
 const iconButton = "inline-flex size-11 items-center justify-center hover:text-brand"
 
 function Frame({ piece, large = false }: { piece: DesignPiece; large?: boolean }) {
-  if (!piece.image) {
-    return (
-      <div className="flex min-h-20 items-end border-b border-line bg-canvas p-5">
-        {/* TODO: add image */}
-        <p className="font-mono text-xs text-mute">Preview slot</p>
-      </div>
-    )
-  }
-
   return (
     <div className="relative aspect-[16/10] bg-canvas">
       <Image src={piece.image} alt={piece.title} fill className="object-contain" sizes={large ? "768px" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"} />

@@ -1,9 +1,15 @@
+import captured from "./captures.json"
+
 export const projectFilters = ["AI", "Full-stack", "Healthcare", "Embedded", "Design"] as const
 
 export type ProjectFilter = (typeof projectFilters)[number]
 
 export type Shot = {
   src: string | null
+  avif?: string
+  width?: number
+  height?: number
+  blur?: string
   alt: string
 }
 
@@ -15,6 +21,8 @@ export type Project = {
   tags: string[]
   /** Lower numbers appear first on the home page. Omit for projects that are not featured there. */
   homeOrder?: number
+  year?: number
+  status: "Live" | "Concept" | "Demo"
   liveUrl?: string
   codeUrl?: string
   codeLabel?: string
@@ -29,6 +37,7 @@ export type Project = {
   decisions?: string[]
   outcome?: string
   hero: Shot
+  mobileHero?: Shot
   screenshots: Shot[]
   video?: { src: string | null; caption: string }
 }
@@ -43,9 +52,10 @@ export type MoreWork = {
 const pending = (alt: string): Shot => ({ src: null, alt })
 const capture = (path: string, alt: string): Shot => ({ src: `/work/${path}`, alt })
 
-export const projects: Project[] = [
+const projectData: Project[] = [
   {
     slug: "guestroll",
+    status: "Live",
     title: "Guestroll",
     oneLiner:
       "A digital disposable camera for events. Guests scan a QR code, shoot from their browser, and every photo lands in one shared album.",
@@ -85,6 +95,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rizeup",
+    status: "Live",
     title: "RizeUp",
     oneLiner: "An AI confidence coach that turns social confidence into a daily habit.",
     filters: ["AI", "Full-stack"],
@@ -120,6 +131,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rcil",
+    status: "Live",
     title: "RCIL",
     oneLiner:
       "A platform for a university research programme, with an AI second reader that challenges a student's argument without writing it for them.",
@@ -157,6 +169,7 @@ export const projects: Project[] = [
   },
   {
     slug: "healthlink",
+    status: "Live",
     title: "HealthLink",
     oneLiner: "A healthcare coordination platform connecting patients, doctors and medical institutions.",
     filters: ["Healthcare", "Full-stack"],
@@ -185,6 +198,7 @@ export const projects: Project[] = [
   },
   {
     slug: "face-recognition",
+    status: "Demo",
     title: "Real-time face recognition",
     oneLiner: "Webcam-based face recognition using ArcFace and five-point facial alignment.",
     filters: ["AI", "Embedded"],
@@ -222,6 +236,7 @@ export const projects: Project[] = [
   },
   {
     slug: "r-seeds",
+    status: "Live",
     title: "R-Seeds",
     oneLiner:
       "A funding platform where Rwanda Coding Academy graduates showcase verified projects and receive support from donors worldwide.",
@@ -257,6 +272,7 @@ export const projects: Project[] = [
   },
   {
     slug: "telehealth",
+    status: "Demo",
     title: "TeleHealth",
     oneLiner:
       "An animated landing experience for a telemedicine concept.",
@@ -280,6 +296,7 @@ export const projects: Project[] = [
   },
   {
     slug: "the-eye",
+    status: "Concept",
     title: "THE EYE",
     oneLiner:
       "An architecture for detecting and responding to floods, fires, landslides, earthquakes and public-security threats.",
@@ -321,6 +338,33 @@ export const moreWork: MoreWork[] = [
   { title: "Android APK Builder", summary: "A tool for producing Android APKs.", liveUrl: "https://android-apk-builder.vercel.app/" },
   { title: "EduPlatform", summary: "Education platform.", liveUrl: "https://eduplatform-iota.vercel.app/", codeUrl: "https://github.com/leandre000/EduPlatform" },
 ]
+
+const captures = captured as Record<string, { desktop?: Shot; mobile?: Shot; gallery: Shot[] }>
+
+export const projects: Project[] = projectData.map(project => {
+  const media = captures[project.slug]
+  if (!media) return project
+  return {
+    ...project,
+    hero: media.desktop ?? project.hero,
+    mobileHero: media.mobile,
+    screenshots: media.gallery.length ? media.gallery : project.screenshots,
+  }
+})
+
+export function projectIndexItems() {
+  return projects.map(({ slug, title, tags, status, filters, year, stack, stackConfirmed, hero }) => ({
+    slug, title, tags, status, filters, year, stack: stackConfirmed ? stack : [], hero,
+  }))
+}
+
+export function archiveProjects() {
+  return moreWork.map(item => {
+    const slug = item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+    const media = captures[slug]
+    return { ...item, hero: media?.desktop ?? media?.mobile }
+  })
+}
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug)

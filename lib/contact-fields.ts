@@ -1,3 +1,3 @@
-export const contactSubjects = ["Job opportunity", "Project", "Collaboration", "Other"] as const
+export const contactSubjects = ["Job opportunity", "Project", "Collaboration", "References", "Other"] as const
 
 export type ContactSubject = (typeof contactSubjects)[number]

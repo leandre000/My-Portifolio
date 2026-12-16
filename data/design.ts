@@ -3,53 +3,36 @@ export type DesignPiece = {
   title: string
   problem: string
   tools: string[]
-  /** Public path once the file exists. Null until then. */
-  image: string | null
+  image: string
 }
 
-// TODO: replace each `image: null` with a real export, e.g. "/design/guestroll-join.png".
-// Do not drop in stock photos. Full files and prototypes stay off the site until requested.
 export const designPieces: DesignPiece[] = [
   {
-    slug: "guestroll-join",
-    title: "Guestroll, guest join",
-    problem: "A guest should reach the camera from a QR code without installing an app or creating an account.",
+    slug: "guestroll-walkthrough",
+    title: "Guestroll, event walkthrough",
+    problem: "Give hosts a clear picture of how guests join, take photos and share them after the event.",
     tools: ["User flows", "Interface design"],
-    image: null,
+    image: "/work/guestroll/desktop-section-1.webp",
   },
   {
-    slug: "guestroll-host",
-    title: "Guestroll, host album",
-    problem: "The host needs to open the album, remove photos and download originals without hunting through a camera roll.",
-    tools: ["Interface design", "Prototyping"],
-    image: null,
-  },
-  {
-    slug: "healthlink-booking",
-    title: "HealthLink, booking",
-    problem: "Patients and doctors need a clear path from sign-in to an appointment, separate from institution admin.",
+    slug: "healthlink-entry",
+    title: "HealthLink, portal entry",
+    problem: "Make sign-in and patient registration easy to find from the public portal.",
     tools: ["User flows", "Interface design"],
-    image: null,
+    image: "/work/healthlink/desktop-hero.webp",
   },
   {
     slug: "rizeup-practice",
     title: "RizeUp, daily practice",
-    problem: "A confidence exercise has to feel like a repeatable session, not a feed of advice.",
+    problem: "Explain how guided practice fits into a daily routine before someone signs up.",
     tools: ["Interface design", "Prototyping"],
-    image: null,
+    image: "/work/rizeup/desktop-section-1.webp",
   },
   {
     slug: "rcil-reader",
     title: "RCIL, second reader",
-    problem: "The student needs flags and questions on their own paragraph, not a rewritten paragraph.",
+    problem: "Show how feedback helps students examine a draft.",
     tools: ["Interface design", "User flows"],
-    image: null,
-  },
-  {
-    slug: "face-dashboard",
-    title: "Face recognition dashboard",
-    problem: "Someone watching the hardware needs a plain view of recognition events, not a decorative status page.",
-    tools: ["Interface design", "Design-to-code handoff"],
-    image: null,
+    image: "/work/rcil/desktop-section-1.webp",
   },
 ]

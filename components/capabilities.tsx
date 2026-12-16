@@ -11,7 +11,7 @@ export function Capabilities() {
   const group = skillGroups.find((item) => item.id === active) ?? skillGroups[0]
 
   return (
-    <section id="capabilities" className="scroll-mt-16 border-t border-line">
+    <section id="capabilities" className="scroll-mt-16 border-t border-line below-fold">
       <div className="mx-auto w-full max-w-[1200px] px-5 py-20 sm:px-8 md:py-28">
         <Reveal>
           <div className="mb-8 flex items-baseline justify-between gap-4">
@@ -76,7 +76,7 @@ export function Capabilities() {
           >
             <ul className="flex flex-wrap gap-2">
               {group.items.map((item) => (
-                <li key={item} className="border border-line px-2.5 py-1.5 font-mono text-[13px]">
+                <li key={item} className="rounded-full border border-line bg-surface px-2.5 py-1.5 font-mono text-[13px]">
                   {item}
                 </li>
               ))}
