@@ -19,7 +19,7 @@ export function ProjectFrame({ shot, mobile, title, priority = false, framed = t
       />
       {mobile?.src && <div className="mx-auto my-3 w-[min(82%,15rem)] overflow-hidden rounded-[19px] border-4 border-ink/80 bg-canvas sm:hidden">
         <Image src={mobile.src} alt={mobile.alt} width={mobile.width ?? 390} height={mobile.height ?? 844}
-          placeholder={mobile.blur ? "blur" : "empty"} blurDataURL={mobile.blur} sizes="(max-width: 639px) 240px, 1px"
+          placeholder={mobile.blur ? "blur" : "empty"} blurDataURL={mobile.blur} sizes="(max-width: 360px) 58vw, (max-width: 639px) 232px, 1px"
           className="h-auto w-full object-contain" />
       </div>}
     </div>

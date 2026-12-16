@@ -111,6 +111,12 @@ html:has(dialog[open]) {
 .status-dot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 14%, transparent); animation: status-pulse 2.1s ease-in-out infinite; }
 @keyframes status-pulse { 50% { box-shadow: 0 0 0 6px transparent; } }
 .below-fold { content-visibility: auto; contain-intrinsic-block-size: auto 430px; }
+@media (max-width: 1023px) {
+  .featured-stage .stage-card {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 640px;
+  }
+}
 #contact { contain-intrinsic-block-size: auto 1040px; }
 #project-index { contain-intrinsic-block-size: auto 850px; }
 .gallery-viewer img { max-height: 70dvh; }

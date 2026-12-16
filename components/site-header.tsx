@@ -66,7 +66,7 @@ export function SiteHeader() {
         onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
         style={{ pointerEvents: shouldHide ? "none" : undefined }}>
         <Link href="/" aria-label="Shema Leandre home" prefetch={false} className="flex min-h-11 min-w-11 items-center gap-2 rounded-full">
-          <Image src={site.portrait} alt="" width={38} height={38} unoptimized className="rounded-full" />
+          <Image src="/shema-leandre-avatar.webp" alt="" width={38} height={38} unoptimized className="rounded-full" />
           <span className="hidden text-sm font-semibold md:inline">Shema Leandre</span>
         </Link>
         <nav aria-label="Primary" className="hidden gap-1 md:flex">
