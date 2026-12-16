@@ -1,4 +1,6 @@
 import { contactSchema } from "@/lib/contact-schema"
+import { designProjects } from "@/data/projects"
+import { designPortfolio, designSubject } from "@/lib/contact-fields"
 import { allowContact } from "@/lib/rate-limit"
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
@@ -45,6 +47,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true })
   }
 
+  const { name, email, subject, message, project } = parsed.data
+  const design = subject === designSubject && project
+    ? [designPortfolio, ...designProjects()].find(item => item.slug === project)
+    : undefined
+  if (subject === designSubject && project && !design) {
+    return NextResponse.json({ error: "Choose a project from the design gallery." }, { status: 400 })
+  }
+
   const apiKey = process.env.RESEND_API_KEY
   const to = process.env.CONTACT_TO_EMAIL || "iamshemaleandre@gmail.com"
   const from = process.env.CONTACT_FROM_EMAIL
@@ -56,7 +66,6 @@ export async function POST(request: Request) {
     )
   }
 
-  const { name, email, subject, message } = parsed.data
   const safeName = escapeHtml(name)
   const safeEmail = escapeHtml(email)
   const safeSubject = escapeHtml(subject)
@@ -68,10 +77,11 @@ export async function POST(request: Request) {
       from,
       to,
       reply_to: email,
-      subject: `[Portfolio] ${subject} from ${name.replace(/[\r\n]+/g, " ")}`,
+      subject: `[Portfolio] ${subject}${design ? " · " + design.title : ""} from ${name.replace(/[\r\n]+/g, " ")}`,
       html: `<p><strong>Name</strong><br />${safeName}</p>
 <p><strong>Email</strong><br />${safeEmail}</p>
 <p><strong>Subject</strong><br />${safeSubject}</p>
+${design ? "<p><strong>Project</strong><br />" + escapeHtml(design.title) + "</p>" : ""}
 <p><strong>Message</strong><br />${safeMessage}</p>`,
     })
     if (!error) return NextResponse.json({ ok: true })

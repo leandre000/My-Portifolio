@@ -1,6 +1,7 @@
 "use client"
 
-import { designPieces, type DesignPiece } from "@/data/design"
+import { designPieces, designTypes, type DesignPiece } from "@/data/design"
+import { designPortfolio, designRequestHref } from "@/lib/contact-fields"
 import { m, useReducedMotion } from "framer-motion"
 import { ArrowLeft, ArrowRight, X } from "lucide-react"
 import Image from "next/image"
@@ -8,40 +9,64 @@ import Link from "next/link"
 import { useRef, useState } from "react"
 
 export function DesignGallery() {
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState(designPieces[0].slug)
+  const [groupBy, setGroupBy] = useState<"project" | "type">("project")
   const dialog = useRef<HTMLDialogElement>(null)
   const reduce = useReducedMotion()
-  const piece = designPieces[active]
+  const groups = groupBy === "type"
+    ? designTypes.map(type => ({ title: type, project: null, pieces: designPieces.filter(piece => piece.type === type) }))
+    : [...new Map(designPieces.map(piece => [piece.project.slug, piece.project])).values()].map(project => ({
+      title: project.title, project, pieces: designPieces.filter(piece => piece.project.slug === project.slug),
+    }))
+  const ordered = groups.flatMap(group => group.pieces)
+  const piece = ordered.find(item => item.slug === active) ?? ordered[0]
 
   function move(offset: number) {
-    setActive((index) => (index + offset + designPieces.length) % designPieces.length)
+    setActive(slug => {
+      const index = ordered.findIndex(item => item.slug === slug)
+      return ordered[(index + offset + ordered.length) % ordered.length].slug
+    })
   }
 
   return (
     <div className="site-shell section-space">
       <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Interface design</h1>
       <p className="mt-4 max-w-xl leading-relaxed text-mute">
-        Interfaces I have designed, from first sketch to shipped screen. Full files and prototypes available on request.
+        Interfaces I have designed from first sketch to shipped screen. Figma files and prototypes are shared on request.
       </p>
-      <Link href="/?subject=Project&intent=design#contact" className="action-pill mt-6 bg-brand text-canvas">
-        Request design files
+      <Link href={designRequestHref(designPortfolio.slug)} prefetch={false} className="action-pill mt-6 bg-brand text-canvas">
+        Request design links
       </Link>
 
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {designPieces.map((item, index) => (
+      <div role="group" aria-label="Group designs by" className="mt-10 flex flex-wrap gap-2">
+        {(["project", "type"] as const).map(group => <button type="button" key={group} aria-pressed={groupBy === group}
+          onClick={() => setGroupBy(group)} className="action-pill border border-line text-mute aria-pressed:border-brand aria-pressed:bg-surface aria-pressed:text-ink">
+          By {group}
+        </button>)}
+      </div>
+      {groups.filter(group => group.pieces.length).map(group => <section className="mt-8" key={group.title}>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-2xl font-semibold tracking-tight">{group.title}</h2>
+          {group.project && <Link href={designRequestHref(group.project.slug)} prefetch={false} className="action-pill border border-line text-brand">
+            Request design links <span className="sr-only">for {group.project.title}</span>
+          </Link>}
+        </div>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {group.pieces.map(item => (
           <li key={item.slug}>
             <button type="button" className="soft-panel block h-full w-full overflow-hidden text-left hover:border-brand"
-              onClick={() => { setActive(index); dialog.current?.showModal() }}>
+              onClick={() => { setActive(item.slug); dialog.current?.showModal() }}>
               <Frame piece={item} />
               <span className="block p-5">
                 <span className="block text-lg font-medium tracking-tight">{item.title}</span>
                 <span className="mt-2 block text-sm leading-relaxed text-mute">{item.problem}</span>
-                <span className="mt-4 block font-mono text-xs text-brand">{item.tools.join(" / ")}</span>
+                <span className="mt-4 block font-mono text-xs text-brand">{[item.type, ...item.tools].join(" / ")}</span>
               </span>
             </button>
           </li>
         ))}
-      </ul>
+        </ul>
+      </section>)}
 
       <dialog
         ref={dialog}
@@ -72,6 +97,9 @@ export function DesignGallery() {
             <h2 id="design-preview-title" className="text-2xl font-medium tracking-tight">{piece.title}</h2>
             <p className="mt-3 text-sm leading-relaxed text-mute">{piece.problem}</p>
             <p className="mt-4 font-mono text-xs text-brand">{piece.tools.join(" / ")}</p>
+            <Link href={designRequestHref(piece.project.slug)} prefetch={false} className="action-pill mt-4 border border-line text-brand">
+              Request design links <span className="sr-only">for {piece.project.title}</span>
+            </Link>
           </div>
         </m.div>
       </dialog>

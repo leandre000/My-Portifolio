@@ -2,7 +2,8 @@ import { ProjectMedia } from "@/components/project-media"
 import { ProjectFrame } from "@/components/project-frame"
 import { ProjectDetails, ProjectBadge } from "@/components/project-details"
 import { ProjectGallery } from "@/components/project-gallery"
-import { getProject, projects } from "@/data/projects"
+import { DesignRequest } from "@/components/design-request"
+import { getProject, projects, type Shot } from "@/data/projects"
 import type { Metadata } from "next"
 import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import Link from "next/link"
@@ -29,7 +30,8 @@ export default async function CaseStudyPage({ params }: Props) {
   const project = getProject(slug)
   if (!project) notFound()
   const next = projects[(projects.findIndex(item => item.slug === slug) + 1) % projects.length]
-  const shots = project.screenshots.filter(shot => shot.src)
+  const shots = [...project.screenshots, project.mobileHero].filter((shot): shot is Shot => !!shot?.src)
+    .filter((shot, index, all) => all.findIndex(candidate => candidate.src === shot.src) === index)
 
   return <article>
     <div className="site-shell pt-8 sm:pt-12">
@@ -40,7 +42,7 @@ export default async function CaseStudyPage({ params }: Props) {
     </div>
 
     {project.hero.src && <div className="mx-auto mt-8 max-w-[1440px] px-4 sm:px-6">
-      <ProjectMedia slug={project.slug}><ProjectFrame shot={project.hero} mobile={project.mobileHero} title={project.title} priority framed={false} sizes="(min-width: 1440px) 1392px, 96vw" /></ProjectMedia>
+      <ProjectMedia slug={project.slug}><ProjectFrame shot={project.hero} mobile={project.mobileHero} title={project.title} priority framed={project.hero.kind === "interface-preview"} sizes="(min-width: 1440px) 1392px, 96vw" /></ProjectMedia>
     </div>}
 
     <div className="site-shell grid gap-8 py-10 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12 lg:py-14">
@@ -48,12 +50,13 @@ export default async function CaseStudyPage({ params }: Props) {
       <div className="min-w-0">
         <Section title="Overview"><p>{project.overview}</p></Section>
         {project.problem && <Section title="Problem"><p>{project.problem}</p></Section>}
-        {!!project.built.length && <Section title="What I built"><ul className="list-disc space-y-2 pl-5">{project.built.map(item => <li key={item}>{item}</li>)}</ul></Section>}
-        {!!project.decisions?.length && <Section title="Decisions"><ul className="list-disc space-y-2 pl-5">{project.decisions.map(item => <li key={item}>{item}</li>)}</ul></Section>}
+        {!!project.built.length && <Section title={project.publicSurface ? "Public product surface" : "What I built"}><ul className="list-disc space-y-2 pl-5">{project.built.map(item => <li key={item}>{item}</li>)}</ul></Section>}
+        {!!project.decisions?.length && <Section title="Decisions and trade-offs"><ul className="list-disc space-y-2 pl-5">{project.decisions.map(item => <li key={item}>{item}</li>)}</ul></Section>}
         {project.outcome && <Section title="Outcome"><p>{project.outcome}</p></Section>}
         {project.video?.src && <Section title="Demo">
           <video controls preload="metadata" src={project.video.src} className="w-full rounded-2xl" /><p className="mt-2 text-sm">{project.video.caption}</p>
         </Section>}
+        {project.filters.includes("UI/UX") && <DesignRequest project={project.slug} />}
         <ProjectGallery title={project.title} shots={shots} />
       </div>
     </div>

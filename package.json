@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "autoprefixer": "^10.4.17",

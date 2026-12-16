@@ -45,5 +45,6 @@ export const personJsonLd = {
     "@type": "Organization",
     name: site.company,
   },
+  knowsAbout: ["Backend and API development", "Full-stack development", "AI engineering", "UI/UX design", "Embedded systems"],
   sameAs: [site.github, site.linkedin, site.x, site.instagram],
 }

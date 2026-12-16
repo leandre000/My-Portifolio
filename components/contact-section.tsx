@@ -3,7 +3,7 @@
 import { SocialLinks } from "./social-links"
 import { Reveal } from "@/components/reveal"
 import { site } from "@/data/site"
-import { contactSubjects, type ContactSubject } from "@/lib/contact-fields"
+import { contactSubjects, designPortfolio, designSubject, type ContactSubject } from "@/lib/contact-fields"
 import { m, useReducedMotion } from "framer-motion"
 import { Check, Mail, MapPin, Phone } from "lucide-react"
 import { useSearchParams } from "next/navigation"
@@ -11,7 +11,9 @@ import { Suspense, useEffect, useState } from "react"
 
 type Status = "idle" | "loading" | "success" | "error"
 
-export function ContactSection() {
+type DesignTarget = { slug: string; title: string }
+
+export function ContactSection({ designTargets }: { designTargets: DesignTarget[] }) {
   const reduce = useReducedMotion()
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
@@ -20,6 +22,9 @@ export function ContactSection() {
   const [website, setWebsite] = useState("")
   const [status, setStatus] = useState<Status>("idle")
   const [formError, setFormError] = useState("")
+  const [project, setProject] = useState("")
+  const design = subject === designSubject && (designTargets.find(item => item.slug === project)
+    ?? (project === designPortfolio.slug ? designPortfolio : undefined))
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -31,7 +36,7 @@ export function ContactSection() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, subject, message, website }),
+        body: JSON.stringify({ name, email, subject, message, website, project: design ? design.slug : undefined }),
       })
       const body = (await response.json().catch(() => null)) as { error?: string } | null
       if (!response.ok) {
@@ -52,13 +57,14 @@ export function ContactSection() {
     setSubject("Job opportunity")
     setMessage("")
     setWebsite("")
+    setProject("")
     setFormError("")
     setStatus("idle")
   }
 
   return (
     <section id="contact" className="scroll-mt-16 border-t border-line below-fold">
-      <Suspense fallback={null}><ContactPreset onSubject={setSubject} onMessage={setMessage} /></Suspense>
+      <Suspense fallback={null}><ContactPreset onSubject={setSubject} onProject={setProject} onMessage={setMessage} /></Suspense>
       <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[minmax(0,1fr)_280px]">
         <Reveal>
           <div className="mb-8 flex items-baseline justify-between gap-4">
@@ -143,6 +149,10 @@ export function ContactSection() {
                 </select>
               </Field>
 
+              {design && <Field label="Project" id="design-project">
+                <input id="design-project" name="project" readOnly value={design.title} className={inputClass} />
+              </Field>}
+
               <Field label="Message" id="message">
                 <textarea
                   id="message"
@@ -206,15 +216,20 @@ export function ContactSection() {
   )
 }
 
-function ContactPreset({ onSubject, onMessage }: { onSubject: (subject: ContactSubject) => void; onMessage: (message: string) => void }) {
+function ContactPreset({ onSubject, onProject, onMessage }: {
+  onSubject: (subject: ContactSubject) => void
+  onProject: (project: string) => void
+  onMessage: (message: string) => void
+}) {
   const params = useSearchParams()
   const subject = params.get("subject")
-  const intent = params.get("intent")
+  const project = params.get("project")
   useEffect(() => {
     const preset = contactSubjects.find(value => value === subject)
     if (preset) onSubject(preset)
-    if (intent === "design") onMessage("I would like to request the design files and prototypes.")
-  }, [subject, intent, onSubject, onMessage])
+    onProject(project ?? "")
+    if (preset === designSubject) onMessage("I would like to request the design files and prototypes.")
+  }, [subject, project, onSubject, onProject, onMessage])
   return null
 }
 

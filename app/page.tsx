@@ -1,5 +1,6 @@
 import { Capabilities } from "@/components/capabilities"
 import { ContactSection } from "@/components/contact-section"
+import { CommonQueries } from "@/components/common-queries"
 import { ExperienceTimeline } from "@/components/experience-timeline"
 import { Hero } from "@/components/hero"
 import { SelectedWork } from "@/components/selected-work"
@@ -7,9 +8,10 @@ import { StatusStrip } from "@/components/status-strip"
 import { Certifications, Education, References, Services, Testimonials } from "@/components/credentials"
 import { ProjectIndex } from "@/components/project-index"
 import { ProjectArchive } from "@/components/project-archive"
-import { projectIndexItems, projects } from "@/data/projects"
+import { designProjects, projectIndexItems, projects } from "@/data/projects"
 import { experience } from "@/data/experience"
 import { skillGroups } from "@/data/skills"
+import { faqJsonLd } from "@/data/faq"
 
 const years = new Set<number>()
 for (const item of experience) {
@@ -25,7 +27,9 @@ const stats = [
 ]
 
 export default function HomePage() {
+  const callUrl = process.env.NEXT_PUBLIC_CAL_URL || undefined
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
     <Hero />
     <StatusStrip stats={stats} />
     <SelectedWork />
@@ -37,10 +41,12 @@ export default function HomePage() {
     <Capabilities />
     <ExperienceTimeline />
     <Services />
+    <CommonQueries callUrl={callUrl} />
     <Education />
     <Certifications />
     <References />
     <Testimonials />
-    <ContactSection />
+    <ContactSection designTargets={designProjects()} />
+    <CommonQueries callUrl={callUrl} />
   </>
 }
