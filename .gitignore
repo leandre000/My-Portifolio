@@ -40,3 +40,6 @@ Thumbs.db
 
 # TypeScript incremental cache
 *.tsbuildinfo
+
+# Original Playwright screenshots
+/assets-src/

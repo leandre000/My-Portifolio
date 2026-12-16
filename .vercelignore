@@ -1,0 +1,11 @@
+/.git/
+/.next/
+/.vercel/
+/node_modules/
+/assets-src/
+.env*
+*.pem
+*.key
+*.pfx
+*.p12
+*.tsbuildinfo

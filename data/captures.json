@@ -1,0 +1,391 @@
+{
+  "guestroll": {
+    "gallery": [
+      {
+        "src": "/work/guestroll/desktop-section-1.webp",
+        "avif": "/work/guestroll/desktop-section-1.avif",
+        "alt": "Create your event in guestroll on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABwAwCdASoSAAsAPwFqrU8rJiQiMAgBYCAJZwDE2CG76m35mMAA/u1Ha+WshfdTZ7MJv4Uh8xkAoBg20EJN4Uz5R8HOQAAA"
+      },
+      {
+        "src": "/work/guestroll/desktop-section-2.webp",
+        "avif": "/work/guestroll/desktop-section-2.avif",
+        "alt": "What you get in guestroll on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADwAgCdASoSAAsAPwFqrU8rJiQiMAgBYCAJZwC+SC0kAAD+7++ARMJMFDWKQdSqoAAAAA=="
+      },
+      {
+        "src": "/work/guestroll/desktop-section-3.webp",
+        "avif": "/work/guestroll/desktop-section-3.avif",
+        "alt": "Pay once per event in guestroll on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoSAAsAPwFqrE6rJiQiMAgBYCAJZwC7ACHpQDtCAAD+7UNKEO7rayHUoYJMXkb7sbXPAAAA"
+      },
+      {
+        "src": "/work/guestroll/mobile-section-1.webp",
+        "avif": "/work/guestroll/mobile-section-1.avif",
+        "alt": "Create your event in guestroll on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoSACcAPwFwr1MrJiQiqrgKAWAgCWlr/lxcB1XY5YWVcNGgAP7v0zgx8bKH+TNptS01+y3/VvhsRn9TXCK0MMy3wadFMrWrflbozrTGxep11E8K39C9YmyTewAAAA=="
+      },
+      {
+        "src": "/work/guestroll/mobile-section-2.webp",
+        "avif": "/work/guestroll/mobile-section-2.avif",
+        "alt": "What you get in guestroll on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQBACdASoSACcAPwF6sVSrJ6QjJWmZYCAJaQDN/Awv8O+FV7HMenY1RVAAAP7f6lgb23TrxCT7mATCBWjp2Q7jXpAFno0Ep/OaQewzIYu+8CyY7x59+8enSwqny0bRPa1lF8AA"
+      },
+      {
+        "src": "/work/guestroll/mobile-section-3.webp",
+        "avif": "/work/guestroll/mobile-section-3.avif",
+        "alt": "Pay once per event in guestroll on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADQBQCdASoSACcAPwFmqE8rJSOiNVQMAWAgCUAYcKAHP/ga33k2yhbu32bJcJGOL25GDRDme7UAAP7rd90C/0aAmdEJVqQJT2+zqm1FG0l0G3shktWHzBv34P3A80eescoYfsfPY7dwXcW9nXoofe3CJZgvXdYXbE0CjjFOZkEXFBJsx26CLiM6o+2LusHYI/1pkI3gVFyLUacNfVzwzlmQOd6QAA=="
+      }
+    ],
+    "desktop": {
+      "src": "/work/guestroll/desktop-hero.webp",
+      "avif": "/work/guestroll/desktop-hero.avif",
+      "alt": "Guestroll event camera product overview",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABwAwCdASoSAAsAPwFqrE6rJiQiMAgBYCAJZQAATF+H8puFcwAA/ufsCK0Czw3PRNOL24OPrelX9mifCOvQ6+C3RuRQmLRRm9WVPoMVuVEAAA=="
+    },
+    "mobile": {
+      "src": "/work/guestroll/mobile-hero.webp",
+      "avif": "/work/guestroll/mobile-hero.avif",
+      "alt": "Guestroll event camera product overview on mobile",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAQBQCdASoSACcAPv1iqk6rJSOiNVgIAWAfiWMAzYQX3/jtmqEv5jux7Vto6bKb03WAAP7hmAHiyD1/t7rPlse+gSe3P/UIE/FLZ0GIWnPFgGkrBRY1tXSfCfiuJ3Q7e3Y4c0zjvb7/VSCwJBnG1IAyyftwZsqCks0WluGv+IzSReytav+J+xE2jknM9wzr5xGcpefdR0/beSQzggfp5vAoNU+7oF5XIsK5aTsgAAA="
+    }
+  },
+  "rizeup": {
+    "gallery": [
+      {
+        "src": "/work/rizeup/desktop-section-2.webp",
+        "avif": "/work/rizeup/desktop-section-2.avif",
+        "alt": "Simple plans for every stage in rizeup on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADwAgCdASoSAAsAPwFqrE8rJiQiMAgBYCAJZQCdAC0kAAD+79NWodSj+MWPjXNwKQAAAA=="
+      },
+      {
+        "src": "/work/rizeup/mobile-section-2.webp",
+        "avif": "/work/rizeup/mobile-section-2.avif",
+        "alt": "Simple plans for every stage in rizeup on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBQCdASoSACcAPwFssFErJaUiqrgMAWAgCWcAw6wL79IYrf1IJTOoLQ0E0ugj9/HQAP7nU7w0Q4TXGCv76sQtbX2jzhk7LBqFAGlCBYepuVs9nhctsQICzdGeGNycQmSR34bRnbKMPiAsxQAAAA=="
+      }
+    ],
+    "desktop": {
+      "src": "/work/rizeup/desktop-section-1.webp",
+      "avif": "/work/rizeup/desktop-section-1.avif",
+      "alt": "From raw nerves to polished confidence in rizeup on desktop",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAwCdASoSAAsAPwFqrE8rJiQiMAgBYCAJQBYdg1r3qAAA/tgMJaikzgc0/mvxk38mU4/yCV4MFKqsIWti2fTDQ0YAAA=="
+    },
+    "mobile": {
+      "src": "/work/rizeup/mobile-section-1.webp",
+      "avif": "/work/rizeup/mobile-section-1.avif",
+      "alt": "From raw nerves to polished confidence in rizeup on mobile",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQBACdASoSACcAPv1sq06rJiOiMBqqqWAfiWcAvdAeTCm0HDrHI9uoSBkAAP7wST07zFQ2IYDHOnObLWYAOx7gE30QgEPzq6lC3hDn7gtpZJATy5L8alOcKBiHwAAA"
+    }
+  },
+  "rcil": {
+    "gallery": [
+      {
+        "src": "/work/rcil/desktop-section-1.webp",
+        "avif": "/work/rcil/desktop-section-1.avif",
+        "alt": "A second reader in rcil on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoSAAsAPwFsrU8rJiQiMAgBYCAJQAqIUPN0fdV9GEAA/rI5HzWzfhtpykYUf3hZkrSthNriS4igg1SQwP+EainMUcAAAA=="
+      },
+      {
+        "src": "/work/rcil/desktop-section-2.webp",
+        "avif": "/work/rcil/desktop-section-2.avif",
+        "alt": "Cohort in rcil on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAgCdASoSAAsAPwFqrE6rJiQiMAgBYCAJZwAAeyAA/u/TVTzxJ3SuBDelV7NvxwAAAA=="
+      },
+      {
+        "src": "/work/rcil/mobile-section-1.webp",
+        "avif": "/work/rcil/mobile-section-1.avif",
+        "alt": "A second reader in rcil on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACwBACdASoSACcAPvFkp06ppaOiNVv4ATAeCWIAw3AhWnX6aIgvNA6Ham1Aij6AAP7ffvdLxU6/8D25Q+Kyw393eKCC8o28Xbi+SfHK8qyvVua2rH4Gepll0tanuOCmzMFrlpCDjc3PiJYiPDpl/pTeuSLjG5HXXLLNvWO1MkJ2WxgteV1GsMLUSf05kLvXEWCIAAAA"
+      },
+      {
+        "src": "/work/rcil/mobile-section-2.webp",
+        "avif": "/work/rcil/mobile-section-2.avif",
+        "alt": "Cohort in rcil on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwBACdASoSACcAPwF0s1MrJqSipWsxYCAJQAqI6gHP/gT0iEK30DsVkfGzlvwn/AAA/u/l7MRoJBWMDh41hXV3zqaM1/wbOxMFJng8KH8+5Sl/GF2pz6vau4mSBwMpn/SFwmwA/jEg5Wlxghh2u8nugr2ea/c6YUcO9meYboAAAA=="
+      }
+    ],
+    "desktop": {
+      "src": "/work/rcil/desktop-hero.webp",
+      "avif": "/work/rcil/desktop-hero.avif",
+      "alt": "RCIL research platform and second-reader example",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoSAAsAPwFqrE8rJiQjMAgBYCAJZwCdACFrs9JiCgAA/tzcIJhsg+ys+0D0TxdX9vvu4tk/dWMzbmZ1+kBhobZ//9gAAA=="
+    },
+    "mobile": {
+      "src": "/work/rcil/mobile-hero.webp",
+      "avif": "/work/rcil/mobile-hero.avif",
+      "alt": "RCIL research platform and second-reader example on mobile",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASoSACcAPwFuslCrJiSiqqoBYCAJZQDBkBRABpHNY0ZhyOWjNjIjuRTYSB0AAP7jhJiD9ZYikVujfEknGimOszniE8pgKtHcaYBFjDtXrc4pF1l24/6wNnB6Pjr0MNWDQsq5V7CRnlNsG5/5tqm5M3SV3vdKDtBTgloj029As1lEKfVC94d1JkvteAAAAA=="
+    }
+  },
+  "healthlink": {
+    "gallery": [],
+    "desktop": {
+      "src": "/work/healthlink/desktop-hero.webp",
+      "avif": "/work/healthlink/desktop-hero.avif",
+      "alt": "HealthLink portal sign-in and patient registration entry",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAwCdASoSAAsAPwFqrE8rJiQiMAgBYCAJYgDCgB6GTDreHSAA/Sn3lj1vv/X9KxmBG8vJfsmb9+Y18ZIOvvdoGNblWsQ7AAA="
+    },
+    "mobile": {
+      "src": "/work/healthlink/mobile-hero.webp",
+      "avif": "/work/healthlink/mobile-hero.avif",
+      "alt": "HealthLink portal sign-in and patient registration entry on mobile",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBACdASoSACcAPwFwq1ArJqOisBVaqWAgCWcANQBz/4FMsOS489cpNwbQUoAA/vTJqylu5CCa7y30E0lGZzVGLV9mCUW5ejkAJpAWtNBQLk/0L/CPIPc6k/Qx5FUhx3kWHWo0PYNT1/W8H0g/mOrAAAA="
+    }
+  },
+  "r-seeds": {
+    "gallery": [
+      {
+        "src": "/work/r-seeds/mobile-section-1.webp",
+        "avif": "/work/r-seeds/mobile-section-1.avif",
+        "alt": "Download Our App in r-seeds on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADwBACdASoSACcAPwFwsFGrJiSisBVYAWAgCWUA0Mwn+HHidyi4wNP946D07jlC+gAA/u/Gv0kHzqChUUyZ6NX4PWQa4+XX+F67TQqj+ElWlDYNGAFB5yIFt5UM86Kg/synE5MhElCrHYar3CZHB2TyDaXqwusw/r+26CXRVZ0IiZl0F6Lm4yaEZuuQl8dKjxksuZZcEJwln+xHmKXBZ3F5QiUQE7gAAAA="
+      },
+      {
+        "src": "/work/r-seeds/mobile-section-2.webp",
+        "avif": "/work/r-seeds/mobile-section-2.avif",
+        "alt": "Explore Projects in r-seeds on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAACwBQCdASoSACcAPwF0sVOrJqQipWsxYCAJYwDO7C5WTryXhr3Vy1MvhtZeagnJcd1gqN0cdAAA/trTuxO7c+sPeYeUfwpPoXaokbSBfhZyC9IVfD1v2Jppa+MWHhtfUPOsq9ru+j5Mmh8JysDopdlmxkWdOgVilV0HPvbcs5t+ye1g+AALvd9dQWV7wiXGtVMz5xk0la/GZyn2AjOnmNUlYw5NrqsB+b8Ac9dG5ENH0zR8+4EDvsw2/lq/UXdbk2dLMsOpf+wKPX1N5a/g+vkAAAA="
+      }
+    ],
+    "desktop": {
+      "src": "/work/r-seeds/desktop-hero.webp",
+      "avif": "/work/r-seeds/desktop-hero.avif",
+      "alt": "R-Seeds funding platform for graduates",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoSAAsAPwFqrE8rJiQiMAgBYCAJYwAAXE7SMUUDsyXIgAAA/usltS8ML+D6euK4xzyyoWvCKI2s8M3fvf4ZRV4hIEwhrAAA"
+    },
+    "mobile": {
+      "src": "/work/r-seeds/mobile-hero.webp",
+      "avif": "/work/r-seeds/mobile-hero.avif",
+      "alt": "R-Seeds funding platform for graduates on mobile",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwBACdASoSACcAPwFqrlCrJaQjsBqoAWAgCWMA0FQWZ6pOa7V3UUy/DS3NAImAAP7vvA+yOcEUCoTCPLCtuFzsm+Ugz+CKQ3psZrXknZScXxvMAVJ/rRbdkLiOhfRUSEOCEX5gJivJD24VwlJlFbPr76UWAAAA"
+    }
+  },
+  "clinixpro": {
+    "gallery": [],
+    "desktop": {
+      "src": "/work/clinixpro/desktop-hero.webp",
+      "avif": "/work/clinixpro/desktop-hero.avif",
+      "alt": "ClinixPro hospital management public page",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACQAwCdASoSAAsAPwFqrU8rJaQiMAgBYCAJZwAAUVAD3tFP5xAAAP7tYXedmEUtI1lmKS6VwwQdoWdVisLP17yrgAA="
+    },
+    "mobile": {
+      "src": "/work/clinixpro/mobile-hero.webp",
+      "avif": "/work/clinixpro/mobile-hero.avif",
+      "alt": "ClinixPro hospital management public page on mobile",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBQCdASoSACcAPwFsr08rJiSiKqwBYCAJYwAu/8BQP59241/ChZMpHueAnLajvZ16l8AA/uGYAeKl+BQ+xM+F2HsjEeVkpFeMrJm1LCbGZY25L25Dwt5Jp59csAVs92xZ3UDL+bp+auUs3M6dNMH7O0+xwB7T6xX7q+cUQHluwMV8qeYdct1d3OlPTOk94NbRwKgxPxkQlG+NQ+oyzAAA"
+    }
+  },
+  "talent-connect": {
+    "gallery": [
+      {
+        "src": "/work/talent-connect/desktop-section-1.webp",
+        "avif": "/work/talent-connect/desktop-section-1.avif",
+        "alt": "Why TalentConnect? in talent-connect on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAwCdASoSAAsAPwFqrE6rJiQiMAgBYCAJZAC7Ef/gPIKp8I4woIAA99Iu8jHCkgPKU9WHNpAqVHeGa4nbcxNT+71W21K8WMUd5iS/nClHnCiPAAA="
+      },
+      {
+        "src": "/work/talent-connect/desktop-section-2.webp",
+        "avif": "/work/talent-connect/desktop-section-2.avif",
+        "alt": "Simple, Transparent Pricing in talent-connect on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABwAwCdASoSAAsAPwFqrE6rJiQiMAgBYCAJbADCgCIj3lsQwYAA/uhky3DXtPvh84cUoPuJgSg+Ja84Zg7Sh+mMeK5NaBRwFWgZFQHzJ+Lh29Oafxka2HLksxwAAA=="
+      },
+      {
+        "src": "/work/talent-connect/mobile-section-1.webp",
+        "avif": "/work/talent-connect/mobile-section-1.avif",
+        "alt": "Why TalentConnect? in talent-connect on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACwBACdASoSACcAPv1urE6rJqQiMBqqqWAfiUAZVoLMxDNs9dacv8xfBj9+P1MAAP7qvUJRPb2pd7u9NTHqixE4o+vCsg/EFLQfwbgJclgWWQjH9bJ1KVY9ooGlhmCsF65AF6fCir2z1qYLiRflfohnIQycS0YUaiRnmzlg8MAIzNm70ds7ySc0Pk5rwAAA"
+      },
+      {
+        "src": "/work/talent-connect/mobile-section-2.webp",
+        "avif": "/work/talent-connect/mobile-section-2.avif",
+        "alt": "Simple, Transparent Pricing in talent-connect on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABwBACdASoSACcAPv1krE6rJSQiNVgIAWAfiWcA0UQhp7AgnxI5rly4ZOKlAAD+79g2eBfRvjVfDdpRfFv6s8EixRqK+MwVpCHdukDr0ax43KyRRaX41GT1k6hJa80+Ckav8JqAjftXGKD904Xsof9g2kiA8mScoAA="
+      }
+    ],
+    "desktop": {
+      "src": "/work/talent-connect/desktop-hero.webp",
+      "avif": "/work/talent-connect/desktop-hero.avif",
+      "alt": "Talent-Connect public page",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwBACdASoSAAsAPwFqrU6rJiQiMAgBYCAJagC7IAOJ/gPHBrPLhZiURsAA3ldXgzmmK3AIr70xOeuR6DJZ7hYCXgkcCcv6py6qscguIGAkuBnLvwAQvogEzjGwREcILJ6YgAAA"
+    },
+    "mobile": {
+      "src": "/work/talent-connect/mobile-hero.webp",
+      "avif": "/work/talent-connect/mobile-hero.avif",
+      "alt": "Talent-Connect public page on mobile",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACwBACdASoSACcAPvlorE6qpiSiKq35UB8JZgC7L49s/wFE+Q7P8yeZilvaaNiAAP7tgz3lj1vBp4Ht58CJkhZrigj5aQAt0UvwOM+gX38quBOFYwJzY8s0hdqUJAAfIbBMrOBwwIrF0brD/dEjB7YuKRrYRF3Nz9cidbtW/DiRwH5AvdmbkNPKtecBzfhVFVZuTkWL1OlIZfAA"
+    }
+  },
+  "aguuka": {
+    "gallery": [
+      {
+        "src": "/work/aguuka/desktop-section-1.webp",
+        "avif": "/work/aguuka/desktop-section-1.avif",
+        "alt": "Select Your Portal in aguuka on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAgCdASoSAAsAPwFqrE8rJiQiMAgBYCAJaQAAeyAA/vBKGjZCAMq7cgAAAA=="
+      },
+      {
+        "src": "/work/aguuka/mobile-section-1.webp",
+        "avif": "/work/aguuka/mobile-section-1.avif",
+        "alt": "Select Your Portal in aguuka on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBACdASoSACcAPwFssFErJaSiqrgMAWAgCWkAAB8Vp2D6e8kmtvHmF33xOfOoQAD+5+z4Q0BqOXMo+HXT9lJpctHPgLnftqFZiZDPIkceAzrDKg755kJj96foBoza2qB8CkY+B9q92uTVivvOdMZV6DEtgAAA"
+      }
+    ],
+    "desktop": {
+      "src": "/work/aguuka/desktop-hero.webp",
+      "avif": "/work/aguuka/desktop-hero.avif",
+      "alt": "Aguuka public page",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAgCdASoSAAsAPwFqrE8rJiQiMAgBYCAJaQAAeyAA/vBKGjZCAMq7cgAAAA=="
+    },
+    "mobile": {
+      "src": "/work/aguuka/mobile-hero.webp",
+      "avif": "/work/aguuka/mobile-hero.avif",
+      "alt": "Aguuka public page on mobile",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBACdASoSACcAPwFssFErJaSiqrgMAWAgCWkAAB8Vp2D6e8kmtvHmF33xOfOoQAD+5+z4Q0BqOXMo+HXT9lJpctHPgLnftqFZiZDPIkceAzrDKg755kJj96foBoza2qB8CkY+B9q92uTVivvOdMZV6DEtgAAA"
+    }
+  },
+  "android-apk-builder": {
+    "gallery": [
+      {
+        "src": "/work/android-apk-builder/desktop-section-1.webp",
+        "avif": "/work/android-apk-builder/desktop-section-1.avif",
+        "alt": "Trusted by Developers Worldwide in android-apk-builder on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAgCdASoSAAsAPwFqrE8rJiQiMAgBYCAJaQAAeyAA/vAN+wmznSdLbNvYEyHAAAA="
+      },
+      {
+        "src": "/work/android-apk-builder/desktop-section-2.webp",
+        "avif": "/work/android-apk-builder/desktop-section-2.avif",
+        "alt": "What Developers Say in android-apk-builder on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAgCdASoSAAsAPwFqrE8rJiQiMAgBYCAJaQAAifQAAP7v8k95KwDFinlE5LFPUB3APH1CAAA="
+      },
+      {
+        "src": "/work/android-apk-builder/mobile-section-1.webp",
+        "avif": "/work/android-apk-builder/mobile-section-1.avif",
+        "alt": "Trusted by Developers Worldwide in android-apk-builder on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoSACcAPwF0rk+rJ6QiMBqoAWAgCWdrCQAkxwZ5mqDDVAAA/u/3sj+xh3fh7gyqIiKC5h7U/XqMwXoZe1NuWwj1h9lDmxLOWBzh6ou5nXErWMZeFUthAdBLu0EAJScu+HdWvQFSlWDYDXv/KRWxUsT3dkWgAA=="
+      },
+      {
+        "src": "/work/android-apk-builder/mobile-section-2.webp",
+        "avif": "/work/android-apk-builder/mobile-section-2.avif",
+        "alt": "What Developers Say in android-apk-builder on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBACdASoSACcAPwF2sVOrJyQipWsxYCAJZycAAAQk+yB89R28ReBLP61wAP7vttk4oVeF/xSegpRq/GYtnmDCcVwuTyEzcC5rYXpxfhwnUMMAjitOFGtEpxMWhrZywwryGShJkHzPek/I6TZ2u8AQMQAAAA=="
+      }
+    ],
+    "desktop": {
+      "src": "/work/android-apk-builder/desktop-hero.webp",
+      "avif": "/work/android-apk-builder/desktop-hero.avif",
+      "alt": "Android APK Builder public page",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASoSAAsAPwFqrE6rJiQiMAgBYCAJZw2wAAJxaytnHAAA/u1JBcWFQy9Xi05eAzJ11Kb/ltjHFAA="
+    },
+    "mobile": {
+      "src": "/work/android-apk-builder/mobile-hero.webp",
+      "avif": "/work/android-apk-builder/mobile-hero.avif",
+      "alt": "Android APK Builder public page on mobile",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBQCdASoSACcAPv1qq06rJiOiKq35YB+JZQDMWBab6NdHNn92LKdQ2f/tUhyxboEAAP7qptbzHEx/jD8wYSFjjGrCd+6BdCtPsqPilai840rsGnxyYmBtvEwWybQbBByjpDXCYQdVVRS6yMo1GugKuV2uSHUKAwdlAPnbIAqyxFuQESwzkaOUAAA="
+    }
+  },
+  "eduplatform": {
+    "gallery": [],
+    "desktop": {
+      "src": "/work/eduplatform/desktop-hero.webp",
+      "avif": "/work/eduplatform/desktop-hero.avif",
+      "alt": "EduPlatform public learning page",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoSAAsAPwFqrU8rJiQiMAgBYCAJZQC06CFr3yc0QqMPCAD+6ydiGeVCYDvHWKjQvdZmBNp2WI2qP2k7wemnGPQ60hOEZkL5DqAAAA=="
+    },
+    "mobile": {
+      "src": "/work/eduplatform/mobile-hero.webp",
+      "avif": "/work/eduplatform/mobile-hero.avif",
+      "alt": "EduPlatform public learning page on mobile",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADQBACdASoSACcAPwF0rlCrJyQiqrgMAWAgCWUA0UQLD3G2ozQfdKkTDX3ygkuXgAD+6uWW1CvG7CvQ4BBrCuuLmuKXeB2HA/Gd5RN7Hj93vJw7oiZCsD2G+lLeDNyEdIaoFfCcMGuhfFacqa50e0Y9UKs7Kp56qsMchEnmKvS18Zi6FPWhJJmuH3Nrp1bVhvMuE4hVYrlymzKAAAA="
+    }
+  }
+}

@@ -1,0 +1,135 @@
+import { chromium } from "playwright-core"
+import sharp from "sharp"
+import { mkdir, readFile, writeFile } from "node:fs/promises"
+import { join } from "node:path"
+
+const targets = [
+  ["guestroll", "https://www.guestroll.pro/", "Guestroll event camera product overview", ["Create your event", "What you get", "Pay once per event"]],
+  ["rizeup", "https://rizeup.neurolab.cc/", "RizeUp daily confidence practice homepage", ["From raw nerves to polished confidence", "Simple plans for every stage"]],
+  ["rcil", "https://lang-lab-gamma.vercel.app/", "RCIL research platform and second-reader example", ["A second reader", "Cohort"]],
+  ["healthlink", "https://healtlink.echo-solution.com/auth/login", "HealthLink portal sign-in and patient registration entry", [], true],
+  ["r-seeds", "https://r-seeds-web.onrender.com/", "R-Seeds funding platform for graduates", ["Download Our App", "Explore Projects"]],
+  ["telehealth", "https://telehealth-web.vercel.app/", "TeleHealth public presentation", []],
+  ["clinixpro", "https://clinix-pro-iota.vercel.app/", "ClinixPro hospital management public page", [], false, true],
+  ["talent-connect", "https://talent-connect-app.vercel.app/", "Talent-Connect public page", [], false, true],
+  ["genzura", "https://genzura-tau.vercel.app/", "Genzura inventory public page", [], false, true],
+  ["stoka", "https://stoka-green.vercel.app/", "Stoka inventory public page", [], false, true],
+  ["aguuka", "https://aguka-one.vercel.app/", "Aguuka public page", [], false, true],
+  ["android-apk-builder", "https://android-apk-builder.vercel.app/", "Android APK Builder public page", [], false, true],
+  ["eduplatform", "https://eduplatform-iota.vercel.app/", "EduPlatform public learning page", [], false, true],
+]
+const profiles = [
+  ["desktop", { width: 1440, height: 900 }, 2],
+  ["mobile", { width: 390, height: 844 }, 3],
+]
+const browser = await chromium.launch(process.env.CAPTURE_CHROME
+  ? { executablePath: process.env.CAPTURE_CHROME, headless: true }
+  : { headless: true, channel: "chrome" })
+const requested = new Set(process.argv.slice(2))
+const selected = requested.size ? targets.filter(([slug]) => requested.has(slug)) : targets
+const results = requested.size ? JSON.parse(await readFile("data/captures.json", "utf8")) : {}
+
+async function settle(page) {
+  await page.waitForLoadState("networkidle", { timeout: 4000 }).catch(() => {})
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    await Promise.race([
+      Promise.all([...document.images].filter(img => img.complete).map(img => img.decode().catch(() => {}))),
+      new Promise(resolve => setTimeout(resolve, 1200)),
+    ])
+  })
+}
+
+async function save(page, slug, name, alt) {
+  const master = join("assets-src", slug, name + ".png")
+  const output = join("public", "work", slug)
+  await mkdir(join("assets-src", slug), { recursive: true })
+  await mkdir(output, { recursive: true })
+  const png = await page.screenshot({ path: master, animations: "disabled" })
+  const image = sharp(png).resize({ width: 2400, withoutEnlargement: true })
+  const webp = await image.clone().webp({ quality: 85 }).toFile(join(output, name + ".webp"))
+  await image.clone().avif({ quality: 82, effort: 2 }).toFile(join(output, name + ".avif"))
+  const blur = await image.clone().resize({ width: 18, withoutEnlargement: true }).webp({ quality: 35 }).toBuffer()
+  return {
+    src: "/work/" + slug + "/" + name + ".webp",
+    avif: "/work/" + slug + "/" + name + ".avif",
+    alt, width: webp.width, height: webp.height,
+    blur: "data:image/webp;base64," + blur.toString("base64"),
+  }
+}
+
+async function capture([slug, url, alt, headings, allowLogin, discoverSections]) {
+  const shots = { gallery: [] }
+  const failures = []
+  for (const [profile, viewport, deviceScaleFactor] of profiles) {
+    const context = await browser.newContext({ viewport, deviceScaleFactor, reducedMotion: "reduce", isMobile: profile === "mobile", hasTouch: profile === "mobile" })
+    const page = await context.newPage()
+    try {
+      const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 })
+      if (!response?.ok()) throw new Error("HTTP " + response?.status())
+      if (allowLogin) await page.locator('input[type="password"]').first().waitFor({ state: "visible", timeout: 16000 })
+      await settle(page)
+      const reject = page.getByRole("button", { name: /reject all|decline|necessary only|reject cookies/i }).first()
+      if (await reject.isVisible()) await reject.click()
+      await page.evaluate(async () => {
+        for (const step of [1, 2, 3]) {
+          window.scrollTo(0, innerHeight * step)
+          await new Promise(resolve => setTimeout(resolve, 120))
+        }
+        window.scrollTo(0, 0)
+      })
+      await settle(page)
+      const words = await page.locator("body").innerText()
+      if (words.replace(/\s/g, "").length < 70 || /checking your browser|verify you are human/i.test(words)) {
+        throw new Error("Only a loader or access challenge is visible")
+      }
+      if (!allowLogin && await page.locator('input[type="password"]').first().isVisible()) {
+        throw new Error("The public route opens to a login wall")
+      }
+      const heading = await page.getByRole("heading", { level: 1 }).first().isVisible()
+      if (!heading && words.length < 120) throw new Error("No meaningful public view")
+      shots[profile] = await save(page, slug, profile + "-hero", alt + (profile === "mobile" ? " on mobile" : ""))
+      const sections = slug === "r-seeds" && profile === "desktop" ? [] : discoverSections
+        ? await page.locator("main h2").evaluateAll(nodes => [...new Set(nodes.map(node => node.textContent.trim()).filter(Boolean))].slice(0, 2))
+        : headings
+      for (const [index, text] of sections.entries()) {
+        const pattern = text.replace(/[.*+?^$${}()|[\]\\]/g, "\\$&")
+        const match = page.getByRole("heading", { name: new RegExp(pattern, "i") }).first()
+        if (!(await match.isVisible())) continue
+        await match.evaluate((el, align) => window.scrollTo({
+          top: el.getBoundingClientRect().top + scrollY - (align === "start" ? 96 : innerHeight / 2),
+          behavior: "instant",
+        }), slug === "rizeup" ? "start" : "center")
+        await page.waitForTimeout(750)
+        await settle(page)
+        shots.gallery.push(await save(page, slug, profile + "-section-" + (index + 1), text + " in " + slug + " on " + profile))
+      }
+    } catch (error) {
+      failures.push(profile + ": " + error.message)
+    } finally {
+      await context.close()
+    }
+  }
+  if (slug === "rizeup") {
+    // The public page's hero embeds previews that can remain empty. Use the visible feature sections.
+    for (const [profile] of profiles) {
+      const feature = shots.gallery.find(shot => shot.src.endsWith(profile + "-section-1.webp"))
+      if (feature) shots[profile] = feature
+    }
+    shots.gallery = shots.gallery.filter(shot => shot !== shots.desktop && shot !== shots.mobile)
+  }
+  return { slug, ...shots, failures }
+}
+
+try {
+  for (let start = 0; start < selected.length; start += 2) {
+    const group = await Promise.all(selected.slice(start, start + 2).map(capture))
+    for (const { slug, failures, ...shots } of group) {
+      if (shots.desktop || shots.mobile) results[slug] = shots
+      console.log(slug, JSON.stringify({ desktop: !!shots.desktop, mobile: !!shots.mobile, sections: shots.gallery.length, failures }))
+    }
+  }
+  await writeFile("data/captures.json", JSON.stringify(results, null, 2) + "\n")
+} finally {
+  await browser.close()
+}
