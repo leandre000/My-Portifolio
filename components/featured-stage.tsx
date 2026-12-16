@@ -18,7 +18,9 @@ function StageCard({ project }: { project: Featured }) {
       <Link href={"/work/" + project.slug} prefetch={false} className="action-pill mt-4 border border-line hover:text-brand">Read case study <ArrowUpRight size={17} aria-hidden /></Link>
     </div>
     <ProjectMedia slug={project.slug}>
-      <ProjectFrame shot={project.hero} mobile={project.mobileHero} title={project.title} sizes="(min-width: 1280px) 650px, (min-width: 1024px) 54vw, 92vw" />
+      <div className="stage-media">
+        <ProjectFrame shot={project.hero} mobile={project.mobileHero} title={project.title} sizes="(min-width: 1280px) 650px, (min-width: 1024px) 54vw, 92vw" />
+      </div>
     </ProjectMedia>
   </article>
 }

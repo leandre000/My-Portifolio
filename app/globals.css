@@ -9,6 +9,8 @@
   --ink: #0f172a;
   --mute: #475569;
   --brand: #0e7c86;
+  --depth: rgb(18 62 72 / .12);
+  --wash: 13%;
   color-scheme: light;
 }
 
@@ -19,6 +21,8 @@
   --ink: #e6eef2;
   --mute: #8fa6b2;
   --brand: #2dd4bf;
+  --depth: rgb(0 0 0 / .28);
+  --wash: 9%;
   color-scheme: dark;
 }
 
@@ -35,7 +39,6 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-    text-rendering: optimizeLegibility;
   }
 
   ::selection {
@@ -103,10 +106,14 @@ html:has(dialog[open]) {
 .soft-panel { border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
 .action-pill { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; padding-inline: 1rem; font-weight: 500; }
 .icon-pill { display: inline-flex; flex-shrink: 0; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 999px; }
-.nav-pill { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); box-shadow: 0 8px 25px rgb(0 0 0 / .09); }
+.nav-pill { background: color-mix(in srgb, var(--surface) 89%, transparent); backdrop-filter: blur(10px); box-shadow: 0 8px 28px var(--depth); }
 .theme-moon, .light .theme-sun { display: none; }
 .light .theme-moon { display: block; }
-.hero-wash { background: radial-gradient(ellipse at 68% 29%, color-mix(in srgb, var(--brand) 8%, transparent), transparent 62%); }
+.hero-wash { background: radial-gradient(ellipse at 73% 28%, color-mix(in srgb, var(--brand) var(--wash), transparent), transparent 65%); }
+.portrait-stage { perspective: 1250px; }
+.portrait-frame { box-shadow: 0 30px 58px -24px var(--depth), 0 5px 18px var(--depth); }
+.portrait-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 1px 0 rgb(255 255 255 / .38); }
+.light .stage-card { background: linear-gradient(150deg, #fff 72%, #f1f8f9); box-shadow: 0 22px 46px -32px var(--depth); }
 .portrait-image { transform: scale(1.035) translate(var(--portrait-x, 0), var(--portrait-y, 0)); transition: transform .28s ease-out; }
 .status-dot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 14%, transparent); animation: status-pulse 2.1s ease-in-out infinite; }
 @keyframes status-pulse { 50% { box-shadow: 0 0 0 6px transparent; } }
@@ -133,8 +140,19 @@ html:has(dialog[open]) {
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .stage-card { animation: stack-settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-    @keyframes stack-settle { from { scale: .974; } to { scale: 1; } }
+    @keyframes stack-settle {
+      from { transform: perspective(1500px) translateY(9px) rotateX(1.4deg) scale(.977); }
+      to { transform: perspective(1500px) translateY(0) rotateX(0) scale(1); }
+    }
   }
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait-frame {
+    transform: rotateX(var(--portrait-tilt-x, 0deg)) rotateY(var(--portrait-tilt-y, 0deg));
+    transition: transform 420ms cubic-bezier(.2,.75,.2,1);
+  }
+  .stage-media { transition: transform 440ms cubic-bezier(.2,.75,.2,1); }
+  .stage-card:hover .stage-media { transform: perspective(1200px) translateY(-4px) rotateY(-1.5deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .status-dot { animation: none; }
