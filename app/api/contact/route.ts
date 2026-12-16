@@ -21,6 +21,14 @@ function clientIp(request: Request) {
   return request.headers.get("x-real-ip") || "unknown"
 }
 
+function logDeliveryError(name: string, message: string, apiKey: string) {
+  const sanitize = (value: string) => value.replaceAll(apiKey, "[redacted]")
+    .replace(/\bre_[a-z0-9_-]+/gi, "[redacted]")
+    .replace(/[\r\n]+/g, " ")
+    .slice(0, 400)
+  console.error("[contact] Resend delivery failed", { name: sanitize(name), message: sanitize(message) })
+}
+
 export async function POST(request: Request) {
   const limit = allowContact(clientIp(request))
   if (!limit.ok) {
@@ -60,6 +68,8 @@ export async function POST(request: Request) {
   const from = process.env.CONTACT_FROM_EMAIL
 
   if (!apiKey || !from) {
+    const missing = [!apiKey && "RESEND_API_KEY", !from && "CONTACT_FROM_EMAIL"].filter(Boolean)
+    console.error("[contact] Missing environment variables:", missing.join(", "))
     return NextResponse.json(
       { error: "The contact form is not configured yet. Email iamshemaleandre@gmail.com directly." },
       { status: 503 },
@@ -85,8 +95,10 @@ ${design ? "<p><strong>Project</strong><br />" + escapeHtml(design.title) + "</p
 <p><strong>Message</strong><br />${safeMessage}</p>`,
     })
     if (!error) return NextResponse.json({ ok: true })
-  } catch {
-    // A transport failure uses the same fallback as a rejected send.
+    logDeliveryError(error.name, error.message, apiKey)
+  } catch (error) {
+    if (error instanceof Error) logDeliveryError(error.name, error.message, apiKey)
+    else console.error("[contact] Resend transport failed")
   }
 
   return NextResponse.json(
