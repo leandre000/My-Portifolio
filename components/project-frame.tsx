@@ -23,5 +23,6 @@ export function ProjectFrame({ shot, mobile, title, priority = false, framed = t
           className="h-auto w-full object-contain" />
       </div>}
     </div>
+    {(shot.kind === "interface-preview" || mobile?.kind === "interface-preview") && <span className="block border-t border-line px-3 py-2 font-mono text-xs text-mute">Interface preview</span>}
   </div>
 }

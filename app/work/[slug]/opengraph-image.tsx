@@ -9,7 +9,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params
   const project = getProject(slug)
   return ogImage({
-    kicker: project?.label || project?.tags[0] || "Work",
+    kicker: project?.label || project?.filters[0] || "Work",
     title: project?.title || "Work",
     body: project?.oneLiner || "Case study by Shema Leandre.",
   })

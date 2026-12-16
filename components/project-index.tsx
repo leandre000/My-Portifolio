@@ -6,7 +6,8 @@ import Link from "next/link"
 import { m, useReducedMotion } from "framer-motion"
 import { useEffect, useId, useRef, useState } from "react"
 import { createPortal } from "react-dom"
-import { projectFilters, type Project, type ProjectFilter } from "@/data/projects"
+import type { Project } from "@/data/projects"
+import { projectFilters, type ProjectFilter } from "@/data/project-filters"
 import { ProjectBadge } from "./project-details"
 
 export type IndexProject = Pick<Project, "slug" | "title" | "status" | "tags" | "filters" | "year" | "stack" | "hero">

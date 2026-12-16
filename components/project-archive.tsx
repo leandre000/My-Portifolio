@@ -5,7 +5,7 @@ import { ProjectFrame } from "./project-frame"
 export function ProjectArchive({ expanded = false }: { expanded?: boolean }) {
   return <details open={expanded} className="soft-panel mt-6 px-4 sm:px-6">
     <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 text-lg font-semibold">
-      Earlier projects <span aria-hidden className="text-brand">+</span>
+      More work <span aria-hidden className="text-brand">+</span>
     </summary>
     <ul className="grid gap-4 border-t border-line py-5 sm:grid-cols-2 lg:grid-cols-3">
       {archiveProjects().map(item => <li key={item.title} className="overflow-hidden rounded-2xl border border-line bg-canvas p-3">

@@ -1,8 +1,6 @@
 import captured from "./captures.json"
 
-export const projectFilters = ["AI", "Full-stack", "Healthcare", "Embedded", "Design"] as const
-
-export type ProjectFilter = (typeof projectFilters)[number]
+import type { ProjectFilter } from "./project-filters"
 
 export type Shot = {
   src: string | null
@@ -11,6 +9,7 @@ export type Shot = {
   height?: number
   blur?: string
   alt: string
+  kind?: "interface-preview"
 }
 
 export type Project = {
@@ -19,8 +18,7 @@ export type Project = {
   oneLiner: string
   filters: ProjectFilter[]
   tags: string[]
-  /** Lower numbers appear first on the home page. Omit for projects that are not featured there. */
-  homeOrder?: number
+  rank: number
   year?: number
   status: "Live" | "Concept" | "Demo"
   liveUrl?: string
@@ -30,9 +28,12 @@ export type Project = {
   overview: string
   problem?: string
   role?: string
+  publicSurface?: boolean
+  figmaUrl?: string
+  prototypeUrl?: string
   built: string[]
   stack: string[]
-  /** False when the list is a working assumption, not a confirmed bill of materials. */
+  /** True when the listed tools have been confirmed. The list may be partial. */
   stackConfirmed: boolean
   decisions?: string[]
   outcome?: string
@@ -54,14 +55,120 @@ const capture = (path: string, alt: string): Shot => ({ src: `/work/${path}`, al
 
 const projectData: Project[] = [
   {
+    slug: "echo-solutions",
+    rank: 1,
+    status: "Live",
+    title: "Echo Solutions website",
+    oneLiner: "The company website for Echo Sols Ltd, with a project showcase and contact page.",
+    filters: ["Company"],
+    tags: ["Company website", "Portfolio"],
+    liveUrl: "https://www.echo-solution.com/",
+    role: "Software Engineer at Echo Sols Ltd.",
+    // TODO [CONFIRM]: exact delivery scope and stack.
+    overview: "Echo Solutions introduces the Rwandan engineering team and its work across AI, cybersecurity, web development and 3D modeling.",
+    problem: "Prospective clients need to know what the team works on, see examples and find a way to get in touch.",
+    publicSurface: true,
+    built: ["Public homepage, company information, project listings, team and contact pages.", "A featured showcase for Urukundo Foundation, Health Link and Umuhinzi Link."],
+    stack: ["Next.js"],
+    stackConfirmed: true,
+    decisions: ["Lead with examples of work and keep a direct path from featured projects to the contact page."],
+    outcome: "The public website explains what Echo Sols Ltd works on and gives visitors a route to its projects and contact details.",
+    hero: pending("Echo Solutions website"),
+    screenshots: [],
+  },
+  {
+    slug: "move-it",
+    rank: 3,
+    status: "Live",
+    title: "Move It",
+    oneLiner: "A task management SaaS that aims to assign work by job role and give employers a current view of progress.",
+    filters: ["SaaS", "AI"],
+    tags: ["SaaS", "AI", "Task management"],
+    liveUrl: "https://move-it-updated.vercel.app/",
+    // TODO [CONFIRM]: exact role, stack and access to the assignment flow.
+    overview: "Move It aims to assign tasks automatically by job role. Employees would mark work complete and employers would see those updates on their dashboard.",
+    problem: "Assigning recurring work by hand and asking for individual updates makes it harder for teams to see what is complete.",
+    publicSurface: true,
+    built: ["Public walkthrough covering task organization, progress tracking and collaboration.", "Free, Pro and Premium plans displayed on the site, with AI suggestions and automation advertised in Premium.", "Separate links for sign-up and sign-in."],
+    stack: ["Next.js"],
+    stackConfirmed: true,
+    decisions: ["The proposed workflow uses job roles as the basis for assignment and keeps completion with the person doing the work."],
+    outcome: "The public site explains the workflow and plans. A signed-in employer dashboard was unavailable during review.",
+    hero: pending("Move It task management website"),
+    screenshots: [],
+  },
+  {
+    slug: "accesstalk",
+    rank: 8,
+    status: "Live",
+    title: "AccessTalk",
+    oneLiner: "A Kinyarwanda voice assistant designed to give visually impaired people in Rwanda more independence with their phones.",
+    filters: ["AI", "Accessibility"],
+    tags: ["AI", "Accessibility", "Social impact"],
+    liveUrl: "https://accesstalk-web.vercel.app/",
+    // TODO [CONFIRM]: exact role, stack and a demonstrable offline build.
+    overview: "AccessTalk aims to make calling, messaging and navigation possible through spoken Kinyarwanda. Offline support is a design goal.",
+    problem: "A visually impaired person may need spoken controls and support in their first language to carry out essential phone tasks.",
+    publicSurface: true,
+    built: ["A public product site describing spoken Kinyarwanda, hands-free calls and messages, navigation and emergency assistance.", "Public sections explaining the intended accessibility features and how to get in touch."],
+    stack: [],
+    stackConfirmed: false,
+    decisions: ["Design around listening and speaking, with large touch targets and high contrast for people who use the screen."],
+    outcome: "The public site communicates the accessibility goals and planned interactions. Offline operation was unavailable to test.",
+    hero: pending("AccessTalk public website"),
+    screenshots: [],
+  },
+  {
+    slug: "soilsm",
+    rank: 12,
+    status: "Live",
+    title: "SoilSM",
+    oneLiner: "An agricultural technology project, branded SoilSmart, for understanding soil conditions and making irrigation decisions.",
+    filters: ["AgriTech", "AI"],
+    tags: ["AgriTech", "Soil monitoring"],
+    liveUrl: "https://soilsm-web.vercel.app/",
+    // TODO [CONFIRM]: exact role, stack and which sensor and app features shipped.
+    overview: "The SoilSmart site describes affordable soil sensors, irrigation automation and AI guidance for smallholder farmers. It presents offline mobile access as part of the product plan.",
+    problem: "Farmers need to make decisions about water and soil inputs with limited access to timely measurements.",
+    publicSurface: true,
+    built: ["Public sections describing soil testing, smart irrigation, crop monitoring and fertilizer guidance.", "An illustrated mobile dashboard and links to account registration and sign-in."],
+    stack: ["Next.js"],
+    stackConfirmed: true,
+    decisions: ["Present soil measurements alongside suggested actions so a reading can inform a farming decision."],
+    outcome: "The public site explains the approach and illustrates the intended dashboard. Field outcomes and sensor connectivity were unavailable to verify.",
+    hero: pending("SoilSmart agriculture website"),
+    screenshots: [],
+  },
+  {
+    slug: "gerayo-amahoro",
+    rank: 13,
+    status: "Live",
+    title: "Gerayo Amahoro",
+    oneLiner: "A Rwanda-focused delivery platform with a public introduction to logistics and mobile order tracking.",
+    filters: ["SaaS"],
+    tags: ["Logistics", "Delivery platform"],
+    liveUrl: "https://gerayo-amahoro-web-app.vercel.app/",
+    // TODO [CONFIRM]: exact role, stack and access to a delivery dashboard.
+    overview: "The public site presents Gerayo Amahoro as a delivery service for businesses in Rwanda. Its mobile section describes tracking, managing orders and communicating with drivers.",
+    problem: "A business arranging deliveries needs to know where an order is and how to reach the person carrying it.",
+    publicSurface: true,
+    built: ["A public landing page and company account registration form.", "A mobile app overview illustrating booking and a driver earnings screen."],
+    stack: ["Next.js"],
+    stackConfirmed: true,
+    decisions: ["Explain the delivery offer before sign-up and give tracking and driver communication dedicated space in the mobile overview."],
+    outcome: "The public page describes the service and illustrates intended mobile flows. Delivery fulfilment and payments were unavailable to test.",
+    hero: pending("Gerayo Amahoro delivery website"),
+    screenshots: [],
+  },
+  {
     slug: "guestroll",
     status: "Live",
     title: "Guestroll",
     oneLiner:
       "A digital disposable camera for events. Guests scan a QR code, shoot from their browser, and every photo lands in one shared album.",
-    filters: ["Full-stack", "Design"],
+    filters: ["Events", "UI/UX"],
     tags: ["Full-stack", "Mobile web", "Product"],
-    homeOrder: 1,
+    rank: 2,
     liveUrl: "https://guestroll.pro",
     // TODO [CONFIRM]: sole builder or with a team. Role below does not claim either.
     // TODO [CONFIRM exact stack]: Next.js, TypeScript, PostgreSQL, object storage and a payments provider are the working assumption only.
@@ -98,9 +205,9 @@ const projectData: Project[] = [
     status: "Live",
     title: "RizeUp",
     oneLiner: "An AI confidence coach that turns social confidence into a daily habit.",
-    filters: ["AI", "Full-stack"],
+    filters: ["AI", "UI/UX"],
     tags: ["AI", "Full-stack", "Subscriptions"],
-    homeOrder: 2,
+    rank: 5,
     liveUrl: "https://rizeup.neurolab.cc",
     // TODO [CONFIRM exact stack]: Next.js, an LLM provider, auth, database and billing.
     // TODO [CONFIRM how memory is implemented]. Do not describe a memory system that has not been verified.
@@ -135,9 +242,9 @@ const projectData: Project[] = [
     title: "RCIL",
     oneLiner:
       "A platform for a university research programme, with an AI second reader that challenges a student's argument without writing it for them.",
-    filters: ["AI", "Full-stack"],
+    filters: ["AI", "UI/UX"],
     tags: ["AI", "Education", "Full-stack"],
-    homeOrder: 3,
+    rank: 6,
     liveUrl: "https://lang-lab-gamma.vercel.app",
     // TODO [CONFIRM exact stack]: Next.js, an LLM provider, database and auth.
     overview:
@@ -172,9 +279,9 @@ const projectData: Project[] = [
     status: "Live",
     title: "HealthLink",
     oneLiner: "A healthcare coordination platform connecting patients, doctors and medical institutions.",
-    filters: ["Healthcare", "Full-stack"],
+    filters: ["Healthcare", "UI/UX"],
     tags: ["Healthcare", "Full-stack", "Role-based access"],
-    homeOrder: 4,
+    rank: 7,
     liveUrl: "https://healtlink.echo-solution.com",
     // TODO [CONFIRM the exact feature list]. Items below are the known surface, not a complete spec.
     // TODO [CONFIRM stack]: a Next.js front end is visible. API, database and auth are not confirmed.
@@ -199,11 +306,11 @@ const projectData: Project[] = [
   {
     slug: "face-recognition",
     status: "Demo",
-    title: "Real-time face recognition",
+    title: "Face Recognition and IoT Servo Control",
     oneLiner: "Webcam-based face recognition using ArcFace and five-point facial alignment.",
     filters: ["AI", "Embedded"],
     tags: ["AI", "Computer vision", "Embedded"],
-    homeOrder: 5,
+    rank: 10,
     codeUrl: "https://github.com/leandre000/face-recognition-arcface",
     codeLabel: "ArcFace recognition code",
     // TODO [CONFIRM]: add a link to the complete hardware integration repository if it is public.
@@ -240,9 +347,9 @@ const projectData: Project[] = [
     title: "R-Seeds",
     oneLiner:
       "A funding platform where Rwanda Coding Academy graduates showcase verified projects and receive support from donors worldwide.",
-    filters: ["Full-stack"],
+    filters: ["Education"],
     tags: ["Full-stack", "Social impact"],
-    homeOrder: 6,
+    rank: 9,
     liveUrl: "https://r-seeds-web.onrender.com",
     // TODO [CONFIRM]: role on the project, and the exact stack.
     overview:
@@ -272,35 +379,33 @@ const projectData: Project[] = [
   },
   {
     slug: "telehealth",
+    rank: 4,
     status: "Demo",
     title: "TeleHealth",
-    oneLiner:
-      "An animated landing experience for a telemedicine concept.",
-    filters: ["Healthcare", "Full-stack"],
-    tags: ["Healthcare", "Full-stack"],
-    liveUrl: "https://telehealth-web.vercel.app",
-    // TODO [CONFIRM]: the live page is a loading screen with no visible features.
-    // List only what was actually built, plus role and stack, once that is written down.
-    overview:
-      "The public preview shows the animated opening screen for a telemedicine concept.",
-    built: [],
-    stack: [],
-    stackConfirmed: false,
-    hero: pending("TeleHealth consultation interface"),
-    // TODO: add image exports after confirming the consultation flow.
-    screenshots: [
-      pending("TeleHealth entry screen"),
-      pending("TeleHealth consultation flow"),
-      pending("TeleHealth consultation interface"),
-    ],
+    oneLiner: "A telehealth concept for managing chronic conditions with health tracking, guidance and access to care.",
+    filters: ["Healthcare"],
+    tags: ["Healthcare", "Telemedicine"],
+    liveUrl: "https://telehealth-web.vercel.app/",
+    // TODO [CONFIRM]: exact role, stack, shipped features and non-smartphone workflow.
+    overview: "TeleHealth aims to help people manage chronic conditions, track their health and get personalised advice or find care. The intended audience includes people with and without a smartphone.",
+    problem: "People who need regular care may live far from a clinic or have limited access to smartphones.",
+    publicSurface: true,
+    built: ["The public demo displays the TeleHealth opening screen."],
+    stack: ["Next.js"],
+    stackConfirmed: true,
+    decisions: ["Keep health tracking, guidance and access to care separate in the interface concept. Support for people without smartphones remains a design goal."],
+    outcome: "The public demo remains on its opening screen. The gallery illustrates the product goals.",
+    hero: pending("TeleHealth interface preview"),
+    screenshots: [],
   },
   {
     slug: "the-eye",
+    rank: 11,
     status: "Concept",
     title: "THE EYE",
     oneLiner:
       "An architecture for detecting and responding to floods, fires, landslides, earthquakes and public-security threats.",
-    filters: ["Embedded", "Design"],
+    filters: ["Embedded"],
     tags: ["IoT", "Decision support"],
     label: "Concept",
     // TODO [CONFIRM]: add a public demo URL only if one should be linked.
@@ -341,7 +446,7 @@ export const moreWork: MoreWork[] = [
 
 const captures = captured as Record<string, { desktop?: Shot; mobile?: Shot; gallery: Shot[] }>
 
-export const projects: Project[] = projectData.map(project => {
+export const projects: Project[] = [...projectData].sort((a, b) => a.rank - b.rank).map(project => {
   const media = captures[project.slug]
   if (!media) return project
   return {
@@ -370,8 +475,11 @@ export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug)
 }
 
+export function designProjects() {
+  return projects.filter(project => project.filters.includes("UI/UX"))
+    .map(({ slug, title }) => ({ slug, title }))
+}
+
 export function homeProjects() {
-  return projects
-    .filter((project) => project.homeOrder != null)
-    .sort((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0))
+  return projects.slice(0, 4)
 }

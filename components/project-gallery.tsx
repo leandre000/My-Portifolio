@@ -19,7 +19,7 @@ export function ProjectGallery({ shots, title }: { shots: Shot[]; title: string 
   return <section aria-labelledby="project-gallery-title" className="mt-9">
     <h2 id="project-gallery-title" className="mb-4 text-2xl font-semibold tracking-tight">Project gallery</h2>
     <div className="grid items-start gap-4 sm:grid-cols-2">
-      {shots.map((shot, i) => <button key={shot.src} type="button" aria-label={"Enlarge screenshot: " + shot.alt} className="group relative min-h-11 rounded-2xl text-left" onClick={() => { setIndex(i); dialog.current?.showModal() }}>
+      {shots.map((shot, i) => <button key={shot.src} type="button" aria-label={(shot.kind === "interface-preview" ? "Enlarge interface preview: " : "Enlarge screenshot: ") + shot.alt} className="group relative min-h-11 rounded-2xl text-left" onClick={() => { setIndex(i); dialog.current?.showModal() }}>
         <ProjectFrame shot={shot} title={title} framed={false} sizes="(min-width: 768px) 34vw, 92vw" />
         <span className="absolute right-3 top-3 icon-pill border border-line bg-surface group-hover:text-brand"><Maximize2 size={17} aria-hidden /></span>
       </button>)}
