@@ -30,7 +30,7 @@ For initial testing, use `onboarding@resend.dev` as the sender and the email reg
 ## Update the portfolio
 
 - Run `node scripts/capture.mjs` with Chrome installed to refresh public project captures. Set `CAPTURE_CHROME` to an alternate Chrome executable when needed. Pass project slugs to retry only those captures. Master PNGs stay in the ignored `assets-src/` folder. No account is required or used by the capture script.
-- Add verified certificates to `data/certifications.ts` with the title and issuer. Add a real year, credential URL or public badge only when available. The Rwanda Coding Academy programme and the certificates-on-request card are already present.
+- Add a verified personal certificate to `data/certifications.ts` with its title, issuer and issue date. Put the public PDF in `public/certificates/` and its WebP preview in `public/certificates/previews/`. Extract only the portfolio owner's page from any multi-recipient document before publishing. The gallery at `/certifications` links to each PDF, and the smoke test checks those links.
 - Add referees in `data/references.ts` once they agree to be listed. Add approved quotes in `data/testimonials.ts`. References remain available on request when the list is empty, and testimonials appear only after an entry is added.
 - Run `node scripts/icons.mjs` to regenerate the SL browser, Apple and installable icons. The manifest is in `app/manifest.ts`.
 

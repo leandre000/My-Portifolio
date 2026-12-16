@@ -1,5 +1,4 @@
 import { Award, ArrowUpRight, BookOpen, Cpu, Database, Layers, PenTool, Smartphone, Sparkles } from "lucide-react"
-import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { certifications } from "@/data/certifications"
@@ -51,13 +50,13 @@ export function Education() {
 
 export function Certifications() {
   return <Section id="certifications" title="Certifications and training">
-    <div className="grid gap-3 sm:grid-cols-2">
-      {certifications.map(item => <article key={item.title} className="soft-panel p-6">
-        {item.badgeImage ? <Image src={item.badgeImage} alt="" width={48} height={48} className="mb-4 object-contain" /> : <Award className="mb-4 text-brand" aria-hidden />}
-        <h3 className="font-semibold">{item.title}</h3><p className="mt-2 text-sm text-mute">{item.issuer}{item.year ? " · " + item.year : ""}</p>
-        {item.credentialUrl && <a className="action-pill mt-3 text-brand" href={item.credentialUrl} target="_blank" rel="noopener noreferrer" aria-label={"View credential for " + item.title}>View credential <ArrowUpRight size={16} aria-hidden /></a>}
-      </article>)}
-      <article className="soft-panel flex items-center p-6"><Link prefetch={false} href="/?subject=Other#contact" className="flex min-h-11 items-center gap-3 font-medium hover:text-brand">More certificates available on request <ArrowUpRight size={17} aria-hidden /></Link></article>
+    <div className="soft-panel grid gap-6 p-6 sm:grid-cols-[1fr_auto] sm:items-center sm:p-8">
+      <div>
+        <Award className="mb-4 text-brand" aria-hidden />
+        <h3 className="text-xl font-semibold tracking-tight">{certifications.length} public certificates</h3>
+        <p className="mt-2 max-w-prose text-sm leading-relaxed text-mute">Course and workshop credentials in cybersecurity, software development, and product design. Each certificate has a preview and an open PDF.</p>
+      </div>
+      <Link prefetch={false} href="/certifications" className="action-pill w-fit border border-line text-brand">View certificates <ArrowUpRight size={17} aria-hidden /></Link>
     </div>
   </Section>
 }
