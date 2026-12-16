@@ -1,0 +1,260 @@
+{
+  "healthlink": {
+    "desktop": {
+      "src": "/work/healthlink/preview-desktop-appointments.webp",
+      "avif": "/work/healthlink/preview-desktop-appointments.avif",
+      "alt": "HealthLink: Appointment calendar on desktop. Review example bookings by day and care team.",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAABQAwCdASoSAAsAPwFqrE8rJiQiMAgBYCAJaV/2ADtFL+7gAAD+79do864mPWYikxysHwcIAAA=",
+      "kind": "interface-preview"
+    },
+    "mobile": {
+      "src": "/work/healthlink/preview-mobile-doctor-dashboard.webp",
+      "avif": "/work/healthlink/preview-mobile-doctor-dashboard.avif",
+      "alt": "HealthLink: Doctor dashboard on mobile. See the day’s work at a glance.",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQBACdASoSACcAPwF8tlWrJ6SpJWgBYCAJaQDTJAuNwjUz1XwpgtN1Jrj2BzgA/udX09fJawgjP6EtBtnJ3fRxhdCzUUS/pMDpABp1BonHZpAAAAA=",
+      "kind": "interface-preview"
+    },
+    "gallery": [
+      {
+        "src": "/work/healthlink/preview-desktop-patient-record.webp",
+        "avif": "/work/healthlink/preview-desktop-patient-record.avif",
+        "alt": "HealthLink: Patient record on desktop. A sample record arranged around care history and follow-up.",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAgCdASoSAAsAPwFqrU8rJiQiMAgBYCAJaQAAe/QAAP7v94ijn/TpxdXTp0dJFiOAEAAA",
+        "kind": "interface-preview"
+      },
+      {
+        "src": "/work/healthlink/preview-desktop-doctor-dashboard.webp",
+        "avif": "/work/healthlink/preview-desktop-doctor-dashboard.avif",
+        "alt": "HealthLink: Doctor dashboard on desktop. See the day’s work at a glance.",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAgCdASoSAAsAPwFqrU8rJiQiMAgBYCAJaQAAe/QAAP7v94nSc/6dOLq6dOjpIsRwAgAA",
+        "kind": "interface-preview"
+      },
+      {
+        "src": "/work/healthlink/preview-mobile-doctor-dashboard.webp",
+        "avif": "/work/healthlink/preview-mobile-doctor-dashboard.avif",
+        "alt": "HealthLink: Doctor dashboard on mobile. See the day’s work at a glance.",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQBACdASoSACcAPwF8tlWrJ6SpJWgBYCAJaQDTJAuNwjUz1XwpgtN1Jrj2BzgA/udX09fJawgjP6EtBtnJ3fRxhdCzUUS/pMDpABp1BonHZpAAAAA=",
+        "kind": "interface-preview"
+      }
+    ]
+  },
+  "telehealth": {
+    "desktop": {
+      "src": "/work/telehealth/preview-desktop-chronic-care.webp",
+      "avif": "/work/telehealth/preview-desktop-chronic-care.avif",
+      "alt": "TeleHealth: Chronic care tracker on desktop. Review example blood-pressure and glucose entries alongside your care guidance.",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoSAAsAPwFqrU6rJiQiMAgBYCAJaQDKACIftXKD6AD+7UjGVOtaUj/u3L7ltFkfc4AAAA==",
+      "kind": "interface-preview"
+    },
+    "mobile": {
+      "src": "/work/telehealth/preview-mobile-low-bandwidth.webp",
+      "avif": "/work/telehealth/preview-mobile-low-bandwidth.avif",
+      "alt": "TeleHealth: Low-bandwidth access on mobile. An example of how a care menu could work by text message.",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQBACdASoSACcAPwF4tlQrJyWspWmZkCAJaQDS6Awvv1iWf889NVNm+50AAP7nV8pEXcRB4uck+pe5OD/RYRqBu7/H4Abs76O8htYRNVhVg0Lsx9M4kAAA",
+      "kind": "interface-preview"
+    },
+    "gallery": [
+      {
+        "src": "/work/telehealth/preview-desktop-guidance.webp",
+        "avif": "/work/telehealth/preview-desktop-guidance.avif",
+        "alt": "TeleHealth: Care guidance on desktop. Reminders and next steps arranged in one place.",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAgCdASoSAAsAPwFsrU8rJiQiMAgBYCAJaQAAe/QAAP7v94ijn/TpxdXTp0dJFiOAEAAA",
+        "kind": "interface-preview"
+      },
+      {
+        "src": "/work/telehealth/preview-desktop-low-bandwidth.webp",
+        "avif": "/work/telehealth/preview-desktop-low-bandwidth.avif",
+        "alt": "TeleHealth: Low-bandwidth access on desktop. An example of how a care menu could work by text message.",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAgCdASoSAAsAPwFqrE6rJiQiMAgBYCAJaWllADe2AAD+7/eJ0N0hio3cxOakYlJxNvAgAAA=",
+        "kind": "interface-preview"
+      },
+      {
+        "src": "/work/telehealth/preview-mobile-low-bandwidth.webp",
+        "avif": "/work/telehealth/preview-mobile-low-bandwidth.avif",
+        "alt": "TeleHealth: Low-bandwidth access on mobile. An example of how a care menu could work by text message.",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQBACdASoSACcAPwF4tlQrJyWspWmZkCAJaQDS6Awvv1iWf889NVNm+50AAP7nV8pEXcRB4uck+pe5OD/RYRqBu7/H4Abs76O8htYRNVhVg0Lsx9M4kAAA",
+        "kind": "interface-preview"
+      }
+    ]
+  },
+  "genzura": {
+    "desktop": {
+      "src": "/work/genzura/preview-desktop-stock-dashboard.webp",
+      "avif": "/work/genzura/preview-desktop-stock-dashboard.avif",
+      "alt": "Genzura: Inventory overview on desktop. Review stock and identify items that need replenishment.",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAgCdASoSAAsAPwFqrE6rJiQiMAgBYCAJaWhNADe2AAD+79du/pNm7YuRLhehXEcAIAAA",
+      "kind": "interface-preview"
+    },
+    "mobile": {
+      "src": "/work/genzura/preview-mobile-sales-activity.webp",
+      "avif": "/work/genzura/preview-mobile-sales-activity.avif",
+      "alt": "Genzura: Sales activity on mobile. Illustrative stock movements and example sales activity.",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABwBACdASoSACcAPwF4sVSrJyQopWmZYCAJaQAAIT/7yAMYZ4n6r2ZvuwR/AAD+51fTj9HApcl1rmxWdbvxbzTXwrUuxhOxi5WIGtvQ51tSMAAA",
+      "kind": "interface-preview"
+    },
+    "gallery": [
+      {
+        "src": "/work/genzura/preview-desktop-sales-activity.webp",
+        "avif": "/work/genzura/preview-desktop-sales-activity.avif",
+        "alt": "Genzura: Sales activity on desktop. Illustrative stock movements and example sales activity.",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAgCdASoSAAsAPwForE6rJaQiMAgBYCAJaQAAe/QAAP7v18bH0/6ovu8WX2WzBiOAEAAA",
+        "kind": "interface-preview"
+      },
+      {
+        "src": "/work/genzura/preview-mobile-sales-activity.webp",
+        "avif": "/work/genzura/preview-mobile-sales-activity.avif",
+        "alt": "Genzura: Sales activity on mobile. Illustrative stock movements and example sales activity.",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABwBACdASoSACcAPwF4sVSrJyQopWmZYCAJaQAAIT/7yAMYZ4n6r2ZvuwR/AAD+51fTj9HApcl1rmxWdbvxbzTXwrUuxhOxi5WIGtvQ51tSMAAA",
+        "kind": "interface-preview"
+      }
+    ]
+  },
+  "stoka": {
+    "desktop": {
+      "src": "/work/stoka/preview-desktop-inventory.webp",
+      "avif": "/work/stoka/preview-desktop-inventory.avif",
+      "alt": "Stoka: Stock dashboard on desktop. See product availability and sample reorder alerts.",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoSAAsAPwFqrU8rJiQiMAgBYCAJaWhNWeATu8AA/u/XyZUViO8J4XfpPx4mMPcAAAA=",
+      "kind": "interface-preview"
+    },
+    "mobile": {
+      "src": "/work/stoka/preview-mobile-sales.webp",
+      "avif": "/work/stoka/preview-mobile-sales.avif",
+      "alt": "Stoka: Sales and stock activity on mobile. Review an example history for the shop’s products.",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQBACdASoSACcAPwF6sFSrJ6QopWmZYCAJaQAAIT/75d4084sMv03tXiCoAP7nV9OP0cClyXWuaWjDa69us6MQmJngNAnSyERRQVNQrCrcvytEwAA=",
+      "kind": "interface-preview"
+    },
+    "gallery": [
+      {
+        "src": "/work/stoka/preview-desktop-sales.webp",
+        "avif": "/work/stoka/preview-desktop-sales.avif",
+        "alt": "Stoka: Sales and stock activity on desktop. Review an example history for the shop’s products.",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABwAwCdASoSAAsAPwFqrE8rJiQiMAgBYCAJaQDKACIftXxkx0AA/u1IxlTrWlIPIhvh0WR9zgAAAA==",
+        "kind": "interface-preview"
+      },
+      {
+        "src": "/work/stoka/preview-mobile-sales.webp",
+        "avif": "/work/stoka/preview-mobile-sales.avif",
+        "alt": "Stoka: Sales and stock activity on mobile. Review an example history for the shop’s products.",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQBACdASoSACcAPwF6sFSrJ6QopWmZYCAJaQAAIT/75d4084sMv03tXiCoAP7nV9OP0cClyXWuaWjDa69us6MQmJngNAnSyERRQVNQrCrcvytEwAA=",
+        "kind": "interface-preview"
+      }
+    ]
+  },
+  "face-recognition": {
+    "desktop": {
+      "src": "/work/face-recognition/preview-desktop-monitor.webp",
+      "avif": "/work/face-recognition/preview-desktop-monitor.avif",
+      "alt": "Face Recognition and IoT: Recognition monitor on desktop. An illustrative view of recognition events and the servo prototype.",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAgCdASoSAAsAPwFqrE6rJiQiMAgBYCAJaQAAeyAA/u/RMHJ4f9bJMIbU2e8mJKUAAA==",
+      "kind": "concept-visual"
+    },
+    "mobile": {
+      "src": "/work/face-recognition/preview-mobile-hardware.webp",
+      "avif": "/work/face-recognition/preview-mobile-hardware.avif",
+      "alt": "Face Recognition and IoT: Hardware and message flow on mobile. How a webcam, MQTT broker, ESP32 and servo could work together.",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoSACcAPwF6tVWrJ6SjJWgBYCAJaQDQkAtehBHom6srI+BunI8AAP7nV8wDxi6d3IAVymXI+vj4hLwWGeFg5Usxd5cOxdhfUd5KSGQMdEh0b3Ik0z6X+d4EXVSAAA==",
+      "kind": "concept-visual"
+    },
+    "gallery": [
+      {
+        "src": "/work/face-recognition/preview-desktop-hardware.webp",
+        "avif": "/work/face-recognition/preview-desktop-hardware.avif",
+        "alt": "Face Recognition and IoT: Hardware and message flow on desktop. How a webcam, MQTT broker, ESP32 and servo could work together.",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAgCdASoSAAsAPwFqrU6rJiQiMAgBYCAJaQAAe/QAAP7v0SsP+unLauLqwykxJt4EAA==",
+        "kind": "concept-visual"
+      },
+      {
+        "src": "/work/face-recognition/preview-mobile-hardware.webp",
+        "avif": "/work/face-recognition/preview-mobile-hardware.avif",
+        "alt": "Face Recognition and IoT: Hardware and message flow on mobile. How a webcam, MQTT broker, ESP32 and servo could work together.",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoSACcAPwF6tVWrJ6SjJWgBYCAJaQDQkAtehBHom6srI+BunI8AAP7nV8wDxi6d3IAVymXI+vj4hLwWGeFg5Usxd5cOxdhfUd5KSGQMdEh0b3Ik0z6X+d4EXVSAAA==",
+        "kind": "concept-visual"
+      }
+    ]
+  },
+  "the-eye": {
+    "desktop": {
+      "src": "/work/the-eye/preview-desktop-crisis-map.webp",
+      "avif": "/work/the-eye/preview-desktop-crisis-map.avif",
+      "alt": "THE EYE: Crisis map on desktop. Switch between example hazard layers and see what feeds each alert.",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADwAgCdASoSAAsAPwFqrU8rJaQiMAgBYCAJaQAAetCOQAD+79G/eQCyXcXNlXelgBiOAEAA",
+      "kind": "concept-visual"
+    },
+    "mobile": {
+      "src": "/work/the-eye/preview-mobile-incident-timeline.webp",
+      "avif": "/work/the-eye/preview-mobile-incident-timeline.avif",
+      "alt": "THE EYE: Incident timeline on mobile. An illustrative sequence from the first signal through review.",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoSACcAPwF6tVUrJySjJWgBYCAJaQAAH0Jd71MnztlhJPUAAAD+51fTlUHTHeWoQBHpFPUgbRRRqA8g0TjOpsShyLiDRi5p4iu9FAAA",
+      "kind": "concept-visual"
+    },
+    "gallery": [
+      {
+        "src": "/work/the-eye/preview-desktop-incident-timeline.webp",
+        "avif": "/work/the-eye/preview-desktop-incident-timeline.avif",
+        "alt": "THE EYE: Incident timeline on desktop. An illustrative sequence from the first signal through review.",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAgCdASoSAAsAPwFsrU8rJiQiMAgBYCAJaQAAe/QAAP7v94ijn/TpxdXTp0dJFiOAEAAA",
+        "kind": "concept-visual"
+      },
+      {
+        "src": "/work/the-eye/preview-mobile-incident-timeline.webp",
+        "avif": "/work/the-eye/preview-mobile-incident-timeline.avif",
+        "alt": "THE EYE: Incident timeline on mobile. An illustrative sequence from the first signal through review.",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoSACcAPwF6tVUrJySjJWgBYCAJaQAAH0Jd71MnztlhJPUAAAD+51fTlUHTHeWoQBHpFPUgbRRRqA8g0TjOpsShyLiDRi5p4iu9FAAA",
+        "kind": "concept-visual"
+      }
+    ]
+  }
+}

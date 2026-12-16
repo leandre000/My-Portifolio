@@ -1,6 +1,8 @@
-import { projects } from "@/data/projects"
+import { previewArchives, projects } from "@/data/projects"
 import { site } from "@/data/site"
 import type { MetadataRoute } from "next"
+
+export const dynamic = "force-static"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date()
@@ -14,5 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified,
   }))
 
-  return [...staticRoutes, ...caseStudies]
+  const archive = previewArchives().map(({ slug }) => ({ url: `${site.url}/work/archive/${slug}`, lastModified }))
+  return [...staticRoutes, ...caseStudies, ...archive]
 }

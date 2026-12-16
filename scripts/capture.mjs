@@ -1,7 +1,6 @@
 import { chromium } from "playwright-core"
-import sharp from "sharp"
-import { mkdir, readFile, writeFile } from "node:fs/promises"
-import { join } from "node:path"
+import { readFile, writeFile } from "node:fs/promises"
+import { saveCapture as save } from "./capture-output.mjs"
 
 const targets = [
   ["echo-solutions", "https://www.echo-solution.com/", "Echo Solutions engineering company website", ["Featured Projects", "Want to Work With Us"]],
@@ -44,24 +43,6 @@ async function settle(page) {
       new Promise(resolve => setTimeout(resolve, 1200)),
     ])
   })
-}
-
-async function save(page, slug, name, alt) {
-  const master = join("assets-src", slug, name + ".png")
-  const output = join("public", "work", slug)
-  await mkdir(join("assets-src", slug), { recursive: true })
-  await mkdir(output, { recursive: true })
-  const png = await page.screenshot({ path: master, animations: "disabled" })
-  const image = sharp(png).resize({ width: 2400, withoutEnlargement: true })
-  const webp = await image.clone().webp({ quality: 85 }).toFile(join(output, name + ".webp"))
-  await image.clone().avif({ quality: 82, effort: 2 }).toFile(join(output, name + ".avif"))
-  const blur = await image.clone().resize({ width: 18, withoutEnlargement: true }).webp({ quality: 35 }).toBuffer()
-  return {
-    src: "/work/" + slug + "/" + name + ".webp",
-    avif: "/work/" + slug + "/" + name + ".avif",
-    alt, width: webp.width, height: webp.height,
-    blur: "data:image/webp;base64," + blur.toString("base64"),
-  }
 }
 
 async function capture([slug, url, alt, headings, allowLogin, discoverSections]) {
@@ -120,34 +101,6 @@ async function capture([slug, url, alt, headings, allowLogin, discoverSections])
     } finally {
       await context.close()
     }
-  }
-  if (slug === "telehealth" && !shots.desktop && !shots.mobile) {
-    const html = await readFile("scripts/previews/telehealth.html", "utf8")
-    for (const [profile, viewport, deviceScaleFactor] of profiles) {
-      const page = await browser.newPage({ viewport, deviceScaleFactor })
-      try {
-        await page.setContent(html)
-        await settle(page)
-        const preview = await save(page, slug, profile + "-interface-preview",
-          "TeleHealth interface preview for health tracking, guidance and access to care on " + profile)
-        shots[profile] = { ...preview, kind: "interface-preview" }
-        if (profile === "desktop") {
-          await page.locator("h1").evaluate(heading => { heading.textContent = "Review your health entries." })
-          await page.locator(".hero p:last-child").evaluate(text => {
-            text.textContent = "Open your symptom log to review what you recorded before your next care visit."
-          })
-          await page.locator("li:first-child").evaluate(card => {
-            card.style.borderColor = "#224bc4"
-            card.querySelector("p").textContent = "Example entry: reviewed today. Add symptoms or leave a note for your care visit."
-          })
-          shots.gallery.push({ ...await save(page, slug, "desktop-tracking-preview",
-            "TeleHealth interface preview with the health tracking card and an example symptom log entry selected"), kind: "interface-preview" })
-        }
-      } finally {
-        await page.close()
-      }
-    }
-    shots.gallery.push(shots.mobile)
   }
   if (slug === "rizeup") {
     // The public page's hero embeds previews that can remain empty. Use the visible feature sections.

@@ -9,9 +9,11 @@ export function ProjectFrame({ shot, mobile, title, priority = false, framed = t
   </div>
   const width = shot.width ?? 1280
   const height = shot.height ?? 800
+  const type = shot.kind ?? mobile?.kind
   return <div className={framed ? "overflow-hidden rounded-2xl border border-line bg-canvas shadow-lg" : "overflow-hidden rounded-2xl bg-canvas"}>
     {framed && <div className="flex h-7 items-center gap-1.5 border-b border-line px-3" aria-hidden><i className="size-1.5 rounded-full bg-mute/60" /><i className="size-1.5 rounded-full bg-mute/40" /><i className="size-1.5 rounded-full bg-mute/25" /></div>}
     <div className="relative">
+      {type && <span className="absolute left-3 top-3 z-10 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-ink">Preview</span>}
       <Image
         src={shot.src} alt={shot.alt} width={width} height={height} sizes={sizes} quality={82} priority={priority && !mobile?.src}
         placeholder={shot.blur ? "blur" : "empty"} blurDataURL={shot.blur}
@@ -23,6 +25,8 @@ export function ProjectFrame({ shot, mobile, title, priority = false, framed = t
           className="h-auto w-full object-contain" />
       </div>}
     </div>
-    {(shot.kind === "interface-preview" || mobile?.kind === "interface-preview") && <span className="block border-t border-line px-3 py-2 font-mono text-xs text-mute">Interface preview</span>}
+    {type && <span className="block border-t border-line px-3 py-2 font-mono text-xs text-mute">
+      {type === "concept-visual" ? "Concept visual" : "Interface preview"}
+    </span>}
   </div>
 }

@@ -1,4 +1,5 @@
 import captured from "./captures.json"
+import renderedPreviews from "./interface-previews.json"
 
 import type { ProjectFilter } from "./project-filters"
 
@@ -9,7 +10,7 @@ export type Shot = {
   height?: number
   blur?: string
   alt: string
-  kind?: "interface-preview"
+  kind?: "interface-preview" | "concept-visual"
 }
 
 export type Project = {
@@ -394,7 +395,7 @@ const projectData: Project[] = [
     stack: ["Next.js"],
     stackConfirmed: true,
     decisions: ["Keep health tracking, guidance and access to care separate in the interface concept. Support for people without smartphones remains a design goal."],
-    outcome: "The public demo remains on its opening screen. The gallery illustrates the product goals.",
+    outcome: "The gallery illustrates the product goals. The public demo shows the opening screen.",
     hero: pending("TeleHealth interface preview"),
     screenshots: [],
   },
@@ -444,16 +445,24 @@ export const moreWork: MoreWork[] = [
   { title: "EduPlatform", summary: "Education platform.", liveUrl: "https://eduplatform-iota.vercel.app/", codeUrl: "https://github.com/leandre000/EduPlatform" },
 ]
 
-const captures = captured as Record<string, { desktop?: Shot; mobile?: Shot; gallery: Shot[] }>
+type MediaSet = { desktop?: Shot; mobile?: Shot; gallery: Shot[] }
+const captures = captured as Record<string, MediaSet>
+const previews = renderedPreviews as Record<string, MediaSet>
 
 export const projects: Project[] = [...projectData].sort((a, b) => a.rank - b.rank).map(project => {
   const media = captures[project.slug]
-  if (!media) return project
+  const preview = previews[project.slug]
+  if (!media && !preview) return project
+  const hero = media?.desktop ?? (project.hero.src ? project.hero : preview?.desktop ?? project.hero)
   return {
     ...project,
-    hero: media.desktop ?? project.hero,
-    mobileHero: media.mobile,
-    screenshots: media.gallery.length ? media.gallery : project.screenshots,
+    hero,
+    mobileHero: media?.mobile ?? (hero.kind ? preview?.mobile : undefined),
+    screenshots: [
+      ...(media?.gallery.length ? media.gallery : project.screenshots),
+      ...(preview?.desktop && hero !== preview.desktop ? [preview.desktop] : []),
+      ...(preview?.gallery ?? []),
+    ],
   }
 })
 
@@ -467,8 +476,13 @@ export function archiveProjects() {
   return moreWork.map(item => {
     const slug = item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")
     const media = captures[slug]
-    return { ...item, hero: media?.desktop ?? media?.mobile }
+    const preview = previews[slug]
+    return { ...item, slug, hero: media?.desktop ?? media?.mobile ?? preview?.desktop, previews: preview?.gallery ?? [] }
   })
+}
+
+export function previewArchives() {
+  return archiveProjects().filter(item => item.previews.length)
 }
 
 export function getProject(slug: string) {

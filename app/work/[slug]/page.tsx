@@ -42,7 +42,7 @@ export default async function CaseStudyPage({ params }: Props) {
     </div>
 
     {project.hero.src && <div className="mx-auto mt-8 max-w-[1440px] px-4 sm:px-6">
-      <ProjectMedia slug={project.slug}><ProjectFrame shot={project.hero} mobile={project.mobileHero} title={project.title} priority framed={project.hero.kind === "interface-preview"} sizes="(min-width: 1440px) 1392px, 96vw" /></ProjectMedia>
+      <ProjectMedia slug={project.slug}><ProjectFrame shot={project.hero} mobile={project.mobileHero} title={project.title} priority framed={!!project.hero.kind} sizes="(min-width: 1440px) 1392px, 96vw" /></ProjectMedia>
     </div>}
 
     <div className="site-shell grid gap-8 py-10 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12 lg:py-14">

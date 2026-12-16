@@ -647,45 +647,5 @@
       "height": 2532,
       "blur": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAACQBQCdASoSACcAPwF0s1MrJqSipWsxYCAJYwDCgApa+Rw982oHdYBDTevc9RkpSIm3LyfF8AD+34qyTSZZ4vhmHydtxHCdWtY0cS0XcrSbfJIAYoblkjYvyvreMBDCmX+JvveT5njPF0ZqHQAp2K4D5s95sMWnvZsRw8gneOfjw+FQtctmWjUlx3V25AN1UC8h1o6Y2KvdqZXjow65ArVvGDLfD8PwCTfBwWurRmJVcTyblRHznyZvhKt5vEAAAAA="
     }
-  },
-  "telehealth": {
-    "gallery": [
-      {
-        "src": "/work/telehealth/desktop-tracking-preview.webp",
-        "avif": "/work/telehealth/desktop-tracking-preview.avif",
-        "alt": "TeleHealth interface preview with the health tracking card and an example symptom log entry selected",
-        "width": 2400,
-        "height": 1500,
-        "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQAwCdASoSAAsAPwFsrU8rJiQiMAgBYCAJZAC06CHcOfw2AAD+yjJp+EnHWwE2h8OOAV3fXAKbnH6B5Mh8wTlOSQAAAA==",
-        "kind": "interface-preview"
-      },
-      {
-        "src": "/work/telehealth/mobile-interface-preview.webp",
-        "avif": "/work/telehealth/mobile-interface-preview.avif",
-        "alt": "TeleHealth interface preview for health tracking, guidance and access to care on mobile",
-        "width": 1170,
-        "height": 2532,
-        "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwBACdASoSACcAPwF0rVKrJqOiqrgKAWAgCWMAyywLM9Y9UkX9jSF75pq4AAD+1GC96dWVYMRvQu+B0W7u0V2t0RNVa2Mv+BKvyqX6KVTsQcrasmpQ1O7Cw1ZMTMMoHcAJni0EsPLN2lOJZn8HSbaIHcqB1TGptnmg9ZPaW7qrSkAA",
-        "kind": "interface-preview"
-      }
-    ],
-    "desktop": {
-      "src": "/work/telehealth/desktop-interface-preview.webp",
-      "avif": "/work/telehealth/desktop-interface-preview.avif",
-      "alt": "TeleHealth interface preview for health tracking, guidance and access to care on desktop",
-      "width": 2400,
-      "height": 1500,
-      "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQAwCdASoSAAsAPwFsrU8rJiQiMAgBYCAJZAC06CHcOdZ+wAD+yjJp+E04+X+uli4mcF8T4Oi1XMeQt9dvBb0o7cgAAA==",
-      "kind": "interface-preview"
-    },
-    "mobile": {
-      "src": "/work/telehealth/mobile-interface-preview.webp",
-      "avif": "/work/telehealth/mobile-interface-preview.avif",
-      "alt": "TeleHealth interface preview for health tracking, guidance and access to care on mobile",
-      "width": 1170,
-      "height": 2532,
-      "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwBACdASoSACcAPwF0rVKrJqOiqrgKAWAgCWMAyywLM9Y9UkX9jSF75pq4AAD+1GC96dWVYMRvQu+B0W7u0V2t0RNVa2Mv+BKvyqX6KVTsQcrasmpQ1O7Cw1ZMTMMoHcAJni0EsPLN2lOJZn8HSbaIHcqB1TGptnmg9ZPaW7qrSkAA",
-      "kind": "interface-preview"
-    }
   }
 }
