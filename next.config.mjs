@@ -1,28 +1,19 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: true,
   poweredByHeader: false,
-  eslint: {
-    ignoreDuringBuilds: true,
+  experimental: {
+    inlineCss: true,
   },
-  typescript: {
-    ignoreBuildErrors: true,
+  async redirects() {
+    return [
+      { source: "/about", destination: "/#experience", permanent: true },
+      { source: "/experience", destination: "/#experience", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
+      { source: "/projects", destination: "/work", permanent: true },
+      { source: "/projects/:id", destination: "/work", permanent: true },
+      { source: "/resume", destination: "/cv", permanent: true },
+    ]
   },
-  images: {
-    formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 60,
-    dangerouslyAllowSVG: true,
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-  },
-  webpack: (config, { isServer }) => {
-    if (isServer) {
-      config.externals = config.externals || [];
-      config.externals.push({ canvas: 'commonjs canvas' });
-    }
-    return config;
-  },
-};
+}
 
-export default nextConfig;
+export default nextConfig
