@@ -47,8 +47,6 @@ export const metadata: Metadata = {
     description: site.description,
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/favicon.svg" },
-  manifest: "/manifest.json",
 }
 
 export const viewport: Viewport = {
