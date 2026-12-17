@@ -62,7 +62,7 @@ export function ChatLauncher() {
   function open() {
     setStarted(true)
     setOpened(true)
-    if (matchMedia("(max-width: 639px)").matches) dialog.current?.showModal()
+    if (matchMedia("(max-width: 639px), (hover: none) and (max-height: 500px)").matches) dialog.current?.showModal()
     else dialog.current?.show()
     closeButton.current?.focus()
   }

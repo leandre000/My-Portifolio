@@ -3,7 +3,7 @@ import { designs } from "@/data/design"
 import { designShots } from "@/data/design-shots"
 import { portfolioMetadata } from "@/lib/portfolio-metadata"
 
-export const metadata = portfolioMetadata("Design", "Explore Shema Leandre’s web and mobile interface concepts, view public product screenshots, and request access to original files and prototypes.", "/design")
+export const metadata = portfolioMetadata("Design", "Explore Shema Leandre’s web and mobile interface concepts, view public product screenshots, and request access to original files and prototypes.", "/design", "/design/opengraph-image")
 
 export default function DesignPage() {
   return <DesignGallery cards={designs.map(({ slug, title, category, platform, description, tags }) => (

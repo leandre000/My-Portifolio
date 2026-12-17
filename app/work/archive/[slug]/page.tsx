@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const project = previewArchives().find(item => item.slug === slug)
   return project ? portfolioMetadata(project.title + " interface previews", describeWork(`${project.title} is part of Shema Leandre’s project archive.`,
-    "Explore the interface previews in Shema Leandre’s project archive, with sample data illustrating the layouts."), "/work/archive/" + slug) : {}
+    "Explore the interface previews in Shema Leandre’s project archive, with sample data illustrating the layouts."),
+    "/work/archive/" + slug, "/work/archive/" + slug + "/opengraph-image") : {}
 }
 
 export default async function ArchivePreview({ params }: Props) {

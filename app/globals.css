@@ -130,7 +130,7 @@ html:has(dialog:modal) {
 .portfolio-chat-trigger, .portfolio-chat { right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); }
 .contact-field { scroll-margin-block: 6rem 2rem; }
 .portfolio-chat input { font-size: 1rem; }
-@media (max-width: 639px) {
+@media (max-width: 639px), (hover: none) and (max-height: 500px) {
   .portfolio-chat[open] {
     inset-inline: 0;
     bottom: var(--chat-offset, 0px);
@@ -200,7 +200,7 @@ main :is(img, video) { max-width: 100%; }
 #capabilities { contain-intrinsic-block-size: auto 460px; }
 #common-queries { contain-intrinsic-block-size: auto 960px; }
 .gallery-viewer img { max-height: 70dvh; }
-@media (max-width: 639px) {
+@media (max-width: 639px), (hover: none) and (max-height: 500px) {
   .hero-actions > a { width: 100%; }
   .project-lightbox {
     width: 100%; height: 100vh; height: 100dvh; max-height: none; border-radius: 0;

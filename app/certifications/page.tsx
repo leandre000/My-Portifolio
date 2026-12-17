@@ -4,7 +4,7 @@ import { portfolioMetadata } from "@/lib/portfolio-metadata"
 import { certificateUrl, certifications } from "@/data/certifications"
 import { CertificateViewer } from "@/components/certificate-viewer"
 
-export const metadata = portfolioMetadata("Certifications", "View Shema Leandre’s public certificates in cybersecurity, software development and product design, with issuing organisations and PDF copies.", "/certifications")
+export const metadata = portfolioMetadata("Certifications", "View Shema Leandre’s public certificates in cybersecurity, software development and product design, with issuing organisations and PDF copies.", "/certifications", "/certifications/opengraph-image")
 
 export default function CertificationsPage() {
   return <div className="site-shell section-space">

@@ -1,7 +1,7 @@
 import { site } from "@/data/site"
 import { portfolioMetadata } from "@/lib/portfolio-metadata"
 
-export const metadata = portfolioMetadata("CV", "View or download Shema Leandre’s CV, with his software engineering experience, education and technical skills across backend development and AI.", "/cv")
+export const metadata = portfolioMetadata("CV", "View or download Shema Leandre’s CV, with his software engineering experience, education and technical skills across backend development and AI.", "/cv", "/cv/opengraph-image")
 
 export default function CvPage() {
   return (
