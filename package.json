@@ -4,13 +4,18 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "predev": "npm run chat:knowledge",
     "build": "next build",
+    "prebuild": "npm run chat:knowledge",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "pretypecheck": "npm run chat:knowledge",
+    "chat:knowledge": "tsx scripts/build-chat-knowledge.ts",
     "lint": "eslint .",
     "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "autoprefixer": "^10.4.17",
     "clsx": "^2.1.0",
     "framer-motion": "^12.23.5",
@@ -24,6 +29,7 @@
     "sharp": "^0.33.2",
     "tailwind-merge": "^2.2.1",
     "tailwindcss": "^3.4.1",
+    "unpdf": "1.4.0",
     "zod": "^4.6.6"
   },
   "devDependencies": {
@@ -34,6 +40,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.29",
     "playwright-core": "^1.66.0",
+    "tsx": "^4.23.16",
     "typescript": "^5.3.3"
   }
 }

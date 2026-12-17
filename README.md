@@ -27,6 +27,12 @@ Copy `.env.example` to `.env.local`.
 
 For initial testing, use `onboarding@resend.dev` as the sender and the email registered to the Resend account as the destination. After verifying a sending domain, use an address on that domain and set the production destination. The API sets Reply-To to the visitor's email. The form allows five requests per hour per IP within each running instance. Vercel instances have independent counters.
 
+## Portfolio chat
+
+Set `ANTHROPIC_API_KEY` as a server-only Production secret in Vercel. Set `CHAT_MODEL` to override the default `claude-haiku-5-5`. The chatbot searches public portfolio and CV material when the model is unavailable. Its 15-per-hour IP limit applies within each running server instance. The build regenerates the server knowledge from an allowlist of public data and the CV PDF.
+
+The public design showcase uses labelled illustrations. Run `npx tsx scripts/design-previews.ts` to regenerate them. Keep private design references in `private/design-links.local.json` and share access only after approving a request.
+
 ## Update the portfolio
 
 - Run `node scripts/capture.mjs` with Chrome installed to refresh public project captures. Set `CAPTURE_CHROME` to an alternate Chrome executable when needed. Pass project slugs to retry only those captures. Master PNGs stay in the ignored `assets-src/` folder. No account is required or used by the capture script.

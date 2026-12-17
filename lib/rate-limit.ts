@@ -3,11 +3,10 @@ type Bucket = { count: number; resetTime: number }
 const buckets = new Map<string, Bucket>()
 
 const WINDOW_MS = 60 * 60 * 1000
-const MAX_REQUESTS = 5
 let nextCleanup = 0
 
 /** Best-effort limit. Serverless isolates do not share this map. */
-export function allowContact(ip: string) {
+function allowRequest(ip: string, limit: number) {
   const now = Date.now()
   if (now >= nextCleanup) {
     for (const [key, bucket] of buckets) {
@@ -23,10 +22,13 @@ export function allowContact(ip: string) {
     return { ok: true as const }
   }
 
-  if (current.count >= MAX_REQUESTS) {
+  if (current.count >= limit) {
     return { ok: false as const, retryAt: current.resetTime }
   }
 
   current.count += 1
   return { ok: true as const }
 }
+
+export const allowContact = (ip: string) => allowRequest("contact:" + ip, 5)
+export const allowChat = (ip: string) => allowRequest("chat:" + ip, 15)

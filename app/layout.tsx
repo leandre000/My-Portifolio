@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
+import { ChatLauncher } from "@/components/chat-launcher"
 import { Providers } from "@/components/providers"
 import { personJsonLd, site } from "@/data/site"
 import type { Metadata, Viewport } from "next"
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {children}
           </main>
           <SiteFooter />
+          <ChatLauncher />
         </Providers>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </body>
