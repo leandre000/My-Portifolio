@@ -97,7 +97,7 @@ export async function POST(request: Request) {
   if (!sources.length) return simpleReply(unknown)
 
   const links = [...new Map([...sources.map(({ title, path }) => ({ title, path })), contactLink].map(link => [link.path, link])).values()].slice(0, 5)
-  const fallback = "The AI service is unavailable. From the portfolio: " + sources[0].text.split(/\s+/).slice(0, 85).join(" ")
+  const fallback = sources[0].text.split(/\s+/).slice(0, 85).join(" ")
   return streamReply(async send => {
     const apiKey = process.env.ANTHROPIC_API_KEY
     if (!apiKey) {

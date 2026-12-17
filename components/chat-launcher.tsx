@@ -36,19 +36,34 @@ export function ChatLauncher() {
 
   useEffect(() => {
     if (!opened) return
+    const viewport = window.visualViewport
+    const panel = dialog.current
+    const position = () => {
+      if (!viewport || !panel) return
+      panel.style.setProperty("--chat-height", viewport.height + "px")
+      panel.style.setProperty("--chat-offset", Math.max(0, innerHeight - viewport.height - viewport.offsetTop) + "px")
+    }
+    position()
+    viewport?.addEventListener("resize", position)
+    viewport?.addEventListener("scroll", position)
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || document.querySelector("dialog:modal")) return
       event.preventDefault()
       dialog.current?.close()
     }
     window.addEventListener("keydown", closeOnEscape)
-    return () => window.removeEventListener("keydown", closeOnEscape)
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape)
+      viewport?.removeEventListener("resize", position)
+      viewport?.removeEventListener("scroll", position)
+    }
   }, [opened])
 
   function open() {
     setStarted(true)
     setOpened(true)
-    dialog.current?.show()
+    if (matchMedia("(max-width: 639px)").matches) dialog.current?.showModal()
+    else dialog.current?.show()
     closeButton.current?.focus()
   }
 
