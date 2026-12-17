@@ -1,5 +1,6 @@
 import Image, { getImageProps, type ImageProps } from "next/image"
 import type { Shot } from "@/data/projects"
+import { FeaturedImage } from "./featured-image"
 
 function FrameImage({ staticFrame, defer, blur, ...props }: ImageProps & { staticFrame: boolean; defer: boolean; blur?: string }) {
   if (staticFrame) {
@@ -9,15 +10,11 @@ function FrameImage({ staticFrame, defer, blur, ...props }: ImageProps & { stati
       // eslint-disable-next-line @next/next/no-img-element
       return <img {...image} alt={props.alt} data-image-reveal="" style={{ background }} />
     }
-    const { src, srcSet, sizes, ...placeholder } = image
     const style = {
       aspectRatio: `${image.width} / ${image.height}`,
       background,
     }
-    // Keep the native responsive sources out of the startup request queue.
-    // eslint-disable-next-line @next/next/no-img-element
-    return <><img {...placeholder} alt={props.alt} fetchPriority="low" data-image-reveal=""
-      data-deferred-src={src} data-deferred-srcset={srcSet} data-deferred-sizes={sizes} style={style} />
+    return <><FeaturedImage {...image} alt={props.alt} fetchPriority="low" data-image-reveal="" style={style} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <noscript><img {...image} alt="" /></noscript>
     </>

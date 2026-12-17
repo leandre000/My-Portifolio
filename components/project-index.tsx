@@ -6,11 +6,13 @@ import Link from "next/link"
 import { m, useReducedMotion } from "framer-motion"
 import { useEffect, useId, useRef, useState, useTransition } from "react"
 import { createPortal } from "react-dom"
-import type { Project } from "@/data/projects"
+import type { Project, Shot } from "@/data/projects"
 import { projectFilters, type ProjectFilter } from "@/data/project-filters"
 import { ProjectBadge } from "./project-details"
 
-export type IndexProject = Pick<Project, "slug" | "title" | "status" | "tags" | "filters" | "year" | "stack" | "hero">
+export type IndexProject = Pick<Project, "slug" | "title" | "status" | "tags" | "filters" | "year" | "stack"> & {
+  hero: Pick<Shot, "src" | "width" | "height">
+}
 
 export function ProjectIndex({ items }: { items: IndexProject[] }) {
   const [filter, setFilter] = useState<ProjectFilter | "All">("All")

@@ -468,7 +468,8 @@ export const projects: Project[] = [...projectData].sort((a, b) => a.rank - b.ra
 
 export function projectIndexItems() {
   return projects.map(({ slug, title, tags, status, filters, year, stack, stackConfirmed, hero }) => ({
-    slug, title, tags, status, filters, year, stack: stackConfirmed ? stack : [], hero,
+    slug, title, tags, status, filters, year, stack: stackConfirmed ? stack : [],
+    hero: { src: hero.src, width: hero.width, height: hero.height },
   }))
 }
 

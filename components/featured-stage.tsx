@@ -2,7 +2,6 @@ import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { ProjectFrame } from "./project-frame"
 import { ProjectBadge, StackChips } from "./project-details"
-import { FeaturedImages } from "./featured-images"
 import type { Project } from "@/data/projects"
 
 export type Featured = Pick<Project, "slug" | "title" | "tags" | "hero" | "mobileHero" | "role" | "status" | "stack" | "oneLiner" | "outcome">
@@ -27,7 +26,6 @@ function StageCard({ project }: { project: Featured }) {
 
 export function FeaturedStage({ projects }: { projects: Featured[] }) {
   return <section id="work" className="site-shell section-space featured-stage">
-    <FeaturedImages />
     <div className="mb-8 flex flex-wrap items-end justify-between gap-3"><h2 className="section-heading !mb-0">Featured projects</h2><Link href="/work" prefetch={false} className="action-pill text-mute hover:text-brand">All projects <ArrowUpRight size={17} aria-hidden /></Link></div>
     <div className="grid gap-5 lg:gap-8">{projects.map(project => <StageCard key={project.slug} project={project} />)}</div>
   </section>

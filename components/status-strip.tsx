@@ -4,10 +4,9 @@ import { useEffect, useRef, useState } from "react"
 
 type Stat = { label: string; value: number; suffix?: string }
 
-export function StatusStrip({ stats }: { stats: readonly Stat[] }) {
-  const [count, setCount] = useState<number[] | null>(null)
-  const numbers = useRef<HTMLDListElement>(null)
+function KigaliClock() {
   const clock = useRef<HTMLTimeElement>(null)
+  const [timeText, setTimeText] = useState("")
 
   useEffect(() => {
     const time = clock.current
@@ -17,7 +16,7 @@ export function StatusStrip({ stats }: { stats: readonly Stat[] }) {
       formatter ??= new Intl.DateTimeFormat("en-GB", {
         timeZone: "Africa/Kigali", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
       })
-      time.textContent = formatter.format(new Date())
+      setTimeText(formatter.format(new Date()))
     }
     let tick: number | undefined
     const stop = () => { window.clearInterval(tick); tick = undefined }
@@ -35,6 +34,13 @@ export function StatusStrip({ stats }: { stats: readonly Stat[] }) {
     observer.observe(element)
     return () => { observer.disconnect(); stop() }
   }, [])
+
+  return <time ref={clock} className="min-w-[8ch] tabular-nums text-ink">{timeText}</time>
+}
+
+export function StatusStrip({ stats }: { stats: readonly Stat[] }) {
+  const [count, setCount] = useState<number[] | null>(null)
+  const numbers = useRef<HTMLDListElement>(null)
 
   useEffect(() => {
     if (!numbers.current || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -62,7 +68,7 @@ export function StatusStrip({ stats }: { stats: readonly Stat[] }) {
           <span className="status-dot size-2 rounded-full bg-brand" aria-hidden /> Available for work
         </span>
         <p className="flex items-center gap-2 font-mono text-xs text-mute">
-          Kigali, Rwanda <span aria-hidden>/</span> <time ref={clock} className="min-w-[8ch] tabular-nums text-ink" /> CAT
+          Kigali, Rwanda <span aria-hidden>/</span> <KigaliClock /> CAT
         </p>
       </div>
       <dl ref={numbers} className="grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-line bg-line sm:grid-cols-4 mt-5">
