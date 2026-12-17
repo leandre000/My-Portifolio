@@ -35,7 +35,7 @@ export function QueriesFallback() {
     <p className="mb-7 text-mute">Questions about how I work and what I offer, answered simply.</p>
     <div className="grid max-w-4xl gap-2.5">
       {faq.map(item => <details key={item.question} className="soft-panel px-4 py-3">
-        <summary className="min-h-8 cursor-pointer font-medium">{item.question}</summary>
+        <summary className="min-h-11 cursor-pointer py-2 font-medium">{item.question}</summary>
         <p className="pb-3 leading-relaxed text-mute">{item.answer}</p>
       </details>)}
     </div>

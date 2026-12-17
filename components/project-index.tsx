@@ -26,7 +26,7 @@ export function ProjectIndex({ items }: { items: IndexProject[] }) {
   const visible = items.filter(item => filter === "All" || item.filters.includes(filter))
 
   function move(event: React.PointerEvent) {
-    if (event.pointerType !== "mouse" || !frame.current) return
+    if (event.pointerType !== "mouse" || !frame.current || !matchMedia("(hover: hover) and (pointer: fine)").matches) return
     const x = Math.max(12, Math.min(event.clientX + 24, innerWidth - 332))
     const y = Math.max(12, Math.min(event.clientY - 100, innerHeight - 238))
     frame.current.style.left = x + "px"
@@ -46,9 +46,10 @@ export function ProjectIndex({ items }: { items: IndexProject[] }) {
     <ul aria-busy={pending} className={"relative divide-y divide-line rounded-[24px] border border-line bg-surface px-3 sm:px-5 " + (pending ? "loading-results" : "")}>
       {visible.map(project => <m.li key={project.slug} layout={reduced ? false : "position"}>
         <Link href={"/work/" + project.slug} prefetch={false} className="group grid min-h-[72px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-xl px-2 py-3 hover:bg-canvas focus-visible:bg-canvas sm:grid-cols-[minmax(0,1fr)_auto_auto]"
-          onPointerEnter={event => { if (event.pointerType === "mouse") { setPreview(project); move(event) } }}
+          onPointerEnter={event => { if (event.pointerType === "mouse" && matchMedia("(hover: hover) and (pointer: fine)").matches) { setPreview(project); move(event) } }}
           onPointerMove={move} onPointerLeave={() => setPreview(null)}
           onFocus={() => {
+            if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return
             if (frame.current) { frame.current.style.left = "auto"; frame.current.style.right = "24px"; frame.current.style.top = "30%" }
             setPreview(project)
           }} onBlur={() => setPreview(null)}>

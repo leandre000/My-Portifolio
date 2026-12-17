@@ -79,7 +79,7 @@ export function SiteHeader() {
   }, [active])
 
   return (
-    <header className="sticky top-0 z-50 h-[80px] px-4 pt-3 sm:px-6">
+    <header className="site-header sticky top-0 z-50 px-4 sm:px-6">
       <div data-hidden={shouldHide} data-compact={compact}
         className="nav-pill mx-auto flex max-w-[1120px] items-center justify-between gap-2 rounded-full border border-line px-2 py-1.5"
         onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
@@ -101,7 +101,7 @@ export function SiteHeader() {
           <button ref={menuButton} type="button" className="icon-pill md:hidden" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded={open} onClick={() => { menu.current?.showModal(); setOpen(true) }}><Menu size={20} aria-hidden /></button>
         </div>
       </div>
-      <dialog id="mobile-menu" ref={menu} aria-label="Mobile menu" className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-6 text-ink md:hidden" onClose={() => setOpen(false)}>
+      <dialog id="mobile-menu" ref={menu} aria-label="Mobile menu" className="mobile-menu fixed inset-0 m-0 max-h-none w-full max-w-none overflow-y-auto bg-canvas text-ink md:hidden" onClose={() => setOpen(false)}>
         <div className="flex justify-between"><span className="self-center font-semibold">{site.name}</span><button type="button" autoFocus aria-label="Close menu" className="icon-pill border border-line" onClick={() => { menu.current?.close(); menuButton.current?.focus() }}><X size={20} aria-hidden /></button></div>
         <nav className="my-8 flex flex-col" aria-label="Mobile">
           {links.map(link => <Link href={link.href} key={link.id} prefetch={false} onClick={() => menu.current?.close()} className="flex min-h-14 items-center border-b border-line text-2xl" aria-current={active === link.id ? "page" : undefined}>{link.label}</Link>)}

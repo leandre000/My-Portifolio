@@ -13,7 +13,7 @@ export function HeroPortrait() {
   return (
     <div className="portrait-stage mx-auto w-full max-w-[420px] md:mx-0 md:justify-self-end"
       onPointerMove={(event) => {
-        if (event.pointerType !== "mouse" || !matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches) return
+        if (event.pointerType !== "mouse" || !matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return
         const target = event.currentTarget
         const box = bounds.current ??= target.getBoundingClientRect()
         const x = (event.clientX - box.left) / box.width - 0.5

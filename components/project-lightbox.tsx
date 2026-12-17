@@ -20,12 +20,12 @@ export function ProjectLightbox({ shots, title, initial, onClose }: {
 
   const current = shots[index]
   return (
-    <dialog ref={dialog} onClose={onClose} aria-label={title + " image gallery"} className="m-auto max-h-[94dvh] w-[min(94vw,1100px)] overflow-auto rounded-[24px] border border-line bg-surface p-4 text-ink backdrop:bg-black/75"
+    <dialog ref={dialog} onClose={onClose} aria-label={title + " image gallery"} className="project-lightbox m-auto max-h-[94dvh] w-[min(94vw,1100px)] overflow-auto rounded-[24px] border border-line bg-surface p-4 text-ink backdrop:bg-black/75"
       onKeyDown={event => { if (event.key === "ArrowRight") { event.preventDefault(); step(1) } if (event.key === "ArrowLeft") { event.preventDefault(); step(-1) } }}
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
       <div className="flex items-center justify-between gap-2 pb-3">
         <p role="status" className="font-mono text-xs text-mute">{index + 1} / {shots.length}</p>
-        <div className="flex gap-1">
+        <div className="flex gap-2">
           {shots.length > 1 && <>
             <button type="button" className="icon-pill border border-line" aria-label="Previous screenshot" onClick={() => step(-1)}><ArrowLeft size={18} aria-hidden /></button>
             <button type="button" className="icon-pill border border-line" aria-label="Next screenshot" onClick={() => step(1)}><ArrowRight size={18} aria-hidden /></button>
