@@ -8,14 +8,14 @@ import { ProjectFrame } from "./project-frame"
 
 const ProjectLightbox = dynamic(() => import("./project-lightbox").then(module => module.ProjectLightbox), { ssr: false })
 
-export function ProjectGallery({ shots, title }: { shots: Shot[]; title: string }) {
+export function ProjectGallery({ shots, title, headingText = "Project gallery" }: { shots: Shot[]; title: string; headingText?: string }) {
   const heading = useId()
   const trigger = useRef<HTMLButtonElement | null>(null)
   const [index, setIndex] = useState<number | null>(null)
   if (!shots.length) return null
 
   return <section aria-labelledby={heading} className="mt-9">
-    <h2 id={heading} className="mb-4 text-2xl font-semibold tracking-tight">Project gallery</h2>
+    <h2 id={heading} className="mb-4 text-2xl font-semibold tracking-tight">{headingText}</h2>
     <div className="grid items-start gap-4 sm:grid-cols-2">
       {shots.map((shot, i) => <button key={shot.src} type="button" aria-label={(shot.kind ? "Enlarge preview: " : "Enlarge screenshot: ") + shot.alt}
         className="group relative min-h-11 rounded-2xl text-left"

@@ -55,7 +55,6 @@ export const faq = [
 ] as const
 
 export const faqJsonLd = {
-  "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: faq.map(({ question, answer }) => ({
     "@type": "Question",

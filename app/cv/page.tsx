@@ -1,11 +1,7 @@
 import { site } from "@/data/site"
-import type { Metadata } from "next"
+import { portfolioMetadata } from "@/lib/portfolio-metadata"
 
-export const metadata: Metadata = {
-  title: "CV",
-  description: `Curriculum vitae of ${site.fullName}, software engineer.`,
-  alternates: { canonical: "/cv" },
-}
+export const metadata = portfolioMetadata("CV", "View or download Shema Leandre’s CV, with his software engineering experience, education and technical skills across backend development and AI.", "/cv")
 
 export default function CvPage() {
   return (
@@ -22,7 +18,8 @@ export default function CvPage() {
       <iframe
         title={`CV of ${site.fullName}`}
         src={site.cvPath}
-        className="mt-8 h-[80vh] w-full border border-line bg-surface"
+        loading="lazy"
+        className="mt-8 h-[80vh] w-full border border-line bg-surface supports-[height:100dvh]:h-[80dvh]"
       />
       <p className="mt-4 max-w-xl text-sm text-mute">
         If your browser cannot display the preview, use Download CV to open the PDF.

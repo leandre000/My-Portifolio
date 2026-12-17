@@ -1,12 +1,8 @@
 import { WorkIndex } from "@/components/work-index"
 import { MotionScene } from "@/components/motion-scene"
-import type { Metadata } from "next"
+import { portfolioMetadata } from "@/lib/portfolio-metadata"
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Case studies and shorter builds by Shema Leandre, across AI, full-stack, healthcare and embedded work.",
-  alternates: { canonical: "/work" },
-}
+export const metadata = portfolioMetadata("Work", "Explore Shema Leandre’s software engineering case studies and shorter builds across backend systems, full-stack development, healthcare and AI.", "/work")
 
 export default function WorkPage() {
   return <MotionScene><WorkIndex /></MotionScene>

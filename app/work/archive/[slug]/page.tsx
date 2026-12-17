@@ -4,6 +4,7 @@ import { previewArchives } from "@/data/projects"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
+import { describeWork, portfolioMetadata } from "@/lib/portfolio-metadata"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -14,10 +15,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const project = previewArchives().find(item => item.slug === slug)
-  return project ? {
-    title: project.title + " interface previews",
-    alternates: { canonical: "/work/archive/" + slug },
-  } : {}
+  return project ? portfolioMetadata(project.title + " interface previews", describeWork(`${project.title} is part of Shema Leandre’s project archive.`,
+    "Explore the interface previews in Shema Leandre’s project archive, with sample data illustrating the layouts."), "/work/archive/" + slug) : {}
 }
 
 export default async function ArchivePreview({ params }: Props) {

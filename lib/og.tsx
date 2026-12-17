@@ -45,7 +45,7 @@ export function ogImage({
           <img src={portrait} alt="Shema Leandre" width={340} height={340}
             style={{ position: "absolute", top: "145px", right: "72px", borderRadius: "24px" }} />
         )}
-        <div style={{ fontSize: "22px", color: "#8FA6B2" }}>shemaleandre.vercel.app</div>
+        <div style={{ fontSize: "22px", color: "#8FA6B2" }}>Shema Leandre · shemaleandre.vercel.app</div>
       </div>
     ),
     { ...ogSize },

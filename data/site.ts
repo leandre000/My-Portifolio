@@ -4,7 +4,7 @@ export const site = {
   role: "Software Engineer",
   title: "Shema Leandre | Software Engineer, Backend and AI",
   description:
-    "Shema Leandre is a software engineer in Kigali. He builds backend systems, full-stack products and AI features for healthcare, events, education and coaching.",
+    "Shema Leandre builds backend systems, full-stack products and AI features in Kigali, with work across healthcare, events, education and coaching.",
   url: "https://shemaleandre.vercel.app",
   email: "iamshemaleandre@gmail.com",
   phoneDisplay: "+250 793 373 953",
@@ -23,10 +23,9 @@ export const site = {
 } as const
 
 export const personJsonLd = {
-  "@context": "https://schema.org",
   "@type": "Person",
-  name: site.fullName,
-  alternateName: site.name,
+  name: site.name,
+  alternateName: site.fullName,
   jobTitle: site.role,
   email: `mailto:${site.email}`,
   telephone: site.phoneTel,

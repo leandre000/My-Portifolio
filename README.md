@@ -31,7 +31,7 @@ For initial testing, use `onboarding@resend.dev` as the sender and the email reg
 
 Set `ANTHROPIC_API_KEY` as a server-only Production secret in Vercel. Set `CHAT_MODEL` to override the default `claude-haiku-5-5`. The chatbot searches public portfolio and CV material when the model is unavailable. Its 15-per-hour IP limit applies within each running server instance. The build regenerates the server knowledge from an allowlist of public data and the CV PDF.
 
-The public design showcase uses labelled illustrations. Run `npx tsx scripts/design-previews.ts` to regenerate them. Keep private design references in `private/design-links.local.json` and share access only after approving a request.
+The public design showcase uses verified public product captures when available and project descriptions for private work. Keep private design references in `private/design-links.local.json` and share access only after approving a request.
 
 ## Update the portfolio
 
@@ -85,3 +85,9 @@ Each case study should have a hero and three to five screenshots. Use sample dat
 | THE EYE | | Decision-support hero, hazard map or feed, signal detail, operator view |
 
 For Design, add one genuine export per slot in `data/design.ts`.
+## Search Console and Bing
+
+1. Add `https://shemaleandre.vercel.app/` as a URL-prefix property in Google Search Console.
+2. Choose HTML tag verification. Save the tag’s content value as `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Vercel Production, redeploy, and verify the property. The tag is omitted when the variable is unset.
+3. Submit `https://shemaleandre.vercel.app/sitemap.xml` under **Sitemaps**.
+4. In Bing Webmaster Tools, import the verified property from Search Console or add the site and use its HTML meta tag. Save the Bing tag’s content value as `NEXT_PUBLIC_BING_SITE_VERIFICATION` and redeploy if using that method. Submit the same sitemap.

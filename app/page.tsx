@@ -12,6 +12,11 @@ import { skillGroups } from "@/data/skills"
 import { faqJsonLd } from "@/data/faq"
 import { showcaseDesignTargets } from "@/data/design"
 import { references } from "@/data/references"
+import { personJsonLd, site } from "@/data/site"
+import { StructuredData } from "@/components/structured-data"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = { alternates: { canonical: "/" } }
 
 const stats = [
   { label: "Case studies", value: projects.length },
@@ -24,7 +29,7 @@ export default function HomePage() {
   const callUrl = process.env.NEXT_PUBLIC_CAL_URL || undefined
   const index = projectIndexItems()
   return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
+    <StructuredData entries={[personJsonLd, { "@type": "WebSite", name: site.name, url: site.url }, faqJsonLd]} />
     <Hero />
     <StatusStrip stats={stats} />
     <SelectedWork />

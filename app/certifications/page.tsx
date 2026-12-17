@@ -1,14 +1,10 @@
 import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
-import type { Metadata } from "next"
+import { portfolioMetadata } from "@/lib/portfolio-metadata"
 import { certificateUrl, certifications } from "@/data/certifications"
 import { CertificateViewer } from "@/components/certificate-viewer"
 
-export const metadata: Metadata = {
-  title: "Certifications",
-  description: "View Shema Leandre’s public certificates in cybersecurity, software development, and product design.",
-  alternates: { canonical: "/certifications" },
-}
+export const metadata = portfolioMetadata("Certifications", "View Shema Leandre’s public certificates in cybersecurity, software development and product design, with issuing organisations and PDF copies.", "/certifications")
 
 export default function CertificationsPage() {
   return <div className="site-shell section-space">

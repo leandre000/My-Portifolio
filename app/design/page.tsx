@@ -1,14 +1,12 @@
 import { DesignGallery } from "@/components/design-gallery"
 import { designs } from "@/data/design"
 import { designShots } from "@/data/design-shots"
-import type { Metadata } from "next"
+import { portfolioMetadata } from "@/lib/portfolio-metadata"
 
-export const metadata: Metadata = {
-  title: "Design",
-  description: "Interface designs by Shema Leandre. Full files and prototypes are available on request.",
-  alternates: { canonical: "/design" },
-}
+export const metadata = portfolioMetadata("Design", "Explore Shema Leandre’s web and mobile interface concepts, view public product screenshots, and request access to original files and prototypes.", "/design")
 
 export default function DesignPage() {
-  return <DesignGallery cards={designs.map(design => ({ ...design, cover: designShots(design.slug)[0] }))} />
+  return <DesignGallery cards={designs.map(({ slug, title, category, platform, description, tags }) => (
+    { slug, title, category, platform, description, tags, cover: designShots(slug)[0] }
+  ))} />
 }

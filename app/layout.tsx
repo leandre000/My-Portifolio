@@ -2,7 +2,7 @@ import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { ChatLauncher } from "@/components/chat-launcher"
 import { Providers } from "@/components/providers"
-import { personJsonLd, site } from "@/data/site"
+import { site } from "@/data/site"
 import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local"
 import "./globals.css"
@@ -33,10 +33,9 @@ export const metadata: Metadata = {
   applicationName: site.name,
   authors: [{ name: site.fullName, url: site.url }],
   creator: site.fullName,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en",
     url: site.url,
     siteName: site.name,
     title: site.title,
@@ -48,9 +47,16 @@ export const metadata: Metadata = {
     description: site.description,
   },
   robots: { index: true, follow: true },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
 }
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F7FAFB" },
     { media: "(prefers-color-scheme: dark)", color: "#0B1F2A" },
@@ -72,7 +78,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteFooter />
           <ChatLauncher />
         </Providers>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </body>
     </html>
   )
