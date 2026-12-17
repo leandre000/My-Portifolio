@@ -6,7 +6,7 @@ import { useEffect, type ReactNode } from "react"
 export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
     const finish = (image: EventTarget | null) => {
-      if (image instanceof HTMLImageElement && image.hasAttribute("data-image-reveal")) image.dataset.imageLoaded = "true"
+      if (image instanceof HTMLImageElement && image.hasAttribute("data-image-reveal") && !image.dataset.deferredSrc) image.dataset.imageLoaded = "true"
     }
     const settle = (event: Event) => finish(event.target)
     document.addEventListener("load", settle, true)

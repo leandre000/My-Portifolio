@@ -115,6 +115,8 @@ html:has(dialog:modal) {
   pointer-events: none;
 }
 [data-image-reveal] img[data-image-reveal]:not([data-image-loaded]) { opacity: 0; }
+.image-skeleton > img[data-deferred-src] { opacity: 0; }
+.image-skeleton > noscript > img { position: absolute; inset: 0; }
 @media (prefers-reduced-motion: no-preference) {
   [data-image-reveal] img[data-image-reveal] { transition: opacity 220ms ease-out; }
   .skeleton, .loading-results::after,
@@ -152,11 +154,13 @@ html:has(dialog:modal) {
 .theme-moon, .light .theme-sun { display: none; }
 .light .theme-moon { display: block; }
 .hero-wash { background: radial-gradient(ellipse at 73% 28%, color-mix(in srgb, var(--brand) var(--wash), transparent), transparent 65%); }
-.portrait-stage { perspective: 1250px; }
 .portrait-frame { box-shadow: 0 30px 58px -24px var(--depth), 0 5px 18px var(--depth); }
 .portrait-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 1px 0 rgb(255 255 255 / .38); }
 .light .stage-card { background: linear-gradient(150deg, #fff 72%, #f1f8f9); box-shadow: 0 22px 46px -32px var(--depth); }
 .portrait-image { transform: scale(1.035) translate(var(--portrait-x, 0), var(--portrait-y, 0)); transition: transform .28s ease-out; }
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .portrait-image { position: absolute; inset: -1.75%; width: 103.5%; height: 103.5%; max-width: none; transform: none; }
+}
 .status-dot { position: relative; }
 .status-dot::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; background: color-mix(in srgb, var(--brand) 14%, transparent); animation: status-pulse 2.1s ease-in-out infinite; }
 @keyframes status-pulse { 50% { transform: scale(1.25); opacity: 0; } }
@@ -192,6 +196,7 @@ html:has(dialog:modal) {
   }
 }
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait-stage { perspective: 1250px; }
   .portrait-frame {
     transform: rotateX(var(--portrait-tilt-x, 0deg)) rotateY(var(--portrait-tilt-y, 0deg));
     transition: transform 420ms cubic-bezier(.2,.75,.2,1);

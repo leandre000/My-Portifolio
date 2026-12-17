@@ -39,7 +39,7 @@ export function HeroPortrait() {
         <picture className="block h-full">
           <source type="image/avif" srcSet={portraitSources} sizes={sizes} />
           {/* The responsive AVIF candidates are encoded in advance and served directly from the CDN. */}
-          <img src="/shema-leandre-hero.webp" alt="Shema Leandre in a black suit" width={880} height={1100} decoding="async" fetchPriority="high"
+          <img src="/shema-leandre-hero.webp" alt="Shema Leandre in a black suit" width={880} height={1100} decoding="sync" fetchPriority="high"
             className="portrait-image h-full w-full object-cover object-top" />
         </picture>
         <figcaption className="absolute bottom-4 left-4 rounded-full bg-black/70 px-4 py-2 font-mono text-xs text-white">Shema Leandre · Kigali, RW</figcaption>
