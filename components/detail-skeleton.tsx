@@ -1,5 +1,5 @@
 export function DetailSkeleton({ label }: { label: string }) {
-  return <section aria-busy="true" aria-label={label} className="site-shell section-space">
+  return <section aria-busy="true" aria-label={label} className="site-shell section-space min-h-screen supports-[height:100svh]:min-h-[100svh]">
     <span className="sr-only">{label}</span>
     <div className="skeleton h-11 w-32 rounded-full" />
     <div className="skeleton mb-4 mt-6 h-14 w-3/4 rounded-xl sm:h-20" />

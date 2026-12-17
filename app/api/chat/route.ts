@@ -97,7 +97,10 @@ export async function POST(request: Request) {
   if (!sources.length) return simpleReply(unknown)
 
   const links = [...new Map([...sources.map(({ title, path }) => ({ title, path })), contactLink].map(link => [link.path, link])).values()].slice(0, 5)
-  const fallback = sources[0].text.split(/\s+/).slice(0, 85).join(" ")
+  const asksForCv = sources[0].path === "/cv" &&
+    /\b(where|find|download|open|link|view|see|get)\b/i.test(question)
+  const fallback = asksForCv ? "You can view or download Shema’s CV on the CV page."
+    : sources[0].text.split(/\s+/).slice(0, 85).join(" ")
   return streamReply(async send => {
     const apiKey = process.env.ANTHROPIC_API_KEY
     if (!apiKey) {
