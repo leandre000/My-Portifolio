@@ -17,10 +17,19 @@ const work = await (await check("/work")).text()
 const indexPaths = [...new Set([...work.matchAll(/href="(\/work\/[^"/]+)"/g)].map(([, path]) => path))]
 assert.deepEqual(indexPaths, cases, "Sitemap and work index must agree on project rank")
 
+const designPage = await (await check("/design")).text()
+const designs = [...new Set([...designPage.matchAll(/href="(\/design\/[^"/]+)"/g)].map(([, path]) => path))]
+assert.deepEqual(designs, ["telehealth", "healthlink", "ride-connect", "lawconnect", "wigo", "braillewalk", "monitor-pro", "wefix"].map(slug => "/design/" + slug))
+assert.deepEqual(publicPaths.filter(path => path.startsWith("/design/")), designs)
+const privateDesignURL = /(?:https?:\/\/|\/\/)(?:www\.)?figma\.com\/(?:design|file|proto)\//i
+assert.doesNotMatch(sitemap, privateDesignURL)
+assert.doesNotMatch(designPage, privateDesignURL)
+
 const paths = new Set([...publicPaths, ...cases.map(path => path + "/opengraph-image"),
   "/robots.txt", "/manifest.webmanifest", "/opengraph-image", "/twitter-image", "/Izere_Shema_Leandre_CV.pdf",
   "/favicon.ico", "/icon.svg", "/apple-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"])
 paths.delete("/work")
+paths.delete("/design")
 const certificates = await (await check("/certifications")).text()
 const certificatePaths = new Set([...certificates.matchAll(/href="(\/certificates\/[^"/]+\.pdf)"/g)].map(([, path]) => path))
 assert(certificatePaths.size > 0, "No PDF credentials linked from the public certificates page")
@@ -28,6 +37,9 @@ certificatePaths.forEach(path => paths.add(path))
 paths.delete("/certifications")
 await Promise.all([...paths].map(async path => {
   const response = await check(path)
+  if (response.headers.get("content-type")?.startsWith("text/html")) {
+    assert(!privateDesignURL.test(await response.text()), "Private design URL on " + path)
+  }
   if (path.endsWith("graph-image") || path === "/twitter-image") {
     assert.match(response.headers.get("content-type") ?? "", /^image\//, path)
   }
@@ -38,4 +50,4 @@ await Promise.all([...paths].map(async path => {
   const iconType = { svg: /^image\/svg\+xml/, ico: /^image\/(?:x-icon|vnd.microsoft.icon)/, png: /^image\/png/ }[path.split(".").pop()]
   if (iconType) assert.match(response.headers.get("content-type") ?? "", iconType, path)
 }))
-console.log(`${paths.size + 3} routes returned HTTP 200. ${cases.length} case studies match the rank order in the sitemap and work index. ${certificatePaths.size} certificate PDFs are public.`)
+console.log(`${paths.size + 4} routes returned HTTP 200, including ${cases.length} case studies, ${designs.length} designs and ${certificatePaths.size} certificate PDFs.`)

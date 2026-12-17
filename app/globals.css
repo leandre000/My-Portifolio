@@ -77,7 +77,7 @@
   top: 1rem;
 }
 
-html:has(dialog[open]) {
+html:has(dialog:modal) {
   overflow: hidden;
 }
 
@@ -98,6 +98,35 @@ html:has(dialog[open]) {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-line { animation: none; }
+}
+
+.skeleton,
+.loading-results::after,
+[data-image-reveal] .image-skeleton:has(> img[data-image-reveal]:not([data-image-loaded]):not(.hidden))::after {
+  background: linear-gradient(100deg, var(--surface) 20%, var(--line) 44%, var(--surface) 69%);
+  background-size: 220% 100%;
+}
+.loading-results::after,
+[data-image-reveal] .image-skeleton:has(> img[data-image-reveal]:not([data-image-loaded]):not(.hidden))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+[data-image-reveal] img[data-image-reveal]:not([data-image-loaded]) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-image-reveal] img[data-image-reveal] { transition: opacity 220ms ease-out; }
+  .skeleton, .loading-results::after,
+  [data-image-reveal] .image-skeleton:has(> img[data-image-reveal]:not([data-image-loaded]):not(.hidden))::after {
+    animation: skeleton-shimmer 1.7s ease-in-out infinite;
+  }
+  @keyframes skeleton-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+}
+.portfolio-chat[open] { display: flex; flex-direction: column; width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100dvh - 95px)); }
+.portfolio-chat-trigger[hidden] { display: none; }
+@media (max-width: 639px) {
+  .portfolio-chat[open] { inset-inline: 8px; bottom: 8px; width: auto; }
 }
 
 .site-shell { width: min(100% - 40px, 1200px); margin-inline: auto; }

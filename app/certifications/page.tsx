@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 import type { Metadata } from "next"
 import { certificateUrl, certifications } from "@/data/certifications"
+import { CertificateViewer } from "@/components/certificate-viewer"
 
 export const metadata: Metadata = {
   title: "Certifications",
@@ -25,8 +26,11 @@ export default function CertificationsPage() {
           <h2 className="text-lg font-semibold tracking-tight">{item.title}</h2>
           <p className="mt-2 text-sm text-mute">{item.issuer}</p>
           <time dateTime={item.issued} className="mt-1 text-sm text-mute">{item.dateLabel}</time>
-          <a href={certificateUrl(item.file)} target="_blank" rel="noopener noreferrer" aria-label={`View certificate for ${item.title} (PDF, opens in a new tab)`}
-            className="action-pill mt-auto w-fit !px-0 pt-1 text-brand">View certificate <ArrowUpRight size={16} aria-hidden /></a>
+          <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
+            <a href={certificateUrl(item.file)} target="_blank" rel="noopener noreferrer" aria-label={`View certificate for ${item.title} (PDF, opens in a new tab)`}
+              className="action-pill w-fit !px-0 text-brand">View certificate <ArrowUpRight size={16} aria-hidden /></a>
+            <CertificateViewer title={item.title} path={certificateUrl(item.file)} />
+          </div>
         </div>
       </li>)}
     </ul>

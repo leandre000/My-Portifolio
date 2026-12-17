@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { m, useReducedMotion } from "framer-motion"
-import { useEffect, useId, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState, useTransition } from "react"
 import { createPortal } from "react-dom"
 import type { Project } from "@/data/projects"
 import { projectFilters, type ProjectFilter } from "@/data/project-filters"
@@ -14,6 +14,7 @@ export type IndexProject = Pick<Project, "slug" | "title" | "status" | "tags" | 
 
 export function ProjectIndex({ items }: { items: IndexProject[] }) {
   const [filter, setFilter] = useState<ProjectFilter | "All">("All")
+  const [pending, startTransition] = useTransition()
   const [preview, setPreview] = useState<IndexProject | null>(null)
   const frame = useRef<HTMLDivElement>(null)
   const [previewHost, setPreviewHost] = useState<HTMLElement | null>(null)
@@ -34,13 +35,13 @@ export function ProjectIndex({ items }: { items: IndexProject[] }) {
   return <>
     <div role="group" aria-label="Filter projects" className="mb-5 flex flex-wrap gap-2">
       {(["All", ...projectFilters] as const).map(item => <button key={item} type="button" aria-pressed={filter === item} className="action-pill relative isolate border border-line text-sm text-mute aria-pressed:text-ink"
-        onClick={() => { setFilter(item); setPreview(null) }}>
+        onClick={() => { setPreview(null); startTransition(() => setFilter(item)) }}>
         {filter === item && <m.span layoutId={reduced ? undefined : indicator} className="absolute inset-0 -z-10 rounded-full bg-surface" />}
         {item}
       </button>)}
     </div>
     <p role="status" className="sr-only">{visible.length} projects</p>
-    <ul className="divide-y divide-line rounded-[24px] border border-line bg-surface px-3 sm:px-5">
+    <ul aria-busy={pending} className={"relative divide-y divide-line rounded-[24px] border border-line bg-surface px-3 sm:px-5 " + (pending ? "loading-results" : "")}>
       {visible.map(project => <m.li key={project.slug} layout={reduced ? false : "position"}>
         <Link href={"/work/" + project.slug} prefetch={false} className="group grid min-h-[72px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-xl px-2 py-3 hover:bg-canvas focus-visible:bg-canvas sm:grid-cols-[minmax(0,1fr)_auto_auto]"
           onPointerEnter={event => { if (event.pointerType === "mouse") { setPreview(project); move(event) } }}
