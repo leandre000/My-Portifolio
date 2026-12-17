@@ -2,22 +2,38 @@
 
 import { useEffect, useRef, useState } from "react"
 
-const formatter = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Africa/Kigali", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
-})
-
 type Stat = { label: string; value: number; suffix?: string }
 
 export function StatusStrip({ stats }: { stats: readonly Stat[] }) {
-  const [time, setTime] = useState("")
   const [count, setCount] = useState<number[] | null>(null)
   const numbers = useRef<HTMLDListElement>(null)
+  const clock = useRef<HTMLTimeElement>(null)
 
   useEffect(() => {
-    const update = () => setTime(formatter.format(new Date()))
-    update()
-    const tick = window.setInterval(update, 1000)
-    return () => window.clearInterval(tick)
+    const time = clock.current
+    if (!time) return
+    let formatter: Intl.DateTimeFormat | undefined
+    const update = () => {
+      formatter ??= new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Africa/Kigali", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+      })
+      time.textContent = formatter.format(new Date())
+    }
+    let tick: number | undefined
+    const stop = () => { window.clearInterval(tick); tick = undefined }
+    const start = () => {
+      if (tick !== undefined) return
+      update()
+      tick = window.setInterval(update, 1000)
+    }
+    const element = time.parentElement
+    if (!element || !("IntersectionObserver" in window)) {
+      start()
+      return stop
+    }
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting ? start() : stop())
+    observer.observe(element)
+    return () => { observer.disconnect(); stop() }
   }, [])
 
   useEffect(() => {
@@ -46,7 +62,7 @@ export function StatusStrip({ stats }: { stats: readonly Stat[] }) {
           <span className="status-dot size-2 rounded-full bg-brand" aria-hidden /> Available for work
         </span>
         <p className="flex items-center gap-2 font-mono text-xs text-mute">
-          Kigali, Rwanda <span aria-hidden>/</span> <time className="min-w-[8ch] tabular-nums text-ink">{time}</time> CAT
+          Kigali, Rwanda <span aria-hidden>/</span> <time ref={clock} className="min-w-[8ch] tabular-nums text-ink" /> CAT
         </p>
       </div>
       <dl ref={numbers} className="grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-line bg-line sm:grid-cols-4 mt-5">

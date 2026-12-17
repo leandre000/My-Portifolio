@@ -64,7 +64,9 @@ export function SiteHeader() {
       element.removeAttribute("data-indicator")
       return
     }
+    const desktop = matchMedia("(min-width: 768px)")
     const position = () => {
+      if (!desktop.matches) return
       element.style.setProperty("--nav-highlight-x", selected.offsetLeft + "px")
       element.style.setProperty("--nav-highlight-width", selected.offsetWidth + "px")
       element.setAttribute("data-indicator", "")

@@ -12,6 +12,7 @@ import { skillGroups } from "@/data/skills"
 import { faqJsonLd } from "@/data/faq"
 import { showcaseDesignTargets } from "@/data/design"
 import { references } from "@/data/references"
+import { Suspense } from "react"
 
 const stats = [
   { label: "Case studies", value: projects.length },
@@ -27,21 +28,25 @@ export default function HomePage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
     <Hero />
     <StatusStrip stats={stats} />
-    <SelectedWork />
-    <section id="project-index" className="site-shell section-space below-fold">
-      <h2 className="section-heading">Project index</h2>
-      <DeferredProjectIndex items={index} fallback={<ProjectIndexFallback items={index} />} />
-      <ProjectArchive />
-    </section>
-    <DeferredCapabilities fallback={<CapabilitiesFallback />} />
-    <ExperienceTimeline />
-    <Services />
-    <DeferredQueries callUrl={callUrl} fallback={<QueriesFallback />} />
-    <Education />
-    <Certifications />
-    <References />
-    <Testimonials />
-    <DeferredContact designTargets={[...designProjects(), ...showcaseDesignTargets]}
-      referenceTargets={references.map(({ slug, name }) => ({ slug, title: name }))} fallback={<ContactFallback />} />
+    <Suspense>
+      <SelectedWork />
+      <section id="project-index" className="site-shell section-space below-fold">
+        <h2 className="section-heading">Project index</h2>
+        <DeferredProjectIndex items={index} fallback={<ProjectIndexFallback items={index} />} />
+        <ProjectArchive />
+      </section>
+      <DeferredCapabilities fallback={<CapabilitiesFallback />} />
+    </Suspense>
+    <Suspense>
+      <ExperienceTimeline />
+      <Services />
+      <DeferredQueries callUrl={callUrl} fallback={<QueriesFallback />} />
+      <Education />
+      <Certifications />
+      <References />
+      <Testimonials />
+      <DeferredContact designTargets={[...designProjects(), ...showcaseDesignTargets]}
+        referenceTargets={references.map(({ slug, name }) => ({ slug, title: name }))} fallback={<ContactFallback />} />
+    </Suspense>
   </>
 }

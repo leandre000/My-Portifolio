@@ -6,7 +6,7 @@ function FrameImage({ staticFrame, blur, ...props }: ImageProps & { staticFrame:
     const { props: image } = getImageProps(props)
     // The native image retains Next's responsive sizing without hydrating the gallery card.
     // eslint-disable-next-line @next/next/no-img-element
-    return <img {...image} alt={props.alt} data-image-reveal="" style={blur ? { background: `center / cover no-repeat url(${blur})` } : undefined} />
+    return <img {...image} alt={props.alt} fetchPriority={props.priority ? "high" : "low"} data-image-reveal="" style={blur ? { background: `center / cover no-repeat url(${blur})` } : undefined} />
   }
   return <Image {...props} alt={props.alt} data-image-reveal="" placeholder={blur ? "blur" : "empty"} blurDataURL={blur} />
 }
