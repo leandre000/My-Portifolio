@@ -4,15 +4,10 @@ import type { ReactNode } from "react"
 import { certifications } from "@/data/certifications"
 import { references } from "@/data/references"
 import { testimonials } from "@/data/testimonials"
+import { referenceRequestHref } from "@/lib/contact-fields"
+import { education, services } from "@/data/offerings"
 
-const services = [
-  [Database, "Backend and API development", "I build and document APIs, data models and integrations for web products."],
-  [Layers, "Full-stack web apps", "I take web applications from interface and data model through deployment."],
-  [Sparkles, "AI features and agents", "I build AI-assisted product features around specific workflows and test their outputs."],
-  [Smartphone, "Mobile apps", "I build mobile interfaces and connect them to the services they depend on."],
-  [PenTool, "UI/UX design", "I map user flows, design interfaces and turn prototypes into working screens."],
-  [Cpu, "Embedded and IoT prototypes", "I prototype sensor and device workflows with microcontrollers and connected software."],
-] as const
+const serviceIcons = [Database, Layers, Sparkles, Smartphone, PenTool, Cpu]
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return <section id={id} className="site-shell section-space below-fold">
@@ -24,10 +19,13 @@ function Section({ id, title, children }: { id: string; title: string; children:
 export function Services() {
   return <Section id="services" title="Services">
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {services.map(([Icon, title, text]) => <article className="soft-panel p-6" key={title}>
+      {services.map(([title, text], index) => {
+        const Icon = serviceIcons[index]
+        return <article className="soft-panel p-6" key={title}>
         <Icon className="mb-5 text-brand" size={25} aria-hidden />
         <h3 className="text-lg font-semibold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-mute">{text}</p>
-      </article>)}
+        </article>
+      })}
     </div>
   </Section>
 }
@@ -35,15 +33,12 @@ export function Services() {
 export function Education() {
   return <Section id="education" title="Education">
     <ol className="grid gap-3 sm:grid-cols-2">
-      <li className="soft-panel p-6"><BookOpen className="mb-5 text-brand" aria-hidden />
-        <h3 className="text-xl font-semibold">Rwanda Coding Academy</h3>
-        <p className="mt-2">Software Programming and Embedded Systems · Graduate</p>
-        <p className="mt-3 text-sm leading-relaxed text-mute">Studied software development, algorithms, AI and machine learning, networking, robotics and embedded systems.</p>
-      </li>
-      <li className="soft-panel p-6"><BookOpen className="mb-5 text-brand" aria-hidden />
-        <h3 className="text-xl font-semibold">GSOB Butare Indatwa n&apos;Inkesha</h3>
-        <p className="mt-2">Ordinary Level</p><p className="mt-3 text-sm text-mute">Butare, Rwanda</p>
-      </li>
+      {education.map(item => <li key={item.school} className="soft-panel p-6">
+        <BookOpen className="mb-5 text-brand" aria-hidden />
+        <h3 className="text-xl font-semibold">{item.school}</h3>
+        <p className="mt-2">{item.programme}</p>
+        <p className="mt-3 text-sm leading-relaxed text-mute">{item.summary}</p>
+      </li>)}
     </ol>
   </Section>
 }
@@ -63,14 +58,16 @@ export function Certifications() {
 
 export function References() {
   return <Section id="references" title="References">
-    <div className="soft-panel flex flex-wrap items-center justify-between gap-4 p-6">
-      <p className="text-lg">References available on request</p>
-      <Link prefetch={false} href="/?subject=References#contact" className="action-pill border border-line">Request references <ArrowUpRight size={17} aria-hidden /></Link>
-    </div>
-    {!!references.length && <ul className="mt-3 grid gap-3 sm:grid-cols-2">{references.map(item => <li className="soft-panel p-6" key={item.name}>
-      <h3 className="font-semibold">{item.name}</h3><p>{item.role} · {item.organisation}</p><p className="text-mute">{item.relationship}</p>
-      {item.contact && <a className="action-pill text-brand" href={item.contact.includes(":") ? item.contact : "mailto:" + item.contact} target="_blank" rel="noopener noreferrer" aria-label={"Contact " + item.name}>Contact referee</a>}
-    </li>)}</ul>}
+    <p className="mb-5 text-mute">Contact details shared with permission.</p>
+    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{references.map(item => <li key={item.slug} className="soft-panel flex flex-col p-6">
+      <h3 className="text-lg font-semibold">{item.name}</h3>
+      <p className="mt-2">{item.role} · {item.organisation}</p>
+      <p className="mb-4 mt-1 text-sm text-mute">{item.relationship}</p>
+      {item.public && item.contact
+        ? <p className="mt-auto text-sm">{item.contact}</p>
+        : <Link prefetch={false} href={referenceRequestHref(item.slug)} className="action-pill mt-auto w-fit border border-line text-brand"
+          aria-label={`Request contact details for ${item.name}`}>Request contact details <ArrowUpRight size={16} aria-hidden /></Link>}
+    </li>)}</ul>
   </Section>
 }
 
