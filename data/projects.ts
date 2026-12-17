@@ -10,7 +10,7 @@ export type Shot = {
   height?: number
   blur?: string
   alt: string
-  kind?: "interface-preview" | "concept-visual"
+  kind?: "interface-preview" | "concept-visual" | "illustrative-preview"
 }
 
 export type Project = {

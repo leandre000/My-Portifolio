@@ -1,118 +1,59 @@
 "use client"
 
-import { designPieces, designTypes, type DesignPiece } from "@/data/design"
-import { designPortfolio, designRequestHref } from "@/lib/contact-fields"
-import { m, useReducedMotion } from "framer-motion"
-import { ArrowLeft, ArrowRight, X } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
-import { useRef, useState } from "react"
+import { ArrowUpRight } from "lucide-react"
+import { useState, useTransition } from "react"
+import { designFilters, type Design, type DesignFilter } from "@/data/design"
+import { designAccessSubject, designPortfolio, designRequestHref } from "@/lib/contact-fields"
+import type { Shot } from "@/data/projects"
 
-export function DesignGallery() {
-  const [active, setActive] = useState(designPieces[0].slug)
-  const [groupBy, setGroupBy] = useState<"project" | "type">("project")
-  const dialog = useRef<HTMLDialogElement>(null)
-  const reduce = useReducedMotion()
-  const groups = groupBy === "type"
-    ? designTypes.map(type => ({ title: type, project: null, pieces: designPieces.filter(piece => piece.type === type) }))
-    : [...new Map(designPieces.map(piece => [piece.project.slug, piece.project])).values()].map(project => ({
-      title: project.title, project, pieces: designPieces.filter(piece => piece.project.slug === project.slug),
-    }))
-  const ordered = groups.flatMap(group => group.pieces)
-  const piece = ordered.find(item => item.slug === active) ?? ordered[0]
+type Card = Design & { cover: Shot }
 
-  function move(offset: number) {
-    setActive(slug => {
-      const index = ordered.findIndex(item => item.slug === slug)
-      return ordered[(index + offset + ordered.length) % ordered.length].slug
-    })
-  }
-
-  return (
-    <div className="site-shell section-space">
-      <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Interface design</h1>
-      <p className="mt-4 max-w-xl leading-relaxed text-mute">
-        Interfaces I have designed from first sketch to shipped screen. Figma files and prototypes are shared on request.
-      </p>
-      <Link href={designRequestHref(designPortfolio.slug)} prefetch={false} className="action-pill mt-6 bg-brand text-canvas">
-        Request design links
-      </Link>
-
-      <div role="group" aria-label="Group designs by" className="mt-10 flex flex-wrap gap-2">
-        {(["project", "type"] as const).map(group => <button type="button" key={group} aria-pressed={groupBy === group}
-          onClick={() => setGroupBy(group)} className="action-pill border border-line text-mute aria-pressed:border-brand aria-pressed:bg-surface aria-pressed:text-ink">
-          By {group}
-        </button>)}
+function DesignCard({ design, featured }: { design: Card; featured: boolean }) {
+  return <article className={"soft-panel flex flex-col overflow-hidden " + (featured ? "lg:grid lg:grid-cols-[1.25fr_.75fr]" : "")}>
+    <Link href={"/design/" + design.slug} prefetch={false} className={"image-skeleton relative block overflow-hidden bg-canvas " + (featured ? "aspect-[3/2] lg:aspect-auto lg:min-h-80" : "aspect-[8/5]")} aria-label={"View " + design.title + " design"}>
+      {design.cover.src && <Image src={design.cover.src} alt={design.cover.alt} fill sizes={featured ? "(min-width: 1024px) 57vw, 92vw" : "(min-width: 1024px) 38vw, (min-width: 640px) 48vw, 92vw"}
+        data-image-reveal="" placeholder={design.cover.blur ? "blur" : "empty"} blurDataURL={design.cover.blur}
+        className="object-contain" priority={design.slug === "telehealth"} />}
+      <span className="absolute left-3 top-3 z-10 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-ink">Illustrative preview</span>
+    </Link>
+    <div className="flex flex-col items-start p-5 sm:p-7">
+      <p className="mb-2 font-mono text-xs text-brand">{design.platform} · {design.category}</p>
+      <h2 className={featured ? "text-3xl font-semibold tracking-tight" : "text-xl font-semibold tracking-tight"}>{design.title}</h2>
+      <p className="mt-2 text-sm leading-relaxed text-mute">{design.description}</p>
+      <p className="mt-3 font-mono text-xs text-mute">Designed in Figma · Access by request</p>
+      <div className="mt-auto flex flex-wrap gap-2 pt-5">
+        <Link prefetch={false} href={"/design/" + design.slug} className="action-pill !px-2 text-brand">View details <ArrowUpRight size={15} aria-hidden /></Link>
+        <Link prefetch={false} href={designRequestHref(design.slug, designAccessSubject)} className="action-pill border border-line" aria-label={"Request access to " + design.title}>Request access</Link>
       </div>
-      {groups.filter(group => group.pieces.length).map(group => <section className="mt-8" key={group.title}>
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-2xl font-semibold tracking-tight">{group.title}</h2>
-          {group.project && <Link href={designRequestHref(group.project.slug)} prefetch={false} className="action-pill border border-line text-brand">
-            Request design links <span className="sr-only">for {group.project.title}</span>
-          </Link>}
-        </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {group.pieces.map(item => (
-          <li key={item.slug}>
-            <button type="button" className="soft-panel block h-full w-full overflow-hidden text-left hover:border-brand"
-              onClick={() => { setActive(item.slug); dialog.current?.showModal() }}>
-              <Frame piece={item} />
-              <span className="block p-5">
-                <span className="block text-lg font-medium tracking-tight">{item.title}</span>
-                <span className="mt-2 block text-sm leading-relaxed text-mute">{item.problem}</span>
-                <span className="mt-4 block font-mono text-xs text-brand">{[item.type, ...item.tools].join(" / ")}</span>
-              </span>
-            </button>
-          </li>
-        ))}
-        </ul>
-      </section>)}
-
-      <dialog
-        ref={dialog}
-        aria-labelledby="design-preview-title"
-        className="m-auto max-h-[90dvh] w-[min(calc(100%-2rem),48rem)] overflow-y-auto rounded-[24px] border border-line bg-surface text-ink backdrop:bg-black/70"
-        onKeyDown={(event) => {
-          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-            event.preventDefault()
-            move(event.key === "ArrowRight" ? 1 : -1)
-          }
-        }}
-        onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close() }}
-      >
-        <div className="flex items-center justify-end gap-1 border-b border-line px-3">
-          <button type="button" className={iconButton} aria-label="Previous design" onClick={() => move(-1)}>
-            <ArrowLeft size={18} strokeWidth={1.5} aria-hidden />
-          </button>
-          <button type="button" className={iconButton} aria-label="Next design" onClick={() => move(1)}>
-            <ArrowRight size={18} strokeWidth={1.5} aria-hidden />
-          </button>
-          <button type="button" className={iconButton} aria-label="Close preview" autoFocus onClick={() => dialog.current?.close()}>
-            <X size={18} strokeWidth={1.5} aria-hidden />
-          </button>
-        </div>
-        <m.div key={piece.slug} initial={{ opacity: reduce ? 0.8 : 0.65 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
-          <Frame piece={piece} large />
-          <div className="p-5" aria-live="polite">
-            <h2 id="design-preview-title" className="text-2xl font-medium tracking-tight">{piece.title}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-mute">{piece.problem}</p>
-            <p className="mt-4 font-mono text-xs text-brand">{piece.tools.join(" / ")}</p>
-            <Link href={designRequestHref(piece.project.slug)} prefetch={false} className="action-pill mt-4 border border-line text-brand">
-              Request design links <span className="sr-only">for {piece.project.title}</span>
-            </Link>
-          </div>
-        </m.div>
-      </dialog>
     </div>
-  )
+  </article>
 }
 
-const iconButton = "inline-flex size-11 items-center justify-center hover:text-brand"
-
-function Frame({ piece, large = false }: { piece: DesignPiece; large?: boolean }) {
-  return (
-    <div className="relative aspect-[16/10] bg-canvas">
-      <Image src={piece.image} alt={piece.title} fill className="object-contain" sizes={large ? "768px" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"} />
+export function DesignGallery({ cards }: { cards: Card[] }) {
+  const [filter, setFilter] = useState<DesignFilter | "All">("All")
+  const [pending, startTransition] = useTransition()
+  const visible = cards.filter(card => filter === "All" || card.tags.includes(filter))
+  const featured = visible.filter(card => cards.indexOf(card) < 3)
+  const remaining = visible.filter(card => cards.indexOf(card) >= 3)
+  return <div className="site-shell section-space">
+    <h1 className="section-heading">Interface design</h1>
+    <p className="max-w-2xl leading-relaxed text-mute">Interfaces I have designed, from first sketch to shipped screen. Figma files and prototypes are private. Request access and I will share them after approval.</p>
+    <div className="my-7 flex flex-wrap gap-2" role="group" aria-label="Filter designs">
+      {(["All", ...designFilters] as const).map(item => <button key={item} type="button" aria-pressed={filter === item}
+        onClick={() => startTransition(() => setFilter(item))}
+        className="action-pill border border-line text-sm text-mute aria-pressed:border-brand aria-pressed:bg-surface aria-pressed:text-ink">{item}</button>)}
     </div>
-  )
+    <p className="sr-only" role="status">{visible.length} designs</p>
+    <div className="relative grid gap-4" aria-busy={pending}>
+      {pending && <div className="skeleton pointer-events-none absolute inset-0 z-20 rounded-[24px]" aria-hidden />}
+      <div className="grid gap-4">{featured.map(card => <DesignCard key={card.slug} design={card} featured />)}</div>
+      {!!remaining.length && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{remaining.map(card => <DesignCard key={card.slug} design={card} featured={false} />)}</div>}
+    </div>
+    <aside className="soft-panel mt-5 flex flex-wrap items-center justify-between gap-4 p-6">
+      <h2 className="text-lg font-semibold">More designs available on request</h2>
+      <Link prefetch={false} href={designRequestHref(designPortfolio.slug, designAccessSubject)} className="action-pill border border-line text-brand">Request access <ArrowUpRight size={16} aria-hidden /></Link>
+    </aside>
+  </div>
 }

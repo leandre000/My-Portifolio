@@ -21,6 +21,7 @@ export const contactSchema = z.object({
     .max(3000, "Message must be 3000 characters or fewer."),
   website: z.string().max(200).optional(),
   project: z.string().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
+  referee: z.string().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
 })
 
 export type ContactPayload = z.infer<typeof contactSchema>

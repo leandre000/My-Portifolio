@@ -1,0 +1,210 @@
+{
+  "telehealth": [
+    {
+      "src": "/design/telehealth/screen-1.webp",
+      "avif": "/design/telehealth/screen-1.avif",
+      "alt": "TeleHealth illustrated care overview",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBACdASoSAAsAPwFqrk8rJiQiMAgBYCAJZQCw7CHgNeZ4gwT/AVPoAAD9w9FBY/svKyLkF8UWcTVBw2JFRq/vuBPNtfTAJEAv9RVTKg1rp8h4KMdsRS+1bbgAAA=="
+    },
+    {
+      "src": "/design/telehealth/screen-2.webp",
+      "avif": "/design/telehealth/screen-2.avif",
+      "alt": "TeleHealth illustrated health tracking",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoSAAsAPwFsrU8rJiQiMAgBYCAJZQCw7CHgRs0obBRtxxwAAPwwVMdEdfM3NUGaTuHTjrYbFkqghZFdc7bS6j/NskVb5NeFCySWoD9TYq3RQfAA"
+    },
+    {
+      "src": "/design/telehealth/screen-3.webp",
+      "avif": "/design/telehealth/screen-3.avif",
+      "alt": "TeleHealth illustrated access to care",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoSAAsAPwForE6rJaQiMAgBYCAJZQCw7CHgEzSqq2XPCTwAAPwwVMdEdfM3NUeMX3pGMdlbO3lZjYGIUEDR+vKplQbDRkCe1XG37GIpsTxXmYAA"
+    }
+  ],
+  "healthlink": [
+    {
+      "src": "/design/healthlink/screen-1.webp",
+      "avif": "/design/healthlink/screen-1.avif",
+      "alt": "HealthLink illustrated coordination overview",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoSAAsAPwForE6rJaQiMAgBYCAJZQCdMoADYHnxsihg9U09/AAA/cPl8KMEigyty3VL7dQ7aEc3LyTGF9qBELCSM9/b3tF8iHdWCFXf8iLJZWwHF8vAAA=="
+    },
+    {
+      "src": "/design/healthlink/screen-2.webp",
+      "avif": "/design/healthlink/screen-2.avif",
+      "alt": "HealthLink illustrated appointment view",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwBACdASoSAAsAPwFqrk8rJiQiMAgBYCAJZQCdMoADYHos8Vha343TAAAA/cPl8KMEigytz6Zk+Lq/U3H9WNRMOLk5JWvYdf6iqmVBrXT4+OJIXKbkc/xUgAA="
+    },
+    {
+      "src": "/design/healthlink/screen-3.webp",
+      "avif": "/design/healthlink/screen-3.avif",
+      "alt": "HealthLink illustrated patient record",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoSAAsAPwFsrU8rJiQiMAgBYCAJZQCdACKUeW7CHhECOSg+AAD9w+XwowSKDK3LdUlXIJzdMJKVNsKddE9Iuv/4dDPokSagpjJU11J4iLDAAA=="
+    }
+  ],
+  "ride-connect": [
+    {
+      "src": "/design/ride-connect/screen-1.webp",
+      "avif": "/design/ride-connect/screen-1.avif",
+      "alt": "RideConnect illustrated mobility overview",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQBACdASoSACcAPwF8tlWrJ6SjJWgBYCAJYwC7AAuN9COwTxOZoOI4hXI8Cgy0cAD+qcv4hLsQBBA69OTdsP+O93kxZngmASqTLxxr6+hC+aZk2zO8Vv0bk5j+E9zECcOVHQUFsPwiVPy5PPTmKlc3gQervhdYtJfpgsQ3YgIC7QRW0/qjmNNbYAA="
+    },
+    {
+      "src": "/design/ride-connect/screen-2.webp",
+      "avif": "/design/ride-connect/screen-2.avif",
+      "alt": "RideConnect illustrated ride layout study",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwBACdASoSACcAPwF6slMrKCSiqrgIAWAgCWUAAB+H4PHSPLQWswWgD8jVSiPsJaAA/qnL+IS7EAQQOvTk3bD/jvd5MWZ4JTE1PrMmcNT6Do/Q1ahTnmgwJORfgcuLZtiWhibQ/gMDLTlnlkO7ojDoUxNBL6FfhjIj/H7NBSorOLAbzb7Jab+AwRLmwAAA"
+    },
+    {
+      "src": "/design/ride-connect/screen-3.webp",
+      "avif": "/design/ride-connect/screen-3.avif",
+      "alt": "RideConnect illustrated mobile interface study",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwBACdASoSACcAPwF6sVSrJ6QkJWmZYCAJYwC7AAuN9CuOD+0pK6hxRojvViurcgAA/qnL+IS7EAQQOvTk3bD/jvd5MWZ4JgEqGExW5NhhYqfoZ5LDgh+IPEN0Xaju+XnESqXhOGVCQrI5uHpBD8swwvE5ThzfZ3o0XoCmAGm7nyyBeo9WeWZAAAA="
+    }
+  ],
+  "lawconnect": [
+    {
+      "src": "/design/lawconnect/screen-1.webp",
+      "avif": "/design/lawconnect/screen-1.avif",
+      "alt": "LawConnect illustrated services overview",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAwCdASoSAAsAPwFsrU8rJiQiMAgBYCAJZwC/OCHgHjym36mIC2AAAP3D0UFj+y8rIt06tgXjQxJ1JGsOK9K6PTngVkWDH9LTxaJFECPN+HV//hXxrRL8ee9l4AAA"
+    },
+    {
+      "src": "/design/lawconnect/screen-2.webp",
+      "avif": "/design/lawconnect/screen-2.avif",
+      "alt": "LawConnect illustrated information layout",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoSAAsAPwFqrU6rJiQiMAgBYCAJZwC/OCKUfGmVeOt+N1UwAP3D5fCae6LH0BOaIDBj3hNFQX6GsyoKVVhmv+B/LSjGZl4kyBr2qWjZxDzuFK2N778AAA=="
+    },
+    {
+      "src": "/design/lawconnect/screen-3.webp",
+      "avif": "/design/lawconnect/screen-3.avif",
+      "alt": "LawConnect illustrated web interface study",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoSAAsAPwFqr0+rJiQiMAgBYCAJZQC/OCKUeW7AgTSG4LnAAP3D5fCae6LH2gDQl4/E+3TK2dv+iZWSHJ18L+QlGMzLxPPfDOOWo7XNk/aGxvffgAA="
+    }
+  ],
+  "wigo": [
+    {
+      "src": "/design/wigo/screen-1.webp",
+      "avif": "/design/wigo/screen-1.avif",
+      "alt": "Wigo illustrated layout study",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQBACdASoSACcAPwF6sVSrJ6QkJWmZYCAJYwC4MApRXadyA1mgG55RAfb3tagIAAD+qcv4i7HVb3DcNkzwxKxyNWKibrye1G6APCJ06Ay26Kn51a0bcmGtpPY9WPi9hs6xCisiok9LJgYxeOYkK49VntMYGxutYEc9lWwZqe/C7gfLgAA="
+    },
+    {
+      "src": "/design/wigo/screen-2.webp",
+      "avif": "/design/wigo/screen-2.avif",
+      "alt": "Wigo illustrated content study",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwBACdASoSACcAPwF4s1IrJ6SiqqgBYCAJYwDMWBQ0mvRHlWW2cRuJ/vzzXuGKsIAA/qnL+Iux1W9w3DZM8MSscjViom49qHexLUrIP0rBTz7/6H2apFKks85z0SC6lSHR54DCsSGmJwC5vVfxNgSWiR5rA5BkZLgH4f214MoIvwAA"
+    },
+    {
+      "src": "/design/wigo/screen-3.webp",
+      "avif": "/design/wigo/screen-3.avif",
+      "alt": "Wigo illustrated component study",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQBACdASoSACcAPwF6sVSrJ6QkJWmZYCAJYwC4MApRXiNJ2aHBdh0NEcMugy1kAAD+qcv4i7HVb3DcNkzwxKxyNWKibrhzbPwEpQ8QDWkn/UUrYuNnZabgeIKn7W0zQFa2NVoGXyB3cm0E6TyQjgzxZfN5956iQVmx8HFl7wO99oOCmzIAAA=="
+    }
+  ],
+  "braillewalk": [
+    {
+      "src": "/design/braillewalk/screen-1.webp",
+      "avif": "/design/braillewalk/screen-1.avif",
+      "alt": "BrailleWalk illustrated navigation overview",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADQBACdASoSACcAPwF6sFSrJ6QjJWmZYCAJZQDHMAtOXdRSBrUBko4jR6Yu45IyIAD+qcricMHOWoSu+cKr/5nDNyY2zZJRrYxdWwAufFcFza9nQPxilWSGF1cHvcEdZz0GpKh2y4/xx8mrqAXu+NF/153SpF91nVd+bvfaDgygWAAA"
+    },
+    {
+      "src": "/design/braillewalk/screen-2.webp",
+      "avif": "/design/braillewalk/screen-2.avif",
+      "alt": "BrailleWalk illustrated route layout study",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBQCdASoSACcAPwF8slMrKCSiqrgIAWAgCWUAyywLDl3SVsiMuYVfFgcEHHcrKc0kAAD+qcricMHOWoSu+cKr/5nDNyY2zZJNH5osu58ViwJxZGqFwlvESSlnuOuwk/Pj6ttS2bwJOhp+f4kH3F2i0y1ouKq51VY+zobwAAA="
+    },
+    {
+      "src": "/design/braillewalk/screen-3.webp",
+      "avif": "/design/braillewalk/screen-3.avif",
+      "alt": "BrailleWalk illustrated high-contrast layout",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACwBACdASoSACcAPwF6sVSrJ6QkJWmZYCAJZQDHMAtOXdRSBrUBPh6TxuF2dzkQAP6pyuJwwc5ahK75wqv/mcM3JjbNkk0frWlARgsNANynYNlhv8Y2lAfOidAVrY1WgZardOvOnRqrUm1PG6SpB+6L5AZu9nKOpBCH8BRdgAAAAA=="
+    }
+  ],
+  "monitor-pro": [
+    {
+      "src": "/design/monitor-pro/screen-1.webp",
+      "avif": "/design/monitor-pro/screen-1.avif",
+      "alt": "MonitorPro illustrated dashboard overview",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAwCdASoSAAsAPwForE6rJaQiMAgBYCAJZQCdACHgHjyjn2O04BgAAP3D0UFj+y8rIt06tgXjQxJ1JGsOK9K6PTngUwKHT/HNjOGae34B1wdqhBDPnRTHK4Jq5gAA"
+    },
+    {
+      "src": "/design/monitor-pro/screen-2.webp",
+      "avif": "/design/monitor-pro/screen-2.avif",
+      "alt": "MonitorPro illustrated panel layout",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoSAAsAPwFsrU8rJiQiMAgBYCAJZQCdACHe6s+1fJe54rgAAP3D0UFj+y8rIuQXxRGuhDit3LyTGF9pb1yhHf8lJX5mXiefH/udMHomU1JoVJ4PAAA="
+    },
+    {
+      "src": "/design/monitor-pro/screen-3.webp",
+      "avif": "/design/monitor-pro/screen-3.avif",
+      "alt": "MonitorPro illustrated status layout",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoSAAsAPwFqrU6rJiQiMAgBYCAJZQCdACHgEzVYUM8sDzUAAP3D0UFj+y8rIuQXxRHENjHZWzt/0R09FoYbf/uBTLW+WcaAnLVxzQ4h53CmCgWAAAA="
+    }
+  ],
+  "wefix": [
+    {
+      "src": "/design/wefix/screen-1.webp",
+      "avif": "/design/wefix/screen-1.avif",
+      "alt": "WeFix illustrated page overview",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoSAAsAPwFsrU8rJiQiMAgBYCAJZQCuHCKUefPWQk7J/cAAAP2/8uBnaPsigWacU3cnE4Ph7l5JjC+1787Xzm9P5VcNqDYav9GPMuo1KMxeaq2oEdsAAA=="
+    },
+    {
+      "src": "/design/wefix/screen-2.webp",
+      "avif": "/design/wefix/screen-2.avif",
+      "alt": "WeFix illustrated content layout",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoSAAsAPwForE6rJaQiMAgBYCAJZQCuHCHgR5ruHpi6WAAA/b/y4GiSFRIJ2v0KEQBEJLfoazKgzX2cC1oY+X/aWrit8s651SBzwoILaIp8qNg0cwFegAAA"
+    },
+    {
+      "src": "/design/wefix/screen-3.webp",
+      "avif": "/design/wefix/screen-3.avif",
+      "alt": "WeFix illustrated interface components",
+      "width": 2400,
+      "height": 1417,
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQBACdASoSAAsAPwFqrU6rJiQiMAgBYCAJZQCuHCHgJFLHgsc73maxwAD9v/LgaJIVEeRHEAGNtasaiYca3yhZ7L4Yn/CwFmAEPzIB9YEnwpmU1FfeN+AA"
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react"
 import type { IndexProject } from "./project-index"
+import type { ContactTargets } from "./contact-section"
 
 const ProjectIndex = lazy(() => import("./home-motion-content").then(module => ({ default: module.HomeProjectIndex })))
 const Capabilities = lazy(() => import("./home-motion-content").then(module => ({ default: module.HomeCapabilities })))
@@ -45,6 +46,6 @@ export function DeferredQueries({ callUrl, fallback }: { callUrl?: string; fallb
   return <OnceNear fallback={fallback}><CommonQueries callUrl={callUrl} /></OnceNear>
 }
 
-export function DeferredContact({ designTargets, fallback }: { designTargets: { slug: string; title: string }[]; fallback: ReactNode }) {
-  return <OnceNear fallback={fallback}><Contact designTargets={designTargets} /></OnceNear>
+export function DeferredContact({ fallback, ...targets }: ContactTargets & { fallback: ReactNode }) {
+  return <OnceNear fallback={fallback}><Contact {...targets} /></OnceNear>
 }

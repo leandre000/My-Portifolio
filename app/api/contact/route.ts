@@ -1,6 +1,8 @@
 import { contactSchema } from "@/lib/contact-schema"
 import { designProjects } from "@/data/projects"
-import { designPortfolio, designSubject } from "@/lib/contact-fields"
+import { showcaseDesignTargets } from "@/data/design"
+import { references } from "@/data/references"
+import { designPortfolio, isDesignSubject } from "@/lib/contact-fields"
 import { allowContact } from "@/lib/rate-limit"
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
@@ -55,12 +57,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true })
   }
 
-  const { name, email, subject, message, project } = parsed.data
-  const design = subject === designSubject && project
-    ? [designPortfolio, ...designProjects()].find(item => item.slug === project)
+  const { name, email, subject, message, project, referee } = parsed.data
+  const design = isDesignSubject(subject) && project
+    ? [designPortfolio, ...designProjects(), ...showcaseDesignTargets].find(item => item.slug === project)
     : undefined
-  if (subject === designSubject && project && !design) {
+  if (isDesignSubject(subject) && project && !design) {
     return NextResponse.json({ error: "Choose a project from the design gallery." }, { status: 400 })
+  }
+  const reference = subject === "References" && referee ? references.find(item => item.slug === referee) : undefined
+  if (subject === "References" && referee && !reference) {
+    return NextResponse.json({ error: "Choose a referee from the portfolio." }, { status: 400 })
   }
 
   const apiKey = process.env.RESEND_API_KEY
@@ -87,11 +93,12 @@ export async function POST(request: Request) {
       from,
       to,
       reply_to: email,
-      subject: `[Portfolio] ${subject}${design ? " · " + design.title : ""} from ${name.replace(/[\r\n]+/g, " ")}`,
+      subject: `[Portfolio] ${subject}${design ? " · " + design.title : ""}${reference ? " · " + reference.name : ""} from ${name.replace(/[\r\n]+/g, " ")}`,
       html: `<p><strong>Name</strong><br />${safeName}</p>
 <p><strong>Email</strong><br />${safeEmail}</p>
 <p><strong>Subject</strong><br />${safeSubject}</p>
 ${design ? "<p><strong>Project</strong><br />" + escapeHtml(design.title) + "</p>" : ""}
+${reference ? "<p><strong>Referee</strong><br />" + escapeHtml(reference.name) + "</p>" : ""}
 <p><strong>Message</strong><br />${safeMessage}</p>`,
     })
     if (!error) return NextResponse.json({ ok: true })

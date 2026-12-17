@@ -3,7 +3,7 @@
 import { SocialLinks } from "./social-links"
 import { Reveal } from "@/components/reveal"
 import { site } from "@/data/site"
-import { contactSubjects, designPortfolio, designSubject, type ContactSubject } from "@/lib/contact-fields"
+import { contactSubjects, designPortfolio, isDesignSubject, type ContactSubject } from "@/lib/contact-fields"
 import { m, useReducedMotion } from "framer-motion"
 import { Check, Mail, MapPin, Phone } from "lucide-react"
 import { useSearchParams } from "next/navigation"
@@ -12,8 +12,9 @@ import { Suspense, useEffect, useState } from "react"
 type Status = "idle" | "loading" | "success" | "error"
 
 type DesignTarget = { slug: string; title: string }
+export type ContactTargets = { designTargets: DesignTarget[]; referenceTargets: DesignTarget[] }
 
-export function ContactSection({ designTargets }: { designTargets: DesignTarget[] }) {
+export function ContactSection({ designTargets, referenceTargets }: ContactTargets) {
   const reduce = useReducedMotion()
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
@@ -23,8 +24,10 @@ export function ContactSection({ designTargets }: { designTargets: DesignTarget[
   const [status, setStatus] = useState<Status>("idle")
   const [formError, setFormError] = useState("")
   const [project, setProject] = useState("")
-  const design = subject === designSubject && (designTargets.find(item => item.slug === project)
+  const [referee, setReferee] = useState("")
+  const design = isDesignSubject(subject) && (designTargets.find(item => item.slug === project)
     ?? (project === designPortfolio.slug ? designPortfolio : undefined))
+  const reference = subject === "References" && referenceTargets.find(item => item.slug === referee)
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -36,7 +39,8 @@ export function ContactSection({ designTargets }: { designTargets: DesignTarget[
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, subject, message, website, project: design ? design.slug : undefined }),
+        body: JSON.stringify({ name, email, subject, message, website, project: design ? design.slug : undefined,
+          referee: reference ? reference.slug : undefined }),
       })
       const body = (await response.json().catch(() => null)) as { error?: string } | null
       if (!response.ok) {
@@ -58,13 +62,14 @@ export function ContactSection({ designTargets }: { designTargets: DesignTarget[
     setMessage("")
     setWebsite("")
     setProject("")
+    setReferee("")
     setFormError("")
     setStatus("idle")
   }
 
   return (
     <section id="contact" className="scroll-mt-16 border-t border-line below-fold">
-      <Suspense fallback={null}><ContactPreset onSubject={setSubject} onProject={setProject} onMessage={setMessage} /></Suspense>
+      <Suspense fallback={null}><ContactPreset onSubject={setSubject} onProject={setProject} onReferee={setReferee} onMessage={setMessage} /></Suspense>
       <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[minmax(0,1fr)_280px]">
         <Reveal>
           <div className="mb-8 flex items-baseline justify-between gap-4">
@@ -152,6 +157,9 @@ export function ContactSection({ designTargets }: { designTargets: DesignTarget[
               {design && <Field label="Project" id="design-project">
                 <input id="design-project" name="project" readOnly value={design.title} className={inputClass} />
               </Field>}
+              {reference && <Field label="Referee" id="reference-name">
+                <input id="reference-name" name="referee" readOnly value={reference.title} className={inputClass} />
+              </Field>}
 
               <Field label="Message" id="message">
                 <textarea
@@ -216,20 +224,24 @@ export function ContactSection({ designTargets }: { designTargets: DesignTarget[
   )
 }
 
-function ContactPreset({ onSubject, onProject, onMessage }: {
+function ContactPreset({ onSubject, onProject, onReferee, onMessage }: {
   onSubject: (subject: ContactSubject) => void
   onProject: (project: string) => void
+  onReferee: (referee: string) => void
   onMessage: (message: string) => void
 }) {
   const params = useSearchParams()
   const subject = params.get("subject")
   const project = params.get("project")
+  const referee = params.get("referee")
   useEffect(() => {
     const preset = contactSubjects.find(value => value === subject)
     if (preset) onSubject(preset)
     onProject(project ?? "")
-    if (preset === designSubject) onMessage("I would like to request the design files and prototypes.")
-  }, [subject, project, onSubject, onProject, onMessage])
+    onReferee(referee ?? "")
+    if (preset && isDesignSubject(preset)) onMessage("I would like to request access to the design files and prototypes.")
+    if (preset === "References" && referee) onMessage("I would like to request contact details for this referee.")
+  }, [subject, project, referee, onSubject, onProject, onReferee, onMessage])
   return null
 }
 

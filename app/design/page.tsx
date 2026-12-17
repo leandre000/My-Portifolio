@@ -1,5 +1,6 @@
 import { DesignGallery } from "@/components/design-gallery"
-import { MotionScene } from "@/components/motion-scene"
+import { designs } from "@/data/design"
+import { designShots } from "@/data/design-shots"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -9,5 +10,5 @@ export const metadata: Metadata = {
 }
 
 export default function DesignPage() {
-  return <MotionScene><DesignGallery /></MotionScene>
+  return <DesignGallery cards={designs.map(design => ({ ...design, cover: designShots(design.slug)[0] }))} />
 }

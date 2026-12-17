@@ -43,3 +43,5 @@ Thumbs.db
 
 # Original Playwright screenshots
 /assets-src/
+/private/
+/generated/

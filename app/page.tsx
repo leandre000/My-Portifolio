@@ -10,6 +10,8 @@ import { designProjects, projectIndexItems, projects } from "@/data/projects"
 import { experienceYears } from "@/data/experience"
 import { skillGroups } from "@/data/skills"
 import { faqJsonLd } from "@/data/faq"
+import { showcaseDesignTargets } from "@/data/design"
+import { references } from "@/data/references"
 
 const stats = [
   { label: "Case studies", value: projects.length },
@@ -39,6 +41,7 @@ export default function HomePage() {
     <Certifications />
     <References />
     <Testimonials />
-    <DeferredContact designTargets={designProjects()} fallback={<ContactFallback />} />
+    <DeferredContact designTargets={[...designProjects(), ...showcaseDesignTargets]}
+      referenceTargets={references.map(({ slug, name }) => ({ slug, title: name }))} fallback={<ContactFallback />} />
   </>
 }

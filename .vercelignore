@@ -3,6 +3,8 @@
 /.vercel/
 /node_modules/
 /assets-src/
+/private/
+/generated/
 .env*
 *.pem
 *.key
