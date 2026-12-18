@@ -39,7 +39,7 @@ export default function HomePage() {
     <Certifications />
     <References />
     <Testimonials />
-    <DeferredContact designTargets={[...designProjects(), ...showcaseDesignTargets]}
+    <DeferredContact designTargets={[...showcaseDesignTargets, ...designProjects()]}
       referenceTargets={references.map(({ slug, name }) => ({ slug, title: name }))} fallback={<ContactFallback />} />
   </>
 }

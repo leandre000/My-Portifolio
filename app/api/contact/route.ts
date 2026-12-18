@@ -59,7 +59,7 @@ export async function POST(request: Request) {
 
   const { name, email, subject, message, project, referee } = parsed.data
   const design = isDesignSubject(subject) && project
-    ? [designPortfolio, ...designProjects(), ...showcaseDesignTargets].find(item => item.slug === project)
+    ? [designPortfolio, ...showcaseDesignTargets, ...designProjects()].find(item => item.slug === project)
     : undefined
   if (isDesignSubject(subject) && project && !design) {
     return NextResponse.json({ error: "Choose a project from the design gallery." }, { status: 400 })
