@@ -28,7 +28,8 @@ async function build() {
     { title: "Contact Shema", text: "Use the portfolio contact form or email Shema at " + site.email + ".", path: "/#contact", terms: ["contact", "email", "reach", "message", "phone"] },
     { title: "Project ranking", text: projects.map(item => item.rank + ". " + item.title).join("; ") + ".", path: "/work", terms: ["rank", "ranking", "projects", "built", "portfolio", "top", "project", "case studies"] },
     ...projects.map(item => ({
-      title: item.title, text: publicText([item.oneLiner, item.overview, item.stackConfirmed && item.stack.length ? "Stack: " + item.stack.join(", ") + "." : "", "Portfolio rank: " + item.rank + "."].filter(Boolean).join(" ")),
+      title: item.title, text: publicText([`Portfolio rank ${item.rank}: ${item.title}.`, item.oneLiner, item.overview === item.oneLiner ? "" : item.overview,
+        item.stackConfirmed && item.stack.length ? "Stack: " + item.stack.join(", ") + "." : ""].filter(Boolean).join(" ")),
       path: "/work/" + item.slug, terms: [item.title.toLowerCase(), item.slug, "project rank " + item.rank],
     })),
     { title: "Experience", text: experience.map(item => item.title + " at " + item.company + " (" + item.period + ").").join(" "), path: "/#experience", terms: ["experience", "employer", "work history", "job", "roles"] },
