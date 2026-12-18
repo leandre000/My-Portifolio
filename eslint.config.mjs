@@ -9,4 +9,4 @@ const config = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 ]
 
-export default config
+export default config;
