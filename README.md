@@ -31,7 +31,9 @@ For initial testing, use `onboarding@resend.dev` as the sender and the email reg
 
 Set `ANTHROPIC_API_KEY` as a server-only Production secret in Vercel. Set `CHAT_MODEL` to override the default `claude-haiku-5-5`. The chatbot searches public portfolio and CV material when the model is unavailable. Its 15-per-hour IP limit applies within each running server instance. The build regenerates the server knowledge from an allowlist of public data and the CV PDF.
 
-The public design showcase uses verified public product captures when available and project descriptions for private work. Keep private design references in `private/design-links.local.json` and share access only after approving a request.
+The design showcase uses the original `public/Mockups/Health-Link.png` board for HealthLink, with responsive AVIF and WebP variants in `public/mockup-media`. Other entries retain their verified content until a matching original is available. Unmatched originals in `public/Mockups` are ignored for releases. Keep private design references in `private/design-links.local.json` and share access only after approving a request.
+
+The homepage features the six highest-ranked case studies. The complete ranked index, filters and More work archive live at `/work`. The four Common Queries and three references feed the build-time chatbot knowledge, with FAQ structured data generated from the same query file.
 
 ## Update the portfolio
 

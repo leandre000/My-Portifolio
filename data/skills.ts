@@ -63,6 +63,7 @@ export const skillGroups: SkillGroup[] = [
     id: "design",
     label: "UI/UX Design",
     items: [
+      "Figma",
       "Interface design",
       "User flows",
       "Wireframes",

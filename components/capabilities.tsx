@@ -2,13 +2,13 @@
 
 import { Reveal } from "@/components/reveal"
 import { skillGroups } from "@/data/skills"
-import { AnimatePresence, m, useReducedMotion } from "framer-motion"
+import { m, useReducedMotion } from "framer-motion"
+import { GitAndGitHubIcons, groupIcons, skillIcons } from "./capability-icons"
 import { useState } from "react"
 
 export function Capabilities() {
   const [active, setActive] = useState(skillGroups[0].id)
   const reduce = useReducedMotion()
-  const group = skillGroups.find((item) => item.id === active) ?? skillGroups[0]
 
   return (
     <section id="capabilities" className="scroll-mt-16 border-t border-line below-fold">
@@ -22,6 +22,7 @@ export function Capabilities() {
         <div className="mt-8 flex flex-wrap gap-1 border-b border-line" role="tablist" aria-label="Skill groups">
           {skillGroups.map((item, index) => {
             const selected = item.id === active
+            const Icon = groupIcons[item.id]
             return (
               <button
                 key={item.id}
@@ -30,7 +31,7 @@ export function Capabilities() {
                 id={`tab-${item.id}`}
                 aria-selected={selected}
                 aria-controls={`panel-${item.id}`}
-                className="relative h-11 shrink-0 px-3 font-mono text-[12px] text-mute aria-selected:text-ink"
+                className="group relative flex min-h-11 shrink-0 items-center gap-2 px-3 font-mono text-xs text-mute aria-selected:text-ink"
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActive(item.id)}
                 onKeyDown={(event) => {
@@ -55,34 +56,31 @@ export function Capabilities() {
                       transition={{ duration: 0.25, ease: "easeOut" }}
                     />
                   ))}
+                <Icon aria-hidden size={20} className="shrink-0 text-mute group-hover:text-brand group-focus-visible:text-brand" />
                 {item.label}
               </button>
             )
           })}
         </div>
 
-        <AnimatePresence mode="wait">
-          <m.div
-            key={group.id}
-            role="tabpanel"
-            tabIndex={0}
-            id={`panel-${group.id}`}
-            aria-labelledby={`tab-${group.id}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="pt-6"
-          >
+        <div className="grid pt-6">
+          {skillGroups.map(group => <div key={group.id} role="tabpanel" id={`panel-${group.id}`} aria-labelledby={`tab-${group.id}`}
+            aria-hidden={group.id !== active} tabIndex={group.id === active ? 0 : -1}
+            className="capability-panel col-start-1 row-start-1 min-w-0 self-start aria-hidden:invisible">
             <ul className="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li key={item} className="rounded-full border border-line bg-surface px-2.5 py-1.5 font-mono text-[13px]">
-                  {item}
+              {group.items.map((item, index) => {
+                const Icon = item === "Git and GitHub" ? GitAndGitHubIcons : skillIcons[item]
+                return <li key={item} className="skill-chip group flex max-w-full items-center gap-2 rounded-full border border-line bg-surface px-3 py-2 font-mono text-[13px]"
+                  style={{ animationDelay: `${index * 32}ms` }}>
+                  <span className="flex shrink-0 items-center gap-1 text-mute group-hover:text-brand">
+                    <Icon aria-hidden size={20} />
+                  </span>
+                  <span>{item}</span>
                 </li>
-              ))}
+              })}
             </ul>
-          </m.div>
-        </AnimatePresence>
+          </div>)}
+        </div>
       </div>
     </section>
   )

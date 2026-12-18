@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",
+    "@icons-pack/react-simple-icons": "^13.16.0",
     "autoprefixer": "^10.4.17",
     "clsx": "^2.1.0",
     "framer-motion": "^12.23.5",
