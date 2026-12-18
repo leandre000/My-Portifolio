@@ -26,7 +26,10 @@ function StageCard({ project }: { project: Featured }) {
 
 export function FeaturedStage({ projects }: { projects: Featured[] }) {
   return <section id="work" className="site-shell section-space featured-stage">
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-3"><h2 className="section-heading !mb-0">Featured projects</h2><Link href="/work" prefetch={false} className="action-pill text-mute hover:text-brand">All projects <ArrowUpRight size={17} aria-hidden /></Link></div>
+    <h2 className="section-heading">Featured projects</h2>
     <div className="grid gap-5 lg:gap-8">{projects.map(project => <StageCard key={project.slug} project={project} />)}</div>
+    <div className="relative mt-8 flex justify-center">
+      <Link href="/work" prefetch={false} className="action-pill border border-line bg-surface text-brand">View all projects <ArrowUpRight size={17} aria-hidden /></Link>
+    </div>
   </section>
 }

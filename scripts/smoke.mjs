@@ -11,8 +11,15 @@ async function check(path) {
 const sitemap = await (await check("/sitemap.xml")).text()
 const publicPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
 const cases = publicPaths.filter(path => /^\/work\/[^/]+$/.test(path))
-assert(cases.length > 0, "No case studies are listed in the sitemap")
+const expectedCases = ["echo-solutions", "guestroll", "move-it", "rizeup", "telehealth", "rcil", "healthlink",
+  "accesstalk", "r-seeds", "face-recognition", "the-eye", "soilsm", "gerayo-amahoro"].map(slug => "/work/" + slug)
+assert.deepEqual(cases, expectedCases, "Sitemap project rank")
 assert.equal(new Set(cases).size, cases.length, "Duplicate case study paths")
+const home = await (await check("/")).text()
+const featured = [...new Set([...home.matchAll(/href="(\/work\/[^"/]+)"/g)].map(([, path]) => path))]
+assert.deepEqual(featured, expectedCases.slice(0, 6), "Only the six highest-ranked case studies are featured")
+assert.match(home, />View all projects /)
+assert.doesNotMatch(home, /id="project-index"/)
 const work = await (await check("/work")).text()
 const indexPaths = [...new Set([...work.matchAll(/href="(\/work\/[^"/]+)"/g)].map(([, path]) => path))]
 assert.deepEqual(indexPaths, cases, "Sitemap and work index must agree on project rank")
@@ -29,6 +36,7 @@ const paths = new Set([...publicPaths, ...cases.map(path => path + "/opengraph-i
   "/robots.txt", "/manifest.webmanifest", "/opengraph-image", "/twitter-image", "/Izere_Shema_Leandre_CV.pdf",
   "/favicon.ico", "/icon.svg", "/apple-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"])
 paths.delete("/work")
+paths.delete("/")
 paths.delete("/design")
 const certificates = await (await check("/certifications")).text()
 const certificatePaths = new Set([...certificates.matchAll(/href="(\/certificates\/[^"/]+\.pdf)"/g)].map(([, path]) => path))
@@ -50,4 +58,4 @@ await Promise.all([...paths].map(async path => {
   const iconType = { svg: /^image\/svg\+xml/, ico: /^image\/(?:x-icon|vnd.microsoft.icon)/, png: /^image\/png/ }[path.split(".").pop()]
   if (iconType) assert.match(response.headers.get("content-type") ?? "", iconType, path)
 }))
-console.log(`${paths.size + 4} routes returned HTTP 200, including ${cases.length} case studies, ${designs.length} designs and ${certificatePaths.size} certificate PDFs.`)
+console.log(`${paths.size + 5} routes returned HTTP 200, including ${cases.length} case studies, ${designs.length} designs and ${certificatePaths.size} certificate PDFs.`)

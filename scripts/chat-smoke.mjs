@@ -4,7 +4,7 @@ const endpoint = new URL("/api/chat", process.argv[2] ?? "http://127.0.0.1:3061"
 const cases = [
   ["What has Shema built?", /Guestroll/i, "/work"],
   ["What is Guestroll?", /guestroll|event/i, "/work/guestroll"],
-  ["Which project is rank 4?", /TeleHealth/i, "/work/telehealth"],
+  ["Which project is rank 4?", /RizeUp/i, "/work/rizeup"],
   ["What is rank 1?", /Echo Solutions/i, "/work/echo-solutions"],
   ["What are his AI skills?", /LangChain|AI|machine learning/i, "/#capabilities"],
   ["Where did Shema study?", /Rwanda Coding Academy/i, "/#education"],
