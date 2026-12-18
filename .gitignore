@@ -45,3 +45,5 @@ Thumbs.db
 /assets-src/
 /private/
 /generated/
+/public/Mockups/*
+!/public/Mockups/Health-Link.png

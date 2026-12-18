@@ -11,6 +11,7 @@ export type Shot = {
   blur?: string
   alt: string
   kind?: "interface-preview" | "concept-visual" | "illustrative-preview"
+  artwork?: { avif: string; webp: string }
 }
 
 export type Project = {
@@ -208,7 +209,7 @@ const projectData: Project[] = [
     oneLiner: "An AI confidence coach that turns social confidence into a daily habit.",
     filters: ["AI", "UI/UX"],
     tags: ["AI", "Full-stack", "Subscriptions"],
-    rank: 5,
+    rank: 4,
     liveUrl: "https://rizeup.neurolab.cc",
     // TODO [CONFIRM exact stack]: Next.js, an LLM provider, auth, database and billing.
     // TODO [CONFIRM how memory is implemented]. Do not describe a memory system that has not been verified.
@@ -380,7 +381,7 @@ const projectData: Project[] = [
   },
   {
     slug: "telehealth",
-    rank: 4,
+    rank: 5,
     status: "Demo",
     title: "TeleHealth",
     oneLiner: "A telehealth concept for managing chronic conditions with health tracking, guidance and access to care.",
@@ -496,5 +497,5 @@ export function designProjects() {
 }
 
 export function homeProjects() {
-  return projects.slice(0, 4)
+  return projects.slice(0, 6)
 }

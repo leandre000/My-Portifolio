@@ -196,10 +196,47 @@ main :is(img, video) { max-width: 100%; }
   }
 }
 #contact { contain-intrinsic-block-size: auto 1040px; }
-#project-index { contain-intrinsic-block-size: auto 850px; }
 #capabilities { contain-intrinsic-block-size: auto 460px; }
 #common-queries { contain-intrinsic-block-size: auto 960px; }
 .gallery-viewer img { max-height: 70dvh; }
+.design-card { transition: border-color 220ms ease; }
+.design-featured-card { background: radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--brand) 9%, transparent), transparent 65%), var(--surface); }
+.design-artwork-cover { padding: clamp(.85rem, 2.5%, 1.5rem); }
+.design-artwork-link { overflow: visible; }
+.design-artwork-blur { display: none; background-size: 100% 100%; }
+[data-image-reveal] .design-artwork:has(img:not([data-image-loaded])) .design-artwork-blur { display: block; }
+.design-lightbox-viewport { max-height: 70dvh; overflow: auto; touch-action: pan-y; cursor: zoom-in; }
+.design-lightbox-viewport[data-zoomed] { touch-action: pan-x pan-y; cursor: grab; }
+.design-lightbox-viewport[data-zoomed]:active { cursor: grabbing; }
+.design-lightbox-viewport img { user-select: none; -webkit-user-drag: none; }
+@media (max-width: 1023px) {
+  .design-gallery-rail { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px; }
+  .design-gallery-rail > button { scroll-snap-align: start; }
+}
+@media (min-width: 1024px) {
+  .design-featured-card:has(.design-artwork-cover) { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .design-featured-card { animation: design-enter 440ms linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .design-artwork-link { animation: design-drift 440ms linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+    @keyframes design-enter { from { opacity: .72; scale: .985; } to { opacity: 1; scale: 1; } }
+    @keyframes design-drift { from { translate: 0 .5rem; } to { translate: 0 0; } }
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .design-card, .skill-chip { transition: transform 220ms ease, border-color 220ms ease; }
+  .design-card:hover, .skill-chip:hover { transform: translateY(-3px); border-color: var(--brand); }
+  .design-artwork img { transition: opacity 220ms ease, scale 280ms ease; }
+  .design-artwork-cover a:hover img { scale: 1.03; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-image-reveal] .design-artwork:has(img:not([data-image-loaded])) .design-artwork-blur { animation: design-image-pulse 1.6s ease-in-out infinite alternate; }
+  @keyframes design-image-pulse { to { opacity: .7; } }
+  .capability-panel[aria-hidden="false"] .skill-chip { animation: skill-enter 180ms ease-out both; }
+  @keyframes skill-enter { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
+}
+::view-transition-group(*) { animation-duration: 360ms; }
 @media (max-width: 639px), (hover: none) and (max-height: 500px) {
   .hero-actions > a { width: 100%; }
   .project-lightbox {
@@ -213,6 +250,8 @@ main :is(img, video) { max-width: 100%; }
   .stage-card:nth-child(2) { top: 104px; }
   .stage-card:nth-child(3) { top: 116px; }
   .stage-card:nth-child(4) { top: 128px; }
+  .stage-card:nth-child(5) { top: 140px; }
+  .stage-card:nth-child(6) { top: 152px; }
   #contact { contain-intrinsic-block-size: auto 760px; }
 }
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {

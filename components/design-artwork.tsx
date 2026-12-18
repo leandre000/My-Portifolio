@@ -1,0 +1,16 @@
+import type { Shot } from "@/data/projects"
+
+export function DesignArtwork({ shot, sizes }: { shot: Shot; sizes: string }) {
+  if (!shot.src || !shot.artwork || !shot.width || !shot.height) return null
+
+  return <picture className="design-artwork relative mx-auto block w-full"
+    style={{ maxWidth: shot.width, aspectRatio: `${shot.width} / ${shot.height}` }}>
+    <source type="image/avif" srcSet={shot.artwork.avif} sizes={sizes} />
+    <source type="image/webp" srcSet={shot.artwork.webp} sizes={sizes} />
+    {/* The original PNG is the fallback for the pre-encoded responsive sources. */}
+    <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} decoding="async" loading="lazy"
+      data-image-reveal="" className="block h-auto w-full object-contain" />
+    {shot.blur && <span aria-hidden className="design-artwork-blur pointer-events-none absolute inset-0"
+      style={{ backgroundImage: `url(${shot.blur})` }} />}
+  </picture>
+}

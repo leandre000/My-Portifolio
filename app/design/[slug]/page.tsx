@@ -5,7 +5,7 @@ import { breadcrumbs, describeWork, portfolioMetadata } from "@/lib/portfolio-me
 import { designs } from "@/data/design"
 import { designShots } from "@/data/design-shots"
 import { designAccessSubject } from "@/lib/contact-fields"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -29,6 +29,7 @@ export default async function DesignDetail({ params }: Props) {
   const design = designs.find(item => item.slug === slug)
   if (!design) notFound()
   const shots = designShots(slug)
+  const next = designs[(designs.indexOf(design) + 1) % designs.length]
   return <article className="site-shell section-space">
     <StructuredData entries={[breadcrumbs("Design", "/design", design.title, "/design/" + slug)]} />
     <Link href="/design" prefetch={false} className="action-pill mb-3 !px-0 text-brand"><ArrowLeft size={16} aria-hidden /> All designs</Link>
@@ -45,6 +46,12 @@ export default async function DesignDetail({ params }: Props) {
       <p className="mt-4 font-mono text-xs text-mute">Tools · Figma</p>
     </section>
     <DesignRequest project={slug} subject={designAccessSubject} />
-    {shots.length > 0 && <ProjectGallery shots={shots} title={design.title} headingText="Public product screenshots" />}
+    {shots.length > 0 && <ProjectGallery shots={shots} title={design.title}
+      headingText={shots[0].artwork ? "Mockup and public product screenshots" : "Public product screenshots"}
+      transitionName={shots[0].artwork ? "design-" + slug : undefined} />}
+    <Link href={"/design/" + next.slug} prefetch={false} className="soft-panel mt-10 flex min-h-11 flex-wrap items-center justify-between gap-4 p-5 hover:border-brand">
+      <span><span className="block text-mute">Next design</span><span className="mt-1 block text-2xl font-semibold">{next.title}</span></span>
+      <ArrowUpRight size={20} className="text-brand" aria-hidden />
+    </Link>
   </article>
 }

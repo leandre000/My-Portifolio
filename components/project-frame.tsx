@@ -1,6 +1,7 @@
 import Image, { getImageProps, type ImageProps } from "next/image"
 import type { Shot } from "@/data/projects"
 import { FeaturedImage } from "./featured-image"
+import { DesignArtwork } from "./design-artwork"
 
 function FrameImage({ staticFrame, defer, blur, ...props }: ImageProps & { staticFrame: boolean; defer: boolean; blur?: string }) {
   if (staticFrame) {
@@ -25,6 +26,7 @@ function FrameImage({ staticFrame, defer, blur, ...props }: ImageProps & { stati
 export function ProjectFrame({ shot, mobile, title, priority = false, framed = true, staticFrame = false, defer = false, sizes = "(min-width: 1024px) 70vw, 100vw" }: {
   shot: Shot; mobile?: Shot; title: string; priority?: boolean; framed?: boolean; staticFrame?: boolean; defer?: boolean; sizes?: string
 }) {
+  if (shot.artwork) return <DesignArtwork shot={shot} sizes={sizes} />
   if (!shot.src) return <div className="grid min-h-44 place-items-center rounded-2xl border border-line bg-canvas px-6 py-10 text-center">
     <span className="text-2xl font-semibold tracking-tight">{title}</span>
   </div>
