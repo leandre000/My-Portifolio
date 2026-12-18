@@ -38,7 +38,7 @@ export function DesignGallery({ designs }: { designs: Design[] }) {
   return <div className="site-shell section-space">
     <h1 className="section-heading">Design portfolio</h1>
     <p className="max-w-2xl leading-relaxed text-mute">Original web, mobile, and graphic design mockups. Request access to the private design files.</p>
-    <div className="design-bento mt-8 grid gap-4 sm:grid-cols-2 lg:gap-5">
+    <div className="design-bento mt-8 grid gap-4 lg:gap-5">
       {designs.map((design, index) => <DesignCard key={design.slug} design={design} featured={index === 0} />)}
     </div>
     <aside className="soft-panel mt-5 flex flex-wrap items-center justify-between gap-4 p-6">
