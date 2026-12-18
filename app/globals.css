@@ -199,12 +199,18 @@ main :is(img, video) { max-width: 100%; }
 #capabilities { contain-intrinsic-block-size: auto 460px; }
 #common-queries { contain-intrinsic-block-size: auto 960px; }
 .gallery-viewer img { max-height: 70dvh; }
-.design-card { transition: border-color 220ms ease; }
-.design-featured-card { background: radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--brand) 9%, transparent), transparent 65%), var(--surface); }
-.design-artwork-cover { padding: clamp(.85rem, 2.5%, 1.5rem); }
-.design-artwork-link { overflow: visible; }
+.design-bento-card { transition: border-color 220ms ease; }
+.design-bento-stage { overflow: clip; border-radius: 23px 23px 0 0; }
+.design-artwork { overflow: clip; }
 .design-artwork-blur { display: none; background-size: 100% 100%; }
 [data-image-reveal] .design-artwork:has(img:not([data-image-loaded])) .design-artwork-blur { display: block; }
+[data-image-reveal] .design-artwork:has(img:not([data-image-loaded])) .design-artwork-blur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .17) 50%, transparent 70%);
+  transform: translateX(-100%);
+}
 .design-lightbox-viewport { max-height: 70dvh; overflow: auto; touch-action: pan-y; cursor: zoom-in; }
 .design-lightbox-viewport[data-zoomed] { touch-action: pan-x pan-y; cursor: grab; }
 .design-lightbox-viewport[data-zoomed]:active { cursor: grabbing; }
@@ -214,25 +220,29 @@ main :is(img, video) { max-width: 100%; }
   .design-gallery-rail > button { scroll-snap-align: start; }
 }
 @media (min-width: 1024px) {
-  .design-featured-card:has(.design-artwork-cover) { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; }
+  .design-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: stretch; }
+  .design-bento-card { grid-column: span 2; }
+  .design-bento-hero { grid-column: span 4; grid-row: span 2; }
+  .design-bento-hero .design-bento-stage { margin-block: auto; }
 }
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .design-featured-card { animation: design-enter 440ms linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
-    .design-artwork-link { animation: design-drift 440ms linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
-    @keyframes design-enter { from { opacity: .72; scale: .985; } to { opacity: 1; scale: 1; } }
-    @keyframes design-drift { from { translate: 0 .5rem; } to { translate: 0 0; } }
+    .design-bento-card { animation: design-enter 420ms ease-out both; animation-timeline: view(); animation-range: entry 0% entry 52%; }
+    .design-bento-card:nth-child(3n + 2) { animation-range: entry 7% entry 58%; }
+    .design-bento-card:nth-child(3n) { animation-range: entry 14% entry 64%; }
+    .design-bento-hero .design-bento-motion { animation: design-drift 460ms ease-out both; animation-timeline: view(); animation-range: entry 0% cover 53%; }
+    @keyframes design-enter { from { opacity: .72; translate: 0 .55rem; } to { opacity: 1; translate: 0 0; } }
+    @keyframes design-drift { from { translate: 0 .35rem; scale: .985; } to { translate: 0 0; scale: 1; } }
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .design-card, .skill-chip { transition: transform 220ms ease, border-color 220ms ease; }
-  .design-card:hover, .skill-chip:hover { transform: translateY(-3px); border-color: var(--brand); }
+  .design-bento-card, .skill-chip { transition: transform 220ms ease, border-color 220ms ease; }
+  .design-bento-card:hover, .skill-chip:hover { transform: translateY(-3px); border-color: var(--brand); }
   .design-artwork img { transition: opacity 220ms ease, scale 280ms ease; }
-  .design-artwork-cover a:hover img { scale: 1.03; }
+  .design-bento-card:hover img { scale: 1.015; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-image-reveal] .design-artwork:has(img:not([data-image-loaded])) .design-artwork-blur { animation: design-image-pulse 1.6s ease-in-out infinite alternate; }
-  @keyframes design-image-pulse { to { opacity: .7; } }
+  [data-image-reveal] .design-artwork:has(img:not([data-image-loaded])) .design-artwork-blur::after { animation: image-shimmer 520ms ease-in-out infinite; }
   .capability-panel[aria-hidden="false"] .skill-chip { animation: skill-enter 180ms ease-out both; }
   @keyframes skill-enter { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
 }

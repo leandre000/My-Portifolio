@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { extractText, getDocumentProxy } from "unpdf"
 import { certifications } from "../data/certifications"
-import { designs } from "../data/design"
+import { visibleDesigns } from "../data/design"
 import { experience } from "../data/experience"
 import { faq } from "../data/faq"
 import { education, services } from "../data/offerings"
@@ -41,7 +41,7 @@ async function build() {
     { title: "References", text: "The public references are " + references.map(item => item.name).join(", ") + ". Contact details are shared with permission.", path: "/#references", terms: ["references", "referees", "referee", "colleagues"] },
     ...testimonials.map(item => ({ title: "Testimonial by " + item.name, text: publicText(item.quote), path: "/#testimonials", terms: ["testimonials", item.name.toLowerCase()] })),
     { title: "Public CV", text: cv, path: "/cv", terms: ["cv", "resume", "curriculum vitae", "software engineer"] },
-    ...designs.map(item => ({ title: item.title + " design", text: publicText(item.description) + " Files are shared only after a request is approved.", path: "/design/" + item.slug, terms: [item.title.toLowerCase() + " design", item.slug + " design", "figma", "design access"] })),
+    ...visibleDesigns.map(item => ({ title: item.title + " design", text: publicText(item.description) + " Files are shared only after a request is approved.", path: "/design/" + item.slug, terms: [item.title.toLowerCase() + " design", item.slug + " design", "figma", "design access"] })),
   ]
   await mkdir("generated", { recursive: true })
   await writeFile("generated/portfolio-knowledge.json", JSON.stringify(entries) + "\n")

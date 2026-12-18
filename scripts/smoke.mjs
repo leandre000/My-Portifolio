@@ -26,13 +26,19 @@ assert.deepEqual(indexPaths, cases, "Sitemap and work index must agree on projec
 
 const designPage = await (await check("/design")).text()
 const designs = [...new Set([...designPage.matchAll(/href="(\/design\/[^"/]+)"/g)].map(([, path]) => path))]
-assert.deepEqual(designs, ["telehealth", "healthlink", "ride-connect", "lawconnect", "wigo", "braillewalk", "monitor-pro", "wefix"].map(slug => "/design/" + slug))
+assert.deepEqual(designs, ["move-it", "the-eye", "umuhinzi-link", "umupira-live", "certificate", "hr-pro"].map(slug => "/design/" + slug))
 assert.deepEqual(publicPaths.filter(path => path.startsWith("/design/")), designs)
+const archivedDesigns = ["telehealth", "healthlink", "ride-connect", "lawconnect", "wigo", "braillewalk", "monitor-pro", "wefix"]
+for (const slug of archivedDesigns) {
+  const path = `/design/${slug}`
+  const response = await fetch(new URL(path, base), { signal: AbortSignal.timeout(25000) })
+  assert.equal(response.status, 404, path)
+}
 const privateDesignURL = /(?:https?:\/\/|\/\/)(?:www\.)?figma\.com\/(?:design|file|proto)\//i
 assert.doesNotMatch(sitemap, privateDesignURL)
 assert.doesNotMatch(designPage, privateDesignURL)
 
-const paths = new Set([...publicPaths, ...cases.map(path => path + "/opengraph-image"),
+const paths = new Set([...publicPaths, ...[...cases, ...designs].map(path => path + "/opengraph-image"), "/design/opengraph-image",
   "/robots.txt", "/manifest.webmanifest", "/opengraph-image", "/twitter-image", "/Izere_Shema_Leandre_CV.pdf",
   "/favicon.ico", "/icon.svg", "/apple-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"])
 paths.delete("/work")

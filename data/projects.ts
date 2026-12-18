@@ -11,7 +11,7 @@ export type Shot = {
   blur?: string
   alt: string
   kind?: "interface-preview" | "concept-visual" | "illustrative-preview"
-  artwork?: { avif: string; webp: string }
+  artwork?: { avif: string; webp: string; tint?: string }
 }
 
 export type Project = {

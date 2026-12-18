@@ -1,0 +1,68 @@
+{
+  "move-it": {
+    "src": "/mockup-media/move-it-fallback.jpg",
+    "width": 2993,
+    "height": 1935,
+    "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoUAA0APrVInkmnJCKhMAgA4BaJZACdACHMwFhL9uAH+gAA/ulYkGbWeNQeR51WjfIHBOxx6WFwZqvj+CoqjVU5YCpi+8QO6PX+vswNzTyUztx5ORSBBOzLGv5qgXuTb6KlbzxpPzt5IdxKhh4YvphD6wnAAA==",
+    "artwork": {
+      "avif": "/mockup-media/move-it-640.avif 640w, /mockup-media/move-it-1280.avif 1280w, /mockup-media/move-it-1920.avif 1920w, /mockup-media/move-it-2993.avif 2993w",
+      "webp": "/mockup-media/move-it-640.webp 640w, /mockup-media/move-it-1280.webp 1280w, /mockup-media/move-it-1920.webp 1920w, /mockup-media/move-it-2993.webp 2993w",
+      "tint": "rgb(232 248 248)"
+    }
+  },
+  "the-eye": {
+    "src": "/mockup-media/the-eye-fallback.jpg",
+    "width": 2993,
+    "height": 1935,
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQAwCdASoUAA0APrVKnkonJCKhsAgA4BaJZwAAW6WrZbksi4UAAP72RrHsP7sGT44+XbRZiiLHOmQ1ydm1fFtQ7bDdXRioLWuAzRppNBB/h5mnSZZBp84AAAA=",
+    "artwork": {
+      "avif": "/mockup-media/the-eye-640.avif 640w, /mockup-media/the-eye-1280.avif 1280w, /mockup-media/the-eye-1920.avif 1920w, /mockup-media/the-eye-2993.avif 2993w",
+      "webp": "/mockup-media/the-eye-640.webp 640w, /mockup-media/the-eye-1280.webp 1280w, /mockup-media/the-eye-1920.webp 1920w, /mockup-media/the-eye-2993.webp 2993w",
+      "tint": "rgb(248 248 248)"
+    }
+  },
+  "umuhinzi-link": {
+    "src": "/mockup-media/umuhinzi-link-fallback.jpg",
+    "width": 2993,
+    "height": 1935,
+    "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoUAA0APrVKnkonJCKhsAgA4BaJZQC/WExDA2NL8PwmRptyXFAA/vf/DtRlcFh/EOJyFFTtRyT6Sc+rSHpTrra1GwFVEjn61Chmy1TyrZZWIrWyUUdZ7kuLOlDjtKPZLkJgSdCQXWaIRX2y//gAAA==",
+    "artwork": {
+      "avif": "/mockup-media/umuhinzi-link-640.avif 640w, /mockup-media/umuhinzi-link-1280.avif 1280w, /mockup-media/umuhinzi-link-1920.avif 1920w, /mockup-media/umuhinzi-link-2993.avif 2993w",
+      "webp": "/mockup-media/umuhinzi-link-640.webp 640w, /mockup-media/umuhinzi-link-1280.webp 1280w, /mockup-media/umuhinzi-link-1920.webp 1920w, /mockup-media/umuhinzi-link-2993.webp 2993w",
+      "tint": "rgb(248 248 248)"
+    }
+  },
+  "umupira-live": {
+    "src": "/mockup-media/umupira-live-fallback.jpg",
+    "width": 2993,
+    "height": 1935,
+    "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoUAA0APrVInkmnJCKhMAgA4BaJZACdACHc6rSZ4xXLP/XgAP67lVPUXdQBfdv39zXpl1nRZh4IJ7mx3iN/r7lo1vq5/ihosN35dAGuaNbGw6u6g2CkefXCbvDFq+rJmZYAAA==",
+    "artwork": {
+      "avif": "/mockup-media/umupira-live-640.avif 640w, /mockup-media/umupira-live-1280.avif 1280w, /mockup-media/umupira-live-1920.avif 1920w, /mockup-media/umupira-live-2993.avif 2993w",
+      "webp": "/mockup-media/umupira-live-640.webp 640w, /mockup-media/umupira-live-1280.webp 1280w, /mockup-media/umupira-live-1920.webp 1920w, /mockup-media/umupira-live-2993.webp 2993w",
+      "tint": "rgb(248 248 248)"
+    }
+  },
+  "certificate": {
+    "src": "/mockup-media/certificate-fallback.png",
+    "width": 1669,
+    "height": 1179,
+    "blur": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4WAoAAAAQAAAAEwAADQAAQUxQSDwAAAABX6CmbSRJWpzLv9/yuzONiAg4SmdASWRb1fPfS4RXB0+E518EOlD5WnxE/ydAIRTziVq0rkIoZveh/QBWUDggXgAAABAEAJ0BKhQADgA+tUieSackIqEwCADgFolnAMoAHo2aNk4Xb+tsfQtwAP7ytHNeRtETPUBct9JytRMhj3kfzpftrDuKyjA4wwGt800EEDk4+pZKDEGN2UUA+q5rAAA=",
+    "artwork": {
+      "avif": "/mockup-media/certificate-640.avif 640w, /mockup-media/certificate-1280.avif 1280w, /mockup-media/certificate-1669.avif 1669w",
+      "webp": "/mockup-media/certificate-640.webp 640w, /mockup-media/certificate-1280.webp 1280w, /mockup-media/certificate-1669.webp 1669w",
+      "tint": "rgb(40 40 40)"
+    }
+  },
+  "hr-pro": {
+    "src": "/mockup-media/hr-pro-fallback.jpg",
+    "width": 2993,
+    "height": 1935,
+    "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoUAA0APrVKnkmnJCKhMAgA4BaJZwAAUq0yPv8dnpzd1AD+9aIxQaTwF+7p3sBCjk8I1V3FhxRFJOS+FmDLfKmBFMjgo14kygqSAeMRBZCAAA==",
+    "artwork": {
+      "avif": "/mockup-media/hr-pro-640.avif 640w, /mockup-media/hr-pro-1280.avif 1280w, /mockup-media/hr-pro-1920.avif 1920w, /mockup-media/hr-pro-2993.avif 2993w",
+      "webp": "/mockup-media/hr-pro-640.webp 640w, /mockup-media/hr-pro-1280.webp 1280w, /mockup-media/hr-pro-1920.webp 1920w, /mockup-media/hr-pro-2993.webp 2993w",
+      "tint": "rgb(8 8 24)"
+    }
+  }
+}

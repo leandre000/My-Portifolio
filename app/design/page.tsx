@@ -1,12 +1,19 @@
 import { DesignGallery } from "@/components/design-gallery"
-import { designs } from "@/data/design"
-import { designShots } from "@/data/design-shots"
-import { portfolioMetadata } from "@/lib/portfolio-metadata"
+import { StructuredData } from "@/components/structured-data"
+import { visibleDesigns } from "@/data/design"
+import { site } from "@/data/site"
+import { breadcrumbs, portfolioMetadata } from "@/lib/portfolio-metadata"
 
-export const metadata = portfolioMetadata("Design", "Explore Shema Leandre’s web and mobile interface concepts, view the original HealthLink mockup, and request access to design files and prototypes.", "/design", "/design/opengraph-image")
+export const metadata = portfolioMetadata("Design portfolio", "Explore six original web, mobile, and graphic design mockups by Shema Leandre, from Move It and The Eye to HR Pro.", "/design", "/design/opengraph-image")
 
 export default function DesignPage() {
-  return <DesignGallery cards={designs.map(({ slug, title, category, platform, description, tags }) => (
-    { slug, title, category, platform, description, tags, cover: designShots(slug)[0] }
-  ))} />
+  return <>
+    <StructuredData entries={[breadcrumbs("Design portfolio", "/design"), {
+      "@type": "ItemList",
+      itemListElement: visibleDesigns.map((item, index) => ({
+        "@type": "ListItem", position: index + 1, name: item.title, url: `${site.url}/design/${item.slug}`,
+      })),
+    }]} />
+    <DesignGallery designs={visibleDesigns} />
+  </>
 }

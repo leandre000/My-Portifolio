@@ -19,8 +19,9 @@ export function describeWork(primary: string, detail: string) {
   return summary.slice(0, 154).replace(/\s+\S*$/, "").replace(/[,;:.]+$/, "") + "…"
 }
 
-export function breadcrumbs(section: string, sectionPath: string, item: string, path: string) {
-  const entries = [["Home", "/"], [section, sectionPath], [item, path]]
+export function breadcrumbs(section: string, sectionPath: string, item?: string, path?: string) {
+  const entries = [["Home", "/"], [section, sectionPath]]
+  if (item && path) entries.push([item, path])
   return { "@type": "BreadcrumbList", itemListElement: entries.map(([name, url], index) => ({
     "@type": "ListItem", position: index + 1, name, item: new URL(url, site.url).href,
   })) }

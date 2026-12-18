@@ -18,7 +18,7 @@ export function ProjectGallery({ shots, title, headingText = "Project gallery", 
 
   return <section aria-labelledby={heading} className="mt-9">
     <h2 id={heading} className="mb-4 text-2xl font-semibold tracking-tight">{headingText}</h2>
-    <div className={"grid items-start gap-4 sm:grid-cols-2 " + (transitionName ? "design-gallery-rail" : "")}>
+    <div className={"grid items-start gap-4 " + (shots.length > 1 ? "sm:grid-cols-2 " : "") + (transitionName && shots.length > 1 ? "design-gallery-rail" : "")}>
       {shots.map((shot, i) => <button key={shot.src} type="button" aria-label={(shot.artwork ? "Enlarge mockup: " : shot.kind ? "Enlarge preview: " : "Enlarge screenshot: ") + shot.alt}
         className={"group relative min-h-11 min-w-0 rounded-2xl text-left " + (shot.artwork ? "lg:col-span-2" : "")}
         onClick={event => { trigger.current = event.currentTarget; setIndex(i) }}>
