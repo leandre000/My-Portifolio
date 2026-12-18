@@ -36,7 +36,7 @@ async function build() {
     { title: "Public certificates", text: certifications.map(item => item.title + " (" + item.issuer + ")").join("; ") + ".", path: "/certifications", terms: ["certifications", "certificates", "certificate", "credential", "courses", "training", "certified"] },
     ...skillGroups.map(group => ({ title: group.label, text: "Listed skills: " + group.items.join(", ") + ".", path: "/#capabilities", terms: [group.id, group.label.toLowerCase(), ...group.items.map(item => item.toLowerCase())] })),
     { title: "Services", text: services.map(([title]) => title).join(", ") + ".", path: "/#services", terms: ["services", "offer", "capabilities", "skills"] },
-    ...faq.map(item => ({ title: item.question, text: publicText(item.answer), path: "/#common-queries", terms: [item.question.toLowerCase().replace(/[^\w\s]/g, "")] })),
+    ...faq.map(item => ({ title: item.question, text: publicText(item.answer), path: item.link?.href ?? "/#common-queries", terms: [item.question.toLowerCase().replace(/[^\w\s]/g, "")] })),
     { title: "References", text: "The public references are " + references.map(item => item.name).join(", ") + ". Contact details are shared with permission.", path: "/#references", terms: ["references", "referees", "referee", "colleagues"] },
     ...testimonials.map(item => ({ title: "Testimonial by " + item.name, text: publicText(item.quote), path: "/#testimonials", terms: ["testimonials", item.name.toLowerCase()] })),
     { title: "Public CV", text: cv, path: "/cv", terms: ["cv", "resume", "curriculum vitae", "software engineer"] },

@@ -16,7 +16,7 @@ export function CommonQueries({ callUrl }: { callUrl?: string }) {
     <h2 id={id + "-heading"} className="section-heading !mb-3">Common Queries</h2>
     <p className="mb-7 text-mute">Questions about how I work and what I offer, answered simply.</p>
     <div className="grid max-w-4xl gap-2.5">
-      {faq.map(({ question, answer }, index) => {
+      {faq.map(({ question, answer, link }, index) => {
         const open = active === index
         const control = id + "-question-" + index
         const panel = id + "-answer-" + index
@@ -41,6 +41,7 @@ export function CommonQueries({ callUrl }: { callUrl?: string }) {
               {open && <m.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }}
                 transition={{ duration: reduce ? 0 : 0.24, ease: "easeOut" }} className="overflow-hidden">
                 <p className="max-w-prose px-4 pb-5 leading-relaxed text-mute sm:px-6">{answer}</p>
+                {link && <a className="action-pill mx-4 mb-5 border border-line text-brand sm:mx-6" href={link.href}>{link.label}</a>}
               </m.div>}
             </AnimatePresence>
           </div>
