@@ -59,7 +59,7 @@ export function Certifications() {
 export function References() {
   return <Section id="references" title="References">
     <p className="mb-5 text-mute">Contact details shared with permission.</p>
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{references.map(item => <li key={item.slug} className="soft-panel flex flex-col p-6">
+    <ul className="mx-auto grid max-w-[1120px] gap-3 md:grid-cols-3">{references.map(item => <li key={item.slug} className="soft-panel flex min-w-0 flex-col p-6">
       <h3 className="text-lg font-semibold">{item.name}</h3>
       <p className="mt-2">{item.role} · {item.organisation}</p>
       <p className="mb-4 mt-1 text-sm text-mute">{item.relationship}</p>
