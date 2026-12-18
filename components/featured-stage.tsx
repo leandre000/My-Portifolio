@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
+import { FeaturedImages } from "./featured-images"
 import { ProjectFrame } from "./project-frame"
 import { ProjectBadge, StackChips } from "./project-details"
 import type { Project } from "@/data/projects"
@@ -31,5 +32,6 @@ export function FeaturedStage({ projects }: { projects: Featured[] }) {
     <div className="relative mt-8 flex justify-center">
       <Link href="/work" prefetch={false} className="action-pill border border-line bg-surface text-brand">View all projects <ArrowUpRight size={17} aria-hidden /></Link>
     </div>
+    <FeaturedImages />
   </section>
 }

@@ -102,12 +102,12 @@ html:has(dialog:modal) {
 
 .skeleton,
 .loading-results::after,
-[data-image-reveal] .image-skeleton:has(> img[data-image-reveal]:not([data-image-loaded]):not(.hidden))::after {
+[data-image-reveal] .image-skeleton:has(> img[data-image-reveal]:not([data-image-loaded], .hidden))::after {
   background: linear-gradient(100deg, var(--surface) 20%, var(--line) 44%, var(--surface) 69%);
   background-size: 220% 100%;
 }
 .loading-results::after,
-[data-image-reveal] .image-skeleton:has(> img[data-image-reveal]:not([data-image-loaded]):not(.hidden))::after {
+[data-image-reveal] .image-skeleton:has(> img[data-image-reveal]:not([data-image-loaded], .hidden))::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -120,7 +120,7 @@ html:has(dialog:modal) {
 @media (prefers-reduced-motion: no-preference) {
   [data-image-reveal] img[data-image-reveal] { transition: opacity 220ms ease-out; }
   .skeleton, .loading-results::after,
-  [data-image-reveal] .image-skeleton:has(> img[data-image-reveal]:not([data-image-loaded]):not(.hidden))::after {
+  [data-image-reveal] .image-skeleton:has(> img[data-image-reveal]:not([data-image-loaded], [data-deferred-src], .hidden))::after {
     animation: skeleton-shimmer 1.7s ease-in-out infinite;
   }
   @keyframes skeleton-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }

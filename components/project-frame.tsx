@@ -1,6 +1,5 @@
 import Image, { getImageProps, type ImageProps } from "next/image"
 import type { Shot } from "@/data/projects"
-import { FeaturedImage } from "./featured-image"
 import { DesignArtwork } from "./design-artwork"
 
 function FrameImage({ staticFrame, defer, blur, ...props }: ImageProps & { staticFrame: boolean; defer: boolean; blur?: string }) {
@@ -15,7 +14,10 @@ function FrameImage({ staticFrame, defer, blur, ...props }: ImageProps & { stati
       aspectRatio: `${image.width} / ${image.height}`,
       background,
     }
-    return <><FeaturedImage {...image} alt={props.alt} fetchPriority="low" data-image-reveal="" style={style} />
+    const { src, srcSet, sizes, ...placeholder } = image
+    // eslint-disable-next-line @next/next/no-img-element
+    return <><img {...placeholder} alt={props.alt} fetchPriority="low" data-image-reveal="" style={style}
+      data-deferred-src={src} data-deferred-srcset={srcSet} data-deferred-sizes={sizes} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <noscript><img {...image} alt="" /></noscript>
     </>
