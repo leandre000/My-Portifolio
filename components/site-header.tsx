@@ -1,7 +1,7 @@
 "use client"
 
 import { site } from "@/data/site"
-import { ArrowUp, Menu, Moon, Sun, X } from "lucide-react"
+import { ArrowUp, Menu, Monitor, Moon, Sun, X } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
@@ -17,7 +17,24 @@ const links = [
 
 export function SiteHeader() {
   const path = usePathname()
-  const { resolvedTheme, setTheme } = useTheme()
+  const { theme, resolvedTheme, setTheme } = useTheme()
+  useEffect(() => {
+    if (resolvedTheme) document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(meta => {
+      meta.content = resolvedTheme === "dark" ? "#0B1F2A" : "#F7FAFB"
+    })
+  }, [resolvedTheme])
+  const ThemeIcon = theme === "light" ? Sun : theme === "dark" ? Moon : Monitor
+  const picker = <label className="icon-pill relative focus-within:ring-2">
+    <ThemeIcon size={18} aria-hidden />
+    <select aria-label="Colour theme" className="absolute inset-0 h-full w-full cursor-pointer opacity-0 text-base" value={theme ?? "system"}
+      onChange={event => {
+        const next = event.target.value
+        if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(() => setTheme(next))
+        else setTheme(next)
+      }}>
+      <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+    </select>
+  </label>
   const menu = useRef<HTMLDialogElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
   const nav = useRef<HTMLElement>(null)
@@ -95,7 +112,7 @@ export function SiteHeader() {
           </Link>)}
         </nav>
         <div className="flex shrink-0 items-center gap-1">
-          <button type="button" aria-label="Toggle colour theme" className="icon-pill" onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}><Sun size={18} className="theme-sun" aria-hidden /><Moon size={18} className="theme-moon" aria-hidden /></button>
+          {picker}
           <Link href="/cv" prefetch={false} className="action-pill !px-3 border border-line bg-surface text-sm">CV</Link>
           <button type="button" aria-label="Go to top" className="icon-pill" onClick={() => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}><ArrowUp size={18} aria-hidden /></button>
           <button ref={menuButton} type="button" className="icon-pill md:hidden" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded={open} onClick={() => { menu.current?.showModal(); setOpen(true) }}><Menu size={20} aria-hidden /></button>
@@ -106,7 +123,7 @@ export function SiteHeader() {
         <nav className="my-8 flex flex-col" aria-label="Mobile">
           {links.map(link => <Link href={link.href} key={link.id} prefetch={false} onClick={() => menu.current?.close()} className="flex min-h-14 items-center border-b border-line text-2xl" aria-current={active === link.id ? "page" : undefined}>{link.label}</Link>)}
         </nav>
-        <SocialLinks />
+        <div className="mb-6 flex items-center gap-3">{picker} Colour theme</div><SocialLinks />
       </dialog>
     </header>
   )

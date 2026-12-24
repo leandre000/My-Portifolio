@@ -242,7 +242,7 @@ main :is(img, video) { max-width: 100%; }
   .design-bento-card, .skill-chip { transition: transform 220ms ease, border-color 220ms ease; }
   .design-bento-card:hover, .skill-chip:hover { transform: translateY(-3px); border-color: var(--brand); }
   .design-artwork img { transition: opacity 220ms ease, scale 280ms ease; }
-  .design-bento-card:hover img { scale: 1.015; }
+  
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-image-reveal] .design-artwork:has(img:not([data-image-loaded])) .design-artwork-blur::after { animation: image-shimmer 520ms ease-in-out infinite; }
@@ -292,3 +292,20 @@ main :is(img, video) { max-width: 100%; }
   .status-dot::after { animation: none; }
   .portrait-image { transform: none; transition: none; }
 }
+
+.design-bento-stage { --limit: min(35svh, 260px); }
+.design-bento-hero .design-bento-stage { --limit: min(70svh, 520px); }
+.design-bento-motion .design-artwork {
+  height: var(--limit);
+  max-height: var(--natural-height);
+  overflow: hidden;
+}
+.design-bento-motion .design-artwork img { height: 100%; object-fit: scale-down; }
+@media (max-width: 1023px) {
+  .design-bento-stage, .design-bento-hero .design-bento-stage { --limit: min(54svh, 340px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body, .soft-panel, .action-pill { transition: background-color 200ms, color 200ms, border-color 200ms; }
+  .action-pill:active { scale: .98; }
+}
+input, textarea, select { font-size: max(16px, 1rem); }

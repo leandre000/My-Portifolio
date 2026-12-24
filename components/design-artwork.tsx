@@ -5,8 +5,8 @@ export function DesignArtwork({ shot, sizes }: { shot: Shot; sizes: string }) {
   if (!shot.src || !shot.artwork || !shot.width || !shot.height) return null
 
   return <picture className="design-artwork relative mx-auto block w-full"
-    style={{ maxWidth: shot.width, aspectRatio: `${shot.width} / ${shot.height}`,
-      background: shot.artwork.tint ? `color-mix(in srgb, ${shot.artwork.tint} 12%, var(--surface))` : undefined }}>
+    style={{ "--natural-height": shot.height + "px", maxWidth: shot.width, aspectRatio: `${shot.width} / ${shot.height}`,
+      background: shot.artwork.tint ? `color-mix(in srgb, ${shot.artwork.tint} 12%, var(--surface))` : undefined } as React.CSSProperties}>
     <source type="image/avif" srcSet={shot.artwork.avif} sizes={sizes} />
     <source type="image/webp" srcSet={shot.artwork.webp} sizes={sizes} />
     <Image unoptimized src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={sizes} decoding="async" loading="lazy"
