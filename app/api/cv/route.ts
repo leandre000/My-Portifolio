@@ -32,9 +32,12 @@ function verify(token: string) {
   if (+expires > Date.now() && timingSafeEqual(Buffer.from(signature), Buffer.from(sign(token.slice(0,-65))))) return { action,id }
 }
 async function db(...args: (string|number)[]) {
-  const response = await fetch(process.env.UPSTASH_REDIS_REST_URL!, {
+  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL
+  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN
+  if (!url || !token) throw Error("Missing Redis configuration")
+  const response = await fetch(url, {
     method: "POST", cache: "no-store", signal: AbortSignal.timeout(5000),
-    headers: { Authorization: "Bearer " + process.env.UPSTASH_REDIS_REST_TOKEN, "Content-Type": "application/json" },
+    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
     body: JSON.stringify(args)
   })
   const data = await response.json()

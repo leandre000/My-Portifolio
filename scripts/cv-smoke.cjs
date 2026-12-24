@@ -5,7 +5,7 @@ const origin = "https://example.test"
 Object.assign(process.env, {
   NEXT_PUBLIC_SITE_URL: origin, CV_ACCESS_SECRET: require("node:crypto").randomUUID(),
   CONTACT_TO_EMAIL:"owner@example.test", CONTACT_FROM_EMAIL:"mail@example.test",
-  RESEND_API_KEY:"mock", BLOB_READ_WRITE_TOKEN:"mock", UPSTASH_REDIS_REST_URL:origin
+  RESEND_API_KEY:"mock", BLOB_READ_WRITE_TOKEN:"mock", KV_REST_API_URL:origin, KV_REST_API_TOKEN:"mock"
 })
 const emails = [], store = new Map()
 require("@vercel/blob").get = async () => ({statusCode:200,stream:new Response("mock file").body})

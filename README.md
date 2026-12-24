@@ -23,7 +23,7 @@ Use a private Blob store containing cv.pdf at its root, a Redis database support
 Add each production variable interactively with `vercel env add NAME production`. Never paste values in issues or logs.
 
 - CV_ACCESS_SECRET must contain at least 32 random bytes encoded as text.
-- BLOB_READ_WRITE_TOKEN, UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN connect storage.
+- BLOB_READ_WRITE_TOKEN, KV_REST_API_URL and KV_REST_API_TOKEN connect storage.
 - RESEND_API_KEY, CONTACT_FROM_EMAIL and CONTACT_TO_EMAIL handle mail.
 - ANTHROPIC_API_KEY is optional. Search works without it.
 
