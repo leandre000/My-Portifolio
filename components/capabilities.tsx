@@ -1,13 +1,16 @@
 "use client"
 
 import { Reveal } from "@/components/reveal"
-import { skillGroups } from "@/data/skills"
+import profiles from "@/generated/skills.json"
+import { levels, skillGroups } from "@/data/skills"
 import { m, useReducedMotion } from "framer-motion"
 import { GitAndGitHubIcons, groupIcons, skillIcons } from "./capability-icons"
 import { useState } from "react"
 
 export function Capabilities() {
   const [active, setActive] = useState(skillGroups[0].id)
+  const [highest, sort] = useState(false)
+  const skills: Record<string, {level: typeof levels[number]; count:number; since:number|null}> = profiles as Record<string, {level: typeof levels[number]; count:number; since:number|null}>
   const reduce = useReducedMotion()
 
   return (
@@ -63,19 +66,33 @@ export function Capabilities() {
           })}
         </div>
 
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <p className="max-w-2xl text-sm leading-6 text-mute">Learning · practising the basics. Working · building with guidance. Proficient · working independently. Advanced · guiding others.</p>
+          <button type="button" className="action-pill border border-line" aria-pressed={highest} onClick={() => sort(!highest)}>{highest ? "Restore original order" : "Strongest first"}</button>
+        </div>
         <div className="grid pt-6">
           {skillGroups.map(group => <div key={group.id} role="tabpanel" id={`panel-${group.id}`} aria-labelledby={`tab-${group.id}`}
             aria-hidden={group.id !== active} tabIndex={group.id === active ? 0 : -1}
             className="capability-panel col-start-1 row-start-1 min-w-0 self-start aria-hidden:invisible">
-            <ul className="flex flex-wrap gap-2">
-              {group.items.map((item, index) => {
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[...group.items].sort((a,b) => highest ? levels.indexOf(skills[b].level) - levels.indexOf(skills[a].level) : 0).map((item, index) => {
+                const {level, count, since} = skills[item]
                 const Icon = item === "Git and GitHub" ? GitAndGitHubIcons : skillIcons[item]
-                return <li key={item} className="skill-chip group flex max-w-full items-center gap-2 rounded-full border border-line bg-surface px-3 py-2 font-mono text-[13px]"
+                return <li key={item} className="skill-chip group flex max-w-full items-center gap-4 rounded-2xl border border-line bg-surface px-4 py-4 font-mono text-[13px]"
                   style={{ animationDelay: `${index * 32}ms` }}>
                   <span className="flex shrink-0 items-center gap-1 text-mute group-hover:text-brand">
                     <Icon aria-hidden size={20} />
                   </span>
-                  <span>{item}</span>
+                  <div className="min-w-0 flex-1">
+                    <strong className="font-medium">{item}</strong>
+                    <div className="my-2 flex items-center gap-2 text-xs">{level}
+                      <span aria-hidden className="flex gap-1">{levels.map((step,i) =>
+                        <span key={step} className="h-1 w-4 overflow-hidden rounded-full bg-line">
+                          {i <= levels.indexOf(level) && <m.span className="block h-full origin-left bg-brand" initial={reduce ? false : {scaleX:0}} whileInView={{scaleX:1}} viewport={{once:true}} transition={{duration:0.18,delay:i*0.06}} />}
+                        </span>)}</span>
+                    </div>
+                    <span className="text-xs text-mute">{since && "Since " + since + " · "}Used in {count} {count === 1 ? "project" : "projects"}</span>
+                  </div>
                 </li>
               })}
             </ul>

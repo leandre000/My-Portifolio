@@ -73,3 +73,11 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
 ]
+
+export const levels = ["Learning", "Working", "Proficient", "Advanced"] as const
+export function skillProfile(name: string, count: number) {
+  // TODO [CONFIRM] Start years require first-use evidence for each tool.
+  const since: number | null = null
+  const level = levels[count >= 3 ? 2 : count || ["TypeScript", "Java", "LangChain", "PostgreSQL"].includes(name) ? 1 : 0]
+  return { name, count, since, level }
+}
