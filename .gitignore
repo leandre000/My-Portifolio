@@ -12,7 +12,10 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Local env files
+.env*
 !.env.example
+/public/*CV*.pdf
+/public/cv.pdf
 *.pem
 *.key
 *.pfx
