@@ -10,7 +10,10 @@ const targets = [
   ["gerayo-amahoro", "https://gerayo-amahoro-web-app.vercel.app/", "Gerayo Amahoro public delivery website", ["Why Choose Gerayo Amahoro", "Get Our Mobile App"]],
   ["guestroll", "https://www.guestroll.pro/", "Guestroll event camera product overview", ["Create your event", "What you get", "Pay once per event"]],
   ["rizeup", "https://rizeup.neurolab.cc/", "RizeUp daily confidence practice homepage", ["From raw nerves to polished confidence", "Simple plans for every stage"]],
-  ["rcil", "https://lang-lab-gamma.vercel.app/", "RCIL research platform and second-reader example", ["A second reader", "Cohort"]],
+  ["rcil","https://rcil-lab.vercel.app/","RCIL",[],false,true],
+  ["umbrella-academy","https://umbrella-academy-gamma.vercel.app/","Umbrella Academy",[],false,true],
+  ["iwacu-hub","https://iwacu-hub.vercel.app/","Iwacu Hub",[],false,true],
+  ["the-eye","https://the-eye-45kr.onrender.com/","The Eye",[],false,true],
   ["healthlink", "https://healtlink.echo-solution.com/auth/login", "HealthLink portal sign-in and patient registration entry", [], true],
   ["r-seeds", "https://r-seeds-web.onrender.com/", "R-Seeds funding platform for graduates", ["Download Our App", "Explore Projects"]],
   ["telehealth", "https://telehealth-web.vercel.app/", "TeleHealth public presentation", []],
@@ -52,7 +55,7 @@ async function capture([slug, url, alt, headings, allowLogin, discoverSections])
     const context = await browser.newContext({ viewport, deviceScaleFactor, reducedMotion: "reduce", isMobile: profile === "mobile", hasTouch: profile === "mobile" })
     const page = await context.newPage()
     try {
-      const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 })
+      const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 100000 })
       if (!response?.ok()) throw new Error("HTTP " + response?.status())
       if (allowLogin) await page.locator('input[type="password"]').first().waitFor({ state: "visible", timeout: 16000 })
       await settle(page)
@@ -67,7 +70,12 @@ async function capture([slug, url, alt, headings, allowLogin, discoverSections])
       })
       await settle(page)
       if (newPublicCaptures.has(slug)) await page.waitForTimeout(1000)
+      if (["iwacu-hub","the-eye","telehealth"].includes(slug)) {
+        await page.waitForFunction(() => document.body.innerText.trim().length > 110, null, {timeout: 65000})
+        await page.waitForTimeout(2200)
+      }
       const words = await page.locator("body").innerText()
+
       if (words.replace(/\s/g, "").length < 70 || /checking your browser|verify you are human/i.test(words)) {
         throw new Error("Only a loader or access challenge is visible")
       }
@@ -80,8 +88,13 @@ async function capture([slug, url, alt, headings, allowLogin, discoverSections])
         shots[profile] = await save(page, slug, profile + "-hero", alt + (profile === "mobile" ? " on mobile" : ""))
       }
       const sections = slug === "r-seeds" && profile === "desktop" ? [] : discoverSections
-        ? await page.locator("main h2").evaluateAll(nodes => [...new Set(nodes.map(node => node.textContent.trim()).filter(Boolean))].slice(0, 2))
+        ? await page.locator("h2, h3").evaluateAll(nodes => [...new Set(nodes.map(node => node.textContent.trim()).filter(Boolean))].slice(0, 2))
         : headings
+      if (slug === "iwacu-hub" && sections.length < 2) {
+        await page.evaluate(() => window.scrollTo({top: innerHeight, behavior:"instant"}))
+        await page.waitForTimeout(1800)
+        shots.gallery.push(await save(page, slug, profile+"-listings", "Iwacu Hub property listings"))
+      }
       for (const [index, text] of sections.entries()) {
         const pattern = text.replace(/[.*+?^$${}()|[\]\\]/g, "\\$&")
         const match = page.getByRole("heading", { name: new RegExp(pattern, "i") }).first()

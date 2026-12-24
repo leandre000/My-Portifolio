@@ -11,7 +11,7 @@ export const experience: ExperienceRole[] = [
     company: "Echo Sols Ltd",
     period: "2025 to 2026",
     summary:
-      "Design and build web platforms, backend services and AI-powered features from prototype to production. Delivered HealthLink, TeleHealth, Guestroll, RizeUp and RCIL. Own architecture, API and database design, deployment and stakeholder demos.",
+      "Design and build web platforms, backend services and AI-powered features from prototype to production. Delivered HealthLink, Guestroll, RizeUp and RCIL. Own architecture, API and database design, deployment and stakeholder demos.",
   },
   {
     title: "Backend Developer",

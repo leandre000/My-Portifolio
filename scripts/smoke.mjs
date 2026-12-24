@@ -11,8 +11,8 @@ async function check(path) {
 const sitemap = await (await check("/sitemap.xml")).text()
 const publicPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
 const cases = publicPaths.filter(path => /^\/work\/[^/]+$/.test(path))
-const expectedCases = ["echo-solutions", "guestroll", "move-it", "rizeup", "telehealth", "rcil", "healthlink",
-  "accesstalk", "r-seeds", "face-recognition", "the-eye", "soilsm", "gerayo-amahoro"].map(slug => "/work/" + slug)
+const expectedCases = ["echo-solutions", "guestroll", "move-it", "rizeup", "the-eye", "rcil", "healthlink",
+  "accesstalk", "r-seeds", "face-recognition", "soilsm", "gerayo-amahoro", "umbrella-academy", "iwacu-hub", "telehealth"].map(slug => "/work/" + slug)
 assert.deepEqual(cases, expectedCases, "Sitemap project rank")
 assert.equal(new Set(cases).size, cases.length, "Duplicate case study paths")
 const home = await (await check("/")).text()
@@ -39,7 +39,7 @@ assert.doesNotMatch(sitemap, privateDesignURL)
 assert.doesNotMatch(designPage, privateDesignURL)
 
 const paths = new Set([...publicPaths, ...[...cases, ...designs].map(path => path + "/opengraph-image"), "/design/opengraph-image",
-  "/robots.txt", "/manifest.webmanifest", "/opengraph-image", "/twitter-image", "/Izere_Shema_Leandre_CV.pdf",
+  "/robots.txt", "/manifest.webmanifest", "/opengraph-image", "/twitter-image",
   "/favicon.ico", "/icon.svg", "/apple-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"])
 paths.delete("/work")
 paths.delete("/")
@@ -65,3 +65,5 @@ await Promise.all([...paths].map(async path => {
   if (iconType) assert.match(response.headers.get("content-type") ?? "", iconType, path)
 }))
 console.log(`${paths.size + 5} routes returned HTTP 200, including ${cases.length} case studies, ${designs.length} designs and ${certificatePaths.size} certificate PDFs.`)
+
+for (const path of ["/Izere_Shema_Leandre_CV.pdf","/cv.pdf"]) assert.equal((await fetch(new URL(path,base))).status,404)

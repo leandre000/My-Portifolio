@@ -108,51 +108,51 @@
       {
         "src": "/work/rcil/desktop-section-1.webp",
         "avif": "/work/rcil/desktop-section-1.avif",
-        "alt": "A second reader in rcil on desktop",
+        "alt": "Research is a skill you build by doing. in rcil on desktop",
         "width": 2400,
         "height": 1500,
-        "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoSAAsAPwFsrU8rJiQiMAgBYCAJQAqIUPN0fdV9GEAA/rI5HzWzfhtpykYUf3hZkrSthNriS4igg1SQwP+EainMUcAAAA=="
+        "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoSAAsAPwFqrE6rJiQiMAgBYCAJYwCdICdJ/gO7F9lhyG2e+AD9nV7Fq4RaUSX+yW3SjGOxu/AK5q4QRj7ypsz1jkdH+S8iNJzlp0EoQyUuKLFP87/wgwAA"
       },
       {
         "src": "/work/rcil/desktop-section-2.webp",
         "avif": "/work/rcil/desktop-section-2.avif",
-        "alt": "Cohort in rcil on desktop",
+        "alt": "Travel to Transform in rcil on desktop",
         "width": 2400,
         "height": 1500,
-        "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAgCdASoSAAsAPwFqrE6rJiQiMAgBYCAJZwAAeyAA/u/TVTzxJ3SuBDelV7NvxwAAAA=="
+        "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABQAwCdASoSAAsAPwFqrU8rJiQiMAgBYCAJaWM+ADdX+ro/AAD+8BYemFlyRI/Vr765U/FJnqFXsEs+5kAAAA=="
       },
       {
         "src": "/work/rcil/mobile-section-1.webp",
         "avif": "/work/rcil/mobile-section-1.avif",
-        "alt": "A second reader in rcil on mobile",
+        "alt": "Research is a skill you build by doing. in rcil on mobile",
         "width": 1170,
         "height": 2532,
-        "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACwBACdASoSACcAPvFkp06ppaOiNVv4ATAeCWIAw3AhWnX6aIgvNA6Ham1Aij6AAP7ffvdLxU6/8D25Q+Kyw393eKCC8o28Xbi+SfHK8qyvVua2rH4Gepll0tanuOCmzMFrlpCDjc3PiJYiPDpl/pTeuSLjG5HXXLLNvWO1MkJ2WxgteV1GsMLUSf05kLvXEWCIAAAA"
+        "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBQCdASoSACcAPvForU6ppiSiMBqtUTAeCWMAwilMAgTQ3zXClEi5O9ZnBR0sxCjDnIieiYAA/utfnY3i2Jf4J2MGqvM9n5j6rD1fV/21mO8UGpLGql6ZOQ+dkGNajaS6jP2JhvF0m1sdaY7TuXMRvN1IaampPA6OR8nVoGyI+btUz8cKVwYP8IMfyJbnoDtcfw7BQAfV0MM/8A3eVV6DmcUOLP28AAA="
       },
       {
         "src": "/work/rcil/mobile-section-2.webp",
         "avif": "/work/rcil/mobile-section-2.avif",
-        "alt": "Cohort in rcil on mobile",
+        "alt": "Travel to Transform in rcil on mobile",
         "width": 1170,
         "height": 2532,
-        "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwBACdASoSACcAPwF0s1MrJqSipWsxYCAJQAqI6gHP/gT0iEK30DsVkfGzlvwn/AAA/u/l7MRoJBWMDh41hXV3zqaM1/wbOxMFJng8KH8+5Sl/GF2pz6vau4mSBwMpn/SFwmwA/jEg5Wlxghh2u8nugr2ea/c6YUcO9meYboAAAA=="
+        "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBQCdASoSACcAPwF2rFGrJ6QjqrgMAWAgCWcAyUwjbBTzzH5y2ofDfja4wt+fMY9EzAD+7W9mCzDe+Bxjkiyq/BaX5j6rD1fVRk1F9i5XTQCo002L8P1Hl+9DM0/QomeVrPY75DD/mTU7YNS5srIRv/Dl24MuTqjlLTtgVTaWdPAYzHuxa+00znsHGs9QAAA="
       }
     ],
     "desktop": {
       "src": "/work/rcil/desktop-hero.webp",
       "avif": "/work/rcil/desktop-hero.avif",
-      "alt": "RCIL research platform and second-reader example",
+      "alt": "RCIL",
       "width": 2400,
       "height": 1500,
-      "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoSAAsAPwFqrE8rJiQjMAgBYCAJZwCdACFrs9JiCgAA/tzcIJhsg+ys+0D0TxdX9vvu4tk/dWMzbmZ1+kBhobZ//9gAAA=="
+      "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoSAAsAPwFqrU8rJaQiMAgBYCAJaACdMoADTtzrQg5j5jPAgAD9nTZ6df+aIs0FT2rBNXh71zaAWlSDpxjAVEqGF/3ufmSEzp7UoPf4tjM3PiXe6vvHGB6Ec6iEKuSWJwU2+/XwPa1H4i03udmW/Y+52ZYPsub4kAA="
     },
     "mobile": {
       "src": "/work/rcil/mobile-hero.webp",
       "avif": "/work/rcil/mobile-hero.avif",
-      "alt": "RCIL research platform and second-reader example on mobile",
+      "alt": "RCIL on mobile",
       "width": 1170,
       "height": 2532,
-      "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASoSACcAPwFuslCrJiSiqqoBYCAJZQDBkBRABpHNY0ZhyOWjNjIjuRTYSB0AAP7jhJiD9ZYikVujfEknGimOszniE8pgKtHcaYBFjDtXrc4pF1l24/6wNnB6Pjr0MNWDQsq5V7CRnlNsG5/5tqm5M3SV3vdKDtBTgloj029As1lEKfVC94d1JkvteAAAAA=="
+      "blur": "data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAAAQBgCdASoSACcAPwF2tlQrJyUjJWmZYCAJQBdl9gQAACSIrTrK7a97f19/Zf2WbYZtWWjrD8Gr6gAA/sX9Ng0Gtk4dKoMc9s5lrj+XnrfYzo/A6tEvOywQRb4QVQn1KNy+esnI4QSY3gCkkNeoWAA2FTKBC0vg40Sjnx/LeVzf/BmcpuJ9L/xxvRuaQXrZ25bfkF8CVCioz8Mr4OTjjxRvzj91D58CNWgW7GZFx4D4Lrt6eWwClsva6rSQclf2XgPXQqvMdUgRf3KvRPFvnOBr330RjfH9FakMJhu+I7vCjqX7Pkm5HrYYAAA="
     }
   },
   "healthlink": {
@@ -646,6 +646,162 @@
       "width": 1170,
       "height": 2532,
       "blur": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAACQBQCdASoSACcAPwF0s1MrJqSipWsxYCAJYwDCgApa+Rw982oHdYBDTevc9RkpSIm3LyfF8AD+34qyTSZZ4vhmHydtxHCdWtY0cS0XcrSbfJIAYoblkjYvyvreMBDCmX+JvveT5njPF0ZqHQAp2K4D5s95sMWnvZsRw8gneOfjw+FQtctmWjUlx3V25AN1UC8h1o6Y2KvdqZXjow65ArVvGDLfD8PwCTfBwWurRmJVcTyblRHznyZvhKt5vEAAAAA="
+    }
+  },
+  "umbrella-academy": {
+    "gallery": [
+      {
+        "src": "/work/umbrella-academy/desktop-section-1.webp",
+        "avif": "/work/umbrella-academy/desktop-section-1.avif",
+        "alt": "Our credits tell the story in umbrella-academy on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoSAAsAPwFqrU8rJiQiMAgBYCAJZwAAW70ZMfDrCyEsAP7sN8ArSYHQ4iSvGJqaN4TBdgIxMf1fhiSRuYnnW0BgfJWtlqExyB4AAA=="
+      },
+      {
+        "src": "/work/umbrella-academy/desktop-section-2.webp",
+        "avif": "/work/umbrella-academy/desktop-section-2.avif",
+        "alt": "Featured Selection in umbrella-academy on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoSAAsAPwForE6rJaQiMAgBYCAJaQAAXBsY9/Pjyx0AAAD+7EAjqbYyX/Mbtrl9z8qlf7Gnqy9F/onLad7I6dib/OZeAAAA"
+      },
+      {
+        "src": "/work/umbrella-academy/mobile-section-1.webp",
+        "avif": "/work/umbrella-academy/mobile-section-1.avif",
+        "alt": "Our credits tell the story in umbrella-academy on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASoSACcAPwF0sVOrJqQipWsxYCAJZwDNwC6b+CvstCXaEjt/hJ//uJjQAofWIog+AAD+94fI1fA7Pha0oVVpJETUyy4eqVFJAHWXh49MkeahiQZlKVM6/HtWJCddyye4Tom/vNIJp5f7AoiyDV1eil52+V2byAtvR03D+BajWKMiwkAIPZwQKfNuNJXPG9htiBNk00aJnkdf8155xG2FM48AAAA="
+      },
+      {
+        "src": "/work/umbrella-academy/mobile-section-2.webp",
+        "avif": "/work/umbrella-academy/mobile-section-2.avif",
+        "alt": "Featured Selection in umbrella-academy on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADQBQCdASoSACcAPwF4r1QrJyOjJWsxYCAJZwDLLC6b95iAq0idHcmeg8q7x2kSPLUpT6wnsqwAAP74W1XirxQndpS+e6EYF36acHpMjvlA587CHiR5UPqff6k0Bi+jNlRnKntavNbfr+MW86GZEVYrbGKCAj3nFyQ21xSh5OXDNPyHO//IZiiOxXvt5g088oKEjzcv7GIRI29y6XHtpYYHJXB77EKx4SmqHGlBAAA="
+      }
+    ],
+    "desktop": {
+      "src": "/work/umbrella-academy/desktop-hero.webp",
+      "avif": "/work/umbrella-academy/desktop-hero.avif",
+      "alt": "Umbrella Academy",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoSAAsAPwForE6rJaQiMAgBYCAJZwAAW+gcrj6lE7CC3YAAAP7wzJctgZ9jq4MqrAFiYXz4NUbX0sz12xjXEnJ8EpI19kX2RjgAAA=="
+    },
+    "mobile": {
+      "src": "/work/umbrella-academy/mobile-hero.webp",
+      "avif": "/work/umbrella-academy/mobile-hero.avif",
+      "alt": "Umbrella Academy on mobile",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBQCdASoSACcAPwF0slMrJqSipWsxYCAJZwDS6C6b+o9h0Dle/COMFx2aS4MBfssCAAD+94fI1fA7PeWZOgBfSG7EmMMX8c6PylTy0tWUlUDy4RNd4Jb7e5Q3EXFbj04dvS/faZl+wePTZp8MuDfOmZqT0nMBaCtDllm534Wo3BhZmHXLz+EvJ63QSwczmOBg8W2KKWhMOgAA"
+    }
+  },
+  "iwacu-hub": {
+    "gallery": [
+      {
+        "src": "/work/iwacu-hub/desktop-section-1.webp",
+        "avif": "/work/iwacu-hub/desktop-section-1.avif",
+        "alt": "Kwizera Charles in iwacu-hub on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABwAwCdASoSAAsAPwForE6rJiQiMAgBYCAJaQAAXK/dinx4ZAAA/sd++xV9kHDgCwH5zQKJiAMcQtfWAv9wZhif559VdkVrMOFMkaAmtWRQAAAA"
+      },
+      {
+        "src": "/work/iwacu-hub/desktop-section-2.webp",
+        "avif": "/work/iwacu-hub/desktop-section-2.avif",
+        "alt": "Cury Hallis in iwacu-hub on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABwAwCdASoSAAsAPwForE6rJiQiMAgBYCAJaQAAXK/dinx4ZAAA/sd++xV9kHDgCwH5zQKJiAMcQtfWAv9wZhif559VdkVrMOFMkaAmtWRQAAAA"
+      },
+      {
+        "src": "/work/iwacu-hub/mobile-section-1.webp",
+        "avif": "/work/iwacu-hub/mobile-section-1.avif",
+        "alt": "Kwizera Charles in iwacu-hub on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoSACcAPwF6rVIrKCQiqrgKAWAgCWcAAF/TV3vSf4VRAUAA/uhZGTz9noYr1HG2ADGpCOdfdt213GJ8+Z6tZTcNTY+RXWEx7E/BE6lbNVNwYbjaNy7oRphnxAccUYAA"
+      },
+      {
+        "src": "/work/iwacu-hub/mobile-section-2.webp",
+        "avif": "/work/iwacu-hub/mobile-section-2.avif",
+        "alt": "Cury Hallis in iwacu-hub on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoSACcAPwF6rVIrKCQiqrgKAWAgCWcAAF/TV3vSf4VRAUAA/uhZGTz9noYr1HG2ADGpCOdfdt213GJ8+Z6tZTcNTY+RXWEx7E/BE6lbNVNwYbjaNy7oRphnxAccUYAA"
+      }
+    ],
+    "desktop": {
+      "src": "/work/iwacu-hub/desktop-hero.webp",
+      "avif": "/work/iwacu-hub/desktop-hero.avif",
+      "alt": "Iwacu Hub",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoSAAsAPwForE6rJaQiMAgBYCAJZwAAWq2nf1r6Z6xUAAD+7WJKefMtnIJvr/VlAPu/oFeVLPZoK/N3Qxh9Mb9PbawaZzeNYJTWsPMBf19KguvFAAA="
+    },
+    "mobile": {
+      "src": "/work/iwacu-hub/mobile-hero.webp",
+      "avif": "/work/iwacu-hub/mobile-hero.avif",
+      "alt": "Iwacu Hub on mobile",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAACQBQCdASoSACcAPwFusFIrJiSisBVYAWAgCWcAA+byzuZgx9QG/n1vBLKrOFrpXP3s+zsQAAD+8g4xtX5Mk03bx0l3JxB+iBLrurXsYNO7Y7znijnLhjIgjoA5ojcstfK6TaGE41uZ2Oigl6iYTKXvGseDRUuc8paCzWLcAM6sDWEck02lp2Fty33hysb1CzTVMsbBcmCUVJIf9h+/F5z4ghIb8weQJagvQVec3P4trilXCAAAAA=="
+    }
+  },
+  "the-eye": {
+    "gallery": [
+      {
+        "src": "/work/the-eye/desktop-section-1.webp",
+        "avif": "/work/the-eye/desktop-section-1.avif",
+        "alt": "About Us in the-eye on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAgCdASoSAAsALsGAwGAjqysrCwDASygAB3gTxZ3oAP7yrVF4hKUWjh0J4cm56bQERyEdphQjt21I63AAAA=="
+      },
+      {
+        "src": "/work/the-eye/desktop-section-2.webp",
+        "avif": "/work/the-eye/desktop-section-2.avif",
+        "alt": "Best Services in the-eye on desktop",
+        "width": 2400,
+        "height": 1500,
+        "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASoSAAsAPwForE6rJaQiMAgBYCAJZQCnFC0Hhb9Ul4AA/vAGBCjwXhQc0vBNlH3GZth1ZcTjycpqgAAA"
+      },
+      {
+        "src": "/work/the-eye/mobile-section-1.webp",
+        "avif": "/work/the-eye/mobile-section-1.avif",
+        "alt": "About Us in the-eye on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwBACdASoSACcAPvFoqE6ppqQiNVv4ATAeCWcAy2geEaSP83oONHHtZGAtgC1huQAA/vK0uPexVWYI0xZhTY7H02V+drsEKttcgzkJbBg527Gobb4NkzYF6I/zyQeUSSfY8jF4tg/fSi+wCUytMqekcQCb4ANQAAA="
+      },
+      {
+        "src": "/work/the-eye/mobile-section-2.webp",
+        "avif": "/work/the-eye/mobile-section-2.avif",
+        "alt": "Best Services in the-eye on mobile",
+        "width": 1170,
+        "height": 2532,
+        "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoSACcAPu1gpk6ppaOiNUgBMB2JZwDH5DyUIwDkSnZc2Fk0qTAAAP7wb9mnVxWVuHCHEAvNUzi8xxfKpn+1apvDW25rqnx/2zQ7hlOpW1cgcCCgoZ54V8CZtNUO4sF4xgWmbUICLLkr5D7F8iBEAAAA"
+      }
+    ],
+    "desktop": {
+      "src": "/work/the-eye/desktop-hero.webp",
+      "avif": "/work/the-eye/desktop-hero.avif",
+      "alt": "The Eye",
+      "width": 2400,
+      "height": 1500,
+      "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAwCdASoSAAsAPwFssE6rJiUiMAgBYCAJZV2AUI8Teu/MAAD+8AKoW2Fvmcdsym0SNTAO8DOcCmKupSAzA47omJ20Mi1Nu0QAAA=="
+    },
+    "mobile": {
+      "src": "/work/the-eye/mobile-hero.webp",
+      "avif": "/work/the-eye/mobile-hero.avif",
+      "alt": "The Eye on mobile",
+      "width": 1170,
+      "height": 2532,
+      "blur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwBACdASoSACcAPwF2sFCrJ6SiqrgMAWAgCUAXYAEj4ARpz59qfwRJ7HNJlTT+QAAA/ujwUg2gPqQ1St4YUfNy8fb9it6lJaVoTJwUZbvpBP+M2s+fsQ/15vQMnHR65B9mHSSujm2+ieKqACX2VLdMa7nInSRLVX4joE6EDMvoJKgL2ZTRR1GqrBIpbUxNMGdPGTZwoOXApNfIfYvkQIgA"
     }
   }
 }
