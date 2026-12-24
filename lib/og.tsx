@@ -1,3 +1,4 @@
+import { site } from "@/data/site"
 import { ImageResponse } from "next/og"
 
 export const ogSize = { width: 1200, height: 630 }
@@ -45,7 +46,7 @@ export function ogImage({
           <img src={portrait} alt="Shema Leandre" width={340} height={340}
             style={{ position: "absolute", top: "145px", right: "72px", borderRadius: "24px" }} />
         )}
-        <div style={{ fontSize: "22px", color: "#8FA6B2" }}>Shema Leandre · shemaleandre.vercel.app</div>
+        <div style={{ fontSize: "22px", color: "#8FA6B2" }}>Shema Leandre · {new URL(site.url).host}</div>
       </div>
     ),
     { ...ogSize },

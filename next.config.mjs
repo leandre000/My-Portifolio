@@ -10,13 +10,20 @@ const nextConfig = {
     inlineCss: true,
   },
   async headers() {
-    return ["/robots.txt", "/sitemap.xml"].map(source => ({
+    const security = [
+      ["Strict-Transport-Security","max-age=63072000; includeSubDomains"],
+      ["X-Content-Type-Options","nosniff"],
+      ["Referrer-Policy","strict-origin-when-cross-origin"],
+      ["Permissions-Policy","camera=(), microphone=(), geolocation=()"],
+      ["Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "") + "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' blob:; object-src 'self' blob:; worker-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"]
+    ].map(([key,value]) => ({key,value}))
+    return [{source: "/:path*", headers: security}, ...["/robots.txt", "/sitemap.xml"].map(source => ({
       source,
       headers: [
         { key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" },
         { key: "Vercel-CDN-Cache-Control", value: "max-age=86400, stale-while-revalidate=604800" },
       ],
-    }))
+    }))]
   },
   async redirects() {
     return [

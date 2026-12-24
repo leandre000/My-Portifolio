@@ -5,7 +5,7 @@ export const site = {
   title: "Shema Leandre | Software Engineer, Backend and AI",
   description:
     "Shema Leandre builds backend systems, full-stack products and AI features in Kigali, with work across healthcare, events, education and coaching.",
-  url: "https://shemaleandre.vercel.app",
+  url: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://shemaleandre.vercel.app").origin,
   email: "iamshemaleandre@gmail.com",
   phoneDisplay: "+250 793 373 953",
   phoneTel: "+250793373953",
@@ -16,7 +16,6 @@ export const site = {
   x: "https://x.com/shema_Leandre",
   instagram: "https://www.instagram.com/leandre.rw",
   portrait: "/shema-leandre.webp",
-  cvPath: "/Izere_Shema_Leandre_CV.pdf",
   now: "Software Engineer at Echo Sols Ltd",
   stackLine: "TypeScript, Python, Java, LangChain, PostgreSQL",
   company: "Echo Sols Ltd",
