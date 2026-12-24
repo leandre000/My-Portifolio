@@ -82,7 +82,7 @@ export function ChatLauncher() {
             <X size={18} aria-hidden />
           </button>
         </div>
-        <p id="portfolio-chat-description" className="text-xs leading-relaxed text-mute">AI assistant. Answers come only from my portfolio and CV.</p>
+        <p id="portfolio-chat-description" className="text-xs leading-relaxed text-mute">AI assistant. Answers come only from my public portfolio.</p>
       </div>
       {started && <ChatPanel email={site.email} close={() => dialog.current?.close()} />}
     </dialog>

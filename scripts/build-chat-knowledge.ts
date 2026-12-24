@@ -1,5 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises"
-import { extractText, getDocumentProxy } from "unpdf"
+import { mkdir, writeFile } from "node:fs/promises"
 import { certifications } from "../data/certifications"
 import { visibleDesigns } from "../data/design"
 import { experience } from "../data/experience"
@@ -18,18 +17,15 @@ function publicText(text: string) {
 }
 
 async function build() {
-  const pdf = await getDocumentProxy(new Uint8Array(await readFile("public" + site.cvPath)))
-  const { text } = await extractText(pdf, { mergePages: true })
-  const cv = publicText(text)
-  if (!cv) throw new Error("The public CV had no extractable text.")
   const entries: Entry[] = [
     { title: "About Shema", text: site.description + " Current profile: " + site.now + ".", path: "/", terms: ["who", "about", "location", "kigali", "shema"] },
+    { title: "Social profiles", text: [site.github, site.linkedin, site.x, site.instagram].join(" "), path: "/#contact", terms: ["github","linkedin","social"] },
     { title: "Availability", text: "His portfolio status is “Open to work”. Contact him to confirm timing and scope.", path: "/#contact", terms: ["available", "availability", "hire", "hiring", "freelance", "remote"] },
     { title: "Contact Shema", text: "Use the portfolio contact form or email Shema at " + site.email + ".", path: "/#contact", terms: ["contact", "email", "reach", "message", "phone"] },
     { title: "Project ranking", text: projects.map(item => item.rank + ". " + item.title).join("; ") + ".", path: "/work", terms: ["rank", "ranking", "projects", "built", "portfolio", "top", "project", "case studies"] },
     ...projects.map(item => ({
-      title: item.title, text: publicText([`Portfolio rank ${item.rank}: ${item.title}.`, item.oneLiner, item.overview === item.oneLiner ? "" : item.overview,
-        item.stackConfirmed && item.stack.length ? "Stack: " + item.stack.join(", ") + "." : ""].filter(Boolean).join(" ")),
+      title: item.title, text: publicText([`Portfolio rank ${item.rank}: ${item.title}.`, item.filters.join(", "), item.oneLiner, item.overview === item.oneLiner ? "" : item.overview,
+        item.stackConfirmed && item.stack.length ? "Stack: " + item.stack.join(", ") + "." : ""].filter(Boolean).join(" ")) + (item.liveUrl ? " " + item.liveUrl : ""),
       path: "/work/" + item.slug, terms: [item.title.toLowerCase(), item.slug, "project rank " + item.rank],
     })),
     { title: "Experience", text: experience.map(item => item.title + " at " + item.company + " (" + item.period + ").").join(" "), path: "/#experience", terms: ["experience", "employer", "work history", "job", "roles"] },
@@ -38,9 +34,9 @@ async function build() {
     ...skillGroups.map(group => ({ title: group.label, text: "Listed skills: " + group.items.join(", ") + ".", path: "/#capabilities", terms: [group.id, group.label.toLowerCase(), ...group.items.map(item => item.toLowerCase())] })),
     { title: "Services", text: services.map(([title]) => title).join(", ") + ".", path: "/#services", terms: ["services", "offer", "capabilities", "skills"] },
     ...faq.map(item => ({ title: item.question, text: publicText(item.answer), path: item.link?.href ?? "/#common-queries", terms: [item.question.toLowerCase().replace(/[^\w\s]/g, "")] })),
-    { title: "References", text: "The public references are " + references.map(item => item.name).join(", ") + ". Contact details are shared with permission.", path: "/#references", terms: ["references", "referees", "referee", "colleagues"] },
+    { title: "References", text: "The public references are " + references.map(item => item.name + " (" + item.role + ")").join(", ") + ". Contact details are shared with permission.", path: "/#references", terms: ["references", "referees", "referee", "colleagues"] },
     ...testimonials.map(item => ({ title: "Testimonial by " + item.name, text: publicText(item.quote), path: "/#testimonials", terms: ["testimonials", item.name.toLowerCase()] })),
-    { title: "Public CV", text: cv, path: "/cv", terms: ["cv", "resume", "curriculum vitae", "software engineer"] },
+    { title: "Request CV", text: "The CV is shared on request.", path: "/cv", terms: ["cv", "resume", "curriculum vitae"] },
     ...visibleDesigns.map(item => ({ title: item.title + " design", text: publicText(item.description) + " Files are shared only after a request is approved.", path: "/design/" + item.slug, terms: [item.title.toLowerCase() + " design", item.slug + " design", "figma", "design access"] })),
   ]
   await mkdir("generated", { recursive: true })
