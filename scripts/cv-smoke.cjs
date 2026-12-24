@@ -8,7 +8,11 @@ Object.assign(process.env, {
   RESEND_API_KEY:"mock", BLOB_READ_WRITE_TOKEN:"mock", KV_REST_API_URL:origin, KV_REST_API_TOKEN:"mock"
 })
 const emails = [], store = new Map()
-require("@vercel/blob").get = async () => ({statusCode:200,stream:new Response("mock file").body})
+let reads = 0
+require("@vercel/blob").get = async () => {
+  reads++
+  return {statusCode:200,stream:new Response("mock file").body}
+}
 global.fetch = async (url,opts) => {
   if (String(url).startsWith("https://api.resend.com/")) {
     emails.push(JSON.parse(opts.body))
@@ -18,6 +22,7 @@ global.fetch = async (url,opts) => {
   const [cmd,key,value,id] = JSON.parse(opts.body)
   let result
   if (cmd === "SET") store.set(key,value)
+  else if (cmd === "GET") result = store.get(key) ?? null
   else if (cmd === "GETDEL") { result = store.get(key); store.delete(key) }
   else if (cmd === "EVAL") {
     const n = store.get(id) || 0
@@ -55,6 +60,7 @@ async function test() {
     for (const status of [200,200,200,410]) assert.equal((await GET(new Request(url))).status,status)
   }
   assert.equal((await request(details)).status,429)
+  assert.equal(reads,3)
   console.log("Simulated CV lifecycle passed")
 }
 test().catch(error => {console.error(error.message); process.exitCode=1})

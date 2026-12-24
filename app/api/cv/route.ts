@@ -92,10 +92,14 @@ export async function GET(request: Request) {
     if (result.action !== "download") {
       return new Response(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Review request</title><form method="post" action="/api/cv"><input type="hidden" name="token" value="${token}"><button>Confirm ${result.action}</button></form></html>`, {headers:{...headers,"Content-Type":"text/html; charset=utf-8"}})
     }
+    // Reject expired or exhausted links before opening a private Blob stream.
+    // The atomic decrement below still handles simultaneous downloads.
+    const key = "cv:file:" + result.id
+    if (Number(await db("GET", key)) < 1) return invalid()
     const file = await get("cv.pdf",{access:"private"})
     if (!file || file.statusCode !== 200) return unavailable()
-    const ok = await db("EVAL","if tonumber(redis.call('GET',KEYS[1]) or '0')<=0 then return 0 end; redis.call('DECR',KEYS[1]); return 1",1,"cv:file:"+result.id)
-    if (!ok) { await file.stream.cancel(); return invalid() }
+    const ok = await db("EVAL","if tonumber(redis.call('GET',KEYS[1]) or '0')<=0 then return 0 end; redis.call('DECR',KEYS[1]); return 1",1,key)
+    if (!ok) { void file.stream.cancel().catch(() => undefined); return invalid() }
     return new Response(file.stream,{headers:{...headers,"Content-Type":"application/pdf","Content-Disposition":'attachment; filename="Shema-Leandre.pdf"'}})
   } catch { return unavailable() }
 }
