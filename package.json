@@ -10,7 +10,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "pretypecheck": "npm run chat:knowledge",
-    "chat:knowledge": "tsx scripts/build-chat-knowledge.ts",
+    "chat:knowledge": "tsx scripts/build-chat-knowledge.ts && tsx scripts/static-home.ts",
     "lint": "eslint .",
     "smoke": "node scripts/smoke.mjs"
   },

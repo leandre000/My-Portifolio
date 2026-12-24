@@ -1,10 +1,11 @@
+import React from "react"
 import Image, { getImageProps, type ImageProps } from "next/image"
 import type { Shot } from "@/data/projects"
 import { DesignArtwork } from "./design-artwork"
 
 function FrameImage({ staticFrame, defer, blur, ...props }: ImageProps & { staticFrame: boolean; defer: boolean; blur?: string }) {
   if (staticFrame) {
-    const { props: image } = getImageProps(props)
+    const { props: image } = getImageProps({ ...props, quality: 75 })
     const background = blur ? `center / cover no-repeat url(${blur})` : undefined
     if (!defer) {
       // eslint-disable-next-line @next/next/no-img-element
@@ -16,7 +17,7 @@ function FrameImage({ staticFrame, defer, blur, ...props }: ImageProps & { stati
     }
     const { src, srcSet, sizes, ...placeholder } = image
     // eslint-disable-next-line @next/next/no-img-element
-    return <><img {...placeholder} alt={props.alt} fetchPriority="low" data-image-reveal="" style={style}
+    return <><img {...placeholder} alt={props.alt} {...{ fetchpriority: "low" }} data-image-reveal="" style={style}
       data-deferred-src={src} data-deferred-srcset={srcSet} data-deferred-sizes={sizes} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <noscript><img {...image} alt="" /></noscript>

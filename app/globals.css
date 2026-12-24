@@ -87,8 +87,8 @@ html:has(dialog:modal) {
   }
 }
 
-.hero-line {
-  animation: hero-reveal 500ms ease-out both;
+@media (min-width: 768px) {
+  .hero-line { animation: hero-reveal 420ms ease-out both; }
 }
 
 @keyframes hero-reveal {
@@ -242,7 +242,7 @@ main :is(img, video) { max-width: 100%; }
   .design-bento-card, .skill-chip { transition: transform 220ms ease, border-color 220ms ease; }
   .design-bento-card:hover, .skill-chip:hover { transform: translateY(-3px); border-color: var(--brand); }
   .design-artwork img { transition: opacity 220ms ease, scale 280ms ease; }
-  
+
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-image-reveal] .design-artwork:has(img:not([data-image-loaded])) .design-artwork-blur::after { animation: image-shimmer 520ms ease-in-out infinite; }

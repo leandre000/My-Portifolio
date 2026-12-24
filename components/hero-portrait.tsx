@@ -2,8 +2,7 @@
 
 import { useEffect, useRef } from "react"
 
-const sizes = "(min-width: 1100px) 420px, (min-width: 768px) 39vw, min(100vw - 40px, 420px)"
-const portraitSources = [384, 600, 768, 880].map(width => `/portraits/shema-leandre-${width}.avif ${width}w`).join(", ")
+import { sizes, portraitSources } from "@/data/portrait"
 
 export function HeroPortrait() {
   const frame = useRef(0)
@@ -34,12 +33,11 @@ export function HeroPortrait() {
         }
       }}
     >
-      <link rel="preload" as="image" type="image/avif" imageSrcSet={portraitSources} imageSizes={sizes} fetchPriority="high" />
       <figure className="portrait-frame relative aspect-[4/5] overflow-hidden rounded-[28px] border border-brand/30 bg-surface">
         <picture className="block h-full">
           <source type="image/avif" srcSet={portraitSources} sizes={sizes} />
           {/* The responsive AVIF candidates are encoded in advance and served directly from the CDN. */}
-          <img src="/shema-leandre-hero.webp" alt="Shema Leandre in a black suit" width={880} height={1100} decoding="sync" fetchPriority="high"
+          <img src="/shema-leandre-hero.webp" alt="Shema Leandre in a black suit" width={880} height={1100} decoding="async" fetchPriority="high"
             className="portrait-image h-full w-full object-cover object-top" />
         </picture>
         <figcaption className="absolute bottom-4 left-4 rounded-full bg-black/70 px-4 py-2 font-mono text-xs text-white">Shema Leandre · Kigali, RW</figcaption>

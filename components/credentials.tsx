@@ -1,3 +1,4 @@
+import React from "react"
 import { Award, ArrowUpRight, BookOpen, Cpu, Database, Layers, PenTool, Smartphone, Sparkles } from "lucide-react"
 import Link from "next/link"
 import type { ReactNode } from "react"
@@ -63,10 +64,8 @@ export function References() {
       <h3 className="text-lg font-semibold">{item.name}</h3>
       <p className="mt-2">{item.role} · {item.organisation}</p>
       <p className="mb-4 mt-1 text-sm text-mute">{item.relationship}</p>
-      {item.public && item.contact
-        ? <p className="mt-auto text-sm">{item.contact}</p>
-        : <Link prefetch={false} href={referenceRequestHref(item.slug)} className="action-pill mt-auto w-fit border border-line text-brand"
-          aria-label={`Request contact details for ${item.name}`}>Request contact details <ArrowUpRight size={16} aria-hidden /></Link>}
+      <Link prefetch={false} href={referenceRequestHref(item.slug)} className="action-pill mt-auto w-fit border border-line text-brand"
+          aria-label={`Request contact details for ${item.name}`}>Request contact details <ArrowUpRight size={16} aria-hidden /></Link>
     </li>)}</ul>
   </Section>
 }

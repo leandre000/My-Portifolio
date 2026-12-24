@@ -1,3 +1,4 @@
+import React from "react"
 import { experience } from "@/data/experience"
 
 export function ExperienceTimeline() {

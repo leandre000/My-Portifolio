@@ -1,3 +1,4 @@
+import React from "react"
 import { homeProjects } from "@/data/projects"
 import { FeaturedStage } from "./featured-stage"
 

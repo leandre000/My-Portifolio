@@ -6,7 +6,7 @@ export function FeaturedImages() {
   const marker = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    const stage = marker.current?.closest(".featured-stage")
+    const stage = marker.current?.parentElement?.querySelector(".featured-stage")
     const images = stage?.querySelectorAll<HTMLImageElement>("img[data-deferred-src]")
     if (!images?.length) return
 

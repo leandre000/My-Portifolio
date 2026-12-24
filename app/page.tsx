@@ -1,10 +1,11 @@
+import { portraitSources, sizes } from "@/data/portrait"
 import { DeferredCapabilities, DeferredContact, DeferredQueries } from "@/components/home-island"
 import { CapabilitiesFallback, ContactFallback, QueriesFallback } from "@/components/home-fallback"
-import { ExperienceTimeline } from "@/components/experience-timeline"
+import sections from "@/generated/home.json"
+import { FeaturedImages } from "@/components/featured-images"
+import { Suspense } from "react"
 import { Hero } from "@/components/hero"
-import { SelectedWork } from "@/components/selected-work"
 import { StatusStrip } from "@/components/status-strip"
-import { Certifications, Education, References, Services, Testimonials } from "@/components/credentials"
 import { designProjects, projects } from "@/data/projects"
 import { experienceYears } from "@/data/experience"
 import { skillGroups } from "@/data/skills"
@@ -27,18 +28,15 @@ const stats = [
 export default function HomePage() {
   const callUrl = process.env.NEXT_PUBLIC_CAL_URL || undefined
   return <>
+    <link rel="preload" as="image" type="image/avif" imageSrcSet={portraitSources} imageSizes={sizes} fetchPriority="high" />
     <StructuredData entries={[personJsonLd, { "@type": "WebSite", name: site.name, url: site.url }, faqJsonLd]} />
     <Hero />
-    <StatusStrip stats={stats} />
-    <SelectedWork />
-    <DeferredCapabilities fallback={<CapabilitiesFallback />} />
-    <ExperienceTimeline />
-    <Services />
-    <DeferredQueries callUrl={callUrl} fallback={<QueriesFallback />} />
-    <Education />
-    <Certifications />
-    <References />
-    <Testimonials />
+    <Suspense fallback={null}><StatusStrip stats={stats} /></Suspense>
+    <div><div dangerouslySetInnerHTML={{ __html: sections.work }} /><FeaturedImages /></div>
+    <Suspense fallback={null}><DeferredCapabilities fallback={<CapabilitiesFallback />} /></Suspense>
+    <div dangerouslySetInnerHTML={{ __html: sections.background }} />
+    <Suspense fallback={null}><DeferredQueries callUrl={callUrl} fallback={<QueriesFallback />} /></Suspense>
+    <div dangerouslySetInnerHTML={{ __html: sections.credentials }} />
     <DeferredContact designTargets={[...showcaseDesignTargets, ...designProjects()]}
       referenceTargets={references.map(({ slug, name }) => ({ slug, title: name }))} fallback={<ContactFallback />} />
   </>
