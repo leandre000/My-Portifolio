@@ -1,29 +1,21 @@
-import { site } from "@/data/site"
 import { portfolioMetadata } from "@/lib/portfolio-metadata"
 
-export const metadata = portfolioMetadata("CV", "View or download Shema Leandre’s CV, with his software engineering experience, education and technical skills across backend development and AI.", "/cv", "/cv/opengraph-image")
+export const metadata = portfolioMetadata("Request CV", "Request a private copy of Shema Leandre’s CV.", "/cv", "/cv/opengraph-image")
 
-export default function CvPage() {
-  return (
-    <div className="mx-auto w-full max-w-[1200px] px-5 py-16 sm:px-8 md:py-20">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-[11px] tracking-[0.14em] text-mute">CV</p>
-          <h1 className="mt-3 text-4xl font-medium tracking-tight">{site.fullName}</h1>
-        </div>
-        <a href={site.cvPath} download className="inline-flex h-11 items-center bg-brand px-4 text-sm text-canvas">
-          Download CV
-        </a>
-      </div>
-      <iframe
-        title={`CV of ${site.fullName}`}
-        src={site.cvPath}
-        loading="lazy"
-        className="mt-8 h-[80vh] w-full border border-line bg-surface supports-[height:100dvh]:h-[80dvh]"
-      />
-      <p className="mt-4 max-w-xl text-sm text-mute">
-        If your browser cannot display the preview, use Download CV to open the PDF.
-      </p>
-    </div>
-  )
+export default function CV() {
+  return <section className="mx-auto max-w-xl px-5 py-24">
+    <h1 className="text-4xl font-medium tracking-tight">Request CV</h1>
+    <p className="mt-4 text-mute">I share my CV on request. If approved, you’ll receive a private link by email for up to three downloads within seven days.</p>
+    <form method="post" action="/api/cv" className="mt-8 grid gap-5">
+      <input hidden name="website" autoComplete="off" />
+      {["Name", "Email", "Organisation", "Reason"].map(label => {
+        const props = { name: label.toLowerCase(), required: true, className: "mt-2 block w-full rounded-xl border border-line bg-surface p-3 text-base" }
+        return <label key={label}>{label}
+          {label === "Reason" ? <textarea {...props} minLength={10} maxLength={800} rows={4} /> :
+            <input {...props} type={label === "Email" ? "email" : "text"} minLength={2} maxLength={label === "Name" ? 100 : label === "Email" ? 254 : 140} />}
+        </label>
+      })}
+      <button className="action-pill justify-center bg-brand text-canvas">Request CV</button>
+    </form>
+  </section>
 }

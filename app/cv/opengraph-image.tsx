@@ -5,5 +5,5 @@ export const size = ogSize
 export const contentType = ogContentType
 
 export default function Image() {
-  return ogImage({ kicker: "Curriculum vitae", title: "Shema Leandre", body: "Software engineering experience, education and technical skills." })
+  return ogImage({ kicker: "Curriculum vitae", title: "Shema Leandre", body: "Request a private copy of my CV." })
 }

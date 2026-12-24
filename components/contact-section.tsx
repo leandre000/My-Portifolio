@@ -275,8 +275,8 @@ export function ContactSection({ designTargets, referenceTargets }: ContactTarge
               </li>
             </ul>
             <div className="mt-4"><SocialLinks /></div>
-            <a href={site.cvPath} download className="mt-6 inline-flex h-11 items-center text-sm underline underline-offset-4">
-              Download CV
+            <a href="/cv" className="mt-6 inline-flex h-11 items-center text-sm underline underline-offset-4">
+              Request CV
             </a>
           </aside>
         </Reveal>

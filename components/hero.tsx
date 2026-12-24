@@ -20,7 +20,7 @@ export function Hero() {
           </p>
           <div className="hero-actions mt-7 flex flex-wrap gap-2">
             <a href={"mailto:" + site.email} className="action-pill bg-brand text-canvas"><Mail size={17} aria-hidden /> Email me <ArrowUpRight size={15} aria-hidden /></a>
-            <a href={site.cvPath} download className="action-pill border border-line bg-surface"><Download size={17} aria-hidden /> Download CV</a>
+            <a href="/cv" className="action-pill border border-line bg-surface"><Download size={17} aria-hidden /> Request CV</a>
             {callUrl && <a href={callUrl} target="_blank" rel="noopener noreferrer" aria-label="Schedule a call (opens in a new tab)" className="action-pill border border-line bg-surface"><CalendarDays size={17} aria-hidden /> Schedule a call</a>}
           </div>
         </div>
