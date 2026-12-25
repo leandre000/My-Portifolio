@@ -7,7 +7,7 @@ import { education, services } from "../data/offerings"
 import { projects } from "../data/projects"
 import { references } from "../data/references"
 import { site } from "../data/site"
-import { skillGroups, skillProfile } from "../data/skills"
+import { financeNote, skillGroups, skillProfile } from "../data/skills"
 import { testimonials } from "../data/testimonials"
 
 type Entry = { title: string; text: string; path: string; terms: string[] }
@@ -18,8 +18,8 @@ function publicText(text: string) {
 
 async function build() {
   const profiles = Object.fromEntries(skillGroups.flatMap(group => group.items).map(name => {
-    const count = projects.filter(p => p.stackConfirmed && p.stack.some(tool => tool.toLowerCase() === name.toLowerCase())).length
-    return [name, skillProfile(name, count)]
+    const evidence = projects.filter(p => p.stackConfirmed && p.stack.some(tool => tool.toLowerCase() === name.toLowerCase())).map(p => ({ slug: p.slug, title: p.title }))
+    return [name, { ...skillProfile(name, evidence.length), evidence, usedInProjects: evidence.length }] as const
   }))
   const entries: Entry[] = [
     { title: "About Shema", text: site.description + " Current profile: " + site.now + ".", path: "/", terms: ["who", "about", "location", "kigali", "shema"] },
@@ -35,7 +35,7 @@ async function build() {
     { title: "Experience", text: experience.map(item => item.title + " at " + item.company + " (" + item.period + ").").join(" "), path: "/#experience", terms: ["experience", "employer", "work history", "job", "roles"] },
     { title: "Education", text: education.map(item => item.school + " — " + item.programme + ". " + item.summary).join(" "), path: "/#education", terms: ["education", "school", "study", "studied", "qualification", "academy"] },
     { title: "Public certificates", text: certifications.map(item => item.title + " (" + item.issuer + ")").join("; ") + ".", path: "/certifications", terms: ["certifications", "certificates", "certificate", "credential", "courses", "training", "certified"] },
-    ...skillGroups.map(group => ({ title: group.label, text: "Listed skills: " + group.items.map(name => name + " (" + profiles[name].level + (profiles[name].since ? ", public work since " + profiles[name].since : "") + ", confirmed projects: " + profiles[name].count + ")").join(", ") + ".", path: "/#capabilities", terms: [group.id, group.label.toLowerCase(), ...group.items.map(item => item.toLowerCase())] })),
+    ...skillGroups.map(group => ({ title: group.label, text: (group.id === "finance" ? financeNote + " " : "") + "Listed skills: " + group.items.map(name => name + " (" + profiles[name].level + (profiles[name].since ? ", public work since " + profiles[name].since : "") + ", confirmed projects: " + profiles[name].count + ")").join(", ") + ".", path: "/#capabilities", terms: [group.id, group.label.toLowerCase(), ...group.items.map(item => item.toLowerCase())] })),
     { title: "Services", text: services.map(([title]) => title).join(", ") + ".", path: "/#services", terms: ["services", "offer", "capabilities", "skills"] },
     ...faq.map(item => ({ title: item.question, text: publicText(item.answer), path: item.link?.href ?? "/#common-queries", terms: [item.question.toLowerCase().replace(/[^\w\s]/g, "")] })),
     { title: "References", text: "The public references are " + references.map(item => item.name + " (" + item.role + ")").join(", ") + ". Contact details are shared with permission.", path: "/#references", terms: ["references", "referees", "referee", "colleagues"] },

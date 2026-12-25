@@ -12,7 +12,7 @@ import {
 import type { ElementType } from "react"
 
 export const groupIcons: Record<string, ElementType> = {
-  languages: Code2, backend: Server, frontend: Smartphone, ai: Brain, web3: Coins,
+  finance: Activity, languages: Code2, backend: Server, frontend: Smartphone, ai: Brain, web3: Coins,
   data: Database, embedded: Cpu, devops: Cloud, design: PenTool,
 }
 

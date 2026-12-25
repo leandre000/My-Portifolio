@@ -12,14 +12,14 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: "backend",
-    label: "Backend and APIs",
+    label: "Full-stack and Backend",
     items: [
       "Spring Boot",
       "Django",
       "Node.js",
       "REST API design",
       "Authentication",
-      "Modular architecture",
+      "Authorisation", "System design", "Testing",
     ],
   },
   {
@@ -34,7 +34,7 @@ export const skillGroups: SkillGroup[] = [
       "LLM applications",
       "LangChain",
       "Agentic AI workflows",
-      "Prompt design",
+      "Prompt design", "Model evaluation", "Safe AI deployment",
       "Machine learning",
       "Computer vision (ArcFace ONNX, MediaPipe)",
     ],
@@ -42,7 +42,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "web3",
     label: "Web3",
-    items: ["Web3 fundamentals", "Wallet-based flows", "dApp concepts"],
+    items: ["Web3 fundamentals"],
   },
   {
     id: "data",
@@ -57,14 +57,14 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "devops",
     label: "DevOps and Cloud",
-    items: ["Linux", "Git and GitHub", "Docker", "CI/CD", "Vercel", "Render", "Cloud deployment"],
+    items: ["Linux", "Git and GitHub", "Docker", "CI/CD", "Vercel", "Render", "Cloud deployment", "Security basics"],
   },
   {
     id: "design",
     label: "UI/UX Design",
     items: [
       "Figma",
-      "Interface design",
+      "Interface design", "User research basics", "Accessibility",
       "User flows",
       "Wireframes",
       "Prototyping",
@@ -72,7 +72,14 @@ export const skillGroups: SkillGroup[] = [
       "Design-to-code handoff",
     ],
   },
+  {
+    id: "finance",
+    label: "Finance and Markets",
+    items: ["Forex pairs and sessions", "Leverage and risk management", "Fundamental and technical analysis", "Charts and economic indicators", "Position sizing"],
+  },
 ]
+
+export const financeNote = "For education and analysis only. Not financial advice, and no trading performance is claimed."
 
 export const levels = ["Learning", "Working", "Proficient", "Advanced"] as const
 // Earliest verified public examples, not an inferred career start date.

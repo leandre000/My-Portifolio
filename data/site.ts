@@ -1,3 +1,4 @@
+import { skillGroups, skillProfile } from "./skills"
 export const site = {
   name: "Shema Leandre",
   fullName: "Izere Shema Leandre",
@@ -43,6 +44,6 @@ export const personJsonLd = {
     "@type": "Organization",
     name: site.company,
   },
-  knowsAbout: ["Backend and API development", "Full-stack development", "AI engineering", "UI/UX design", "Embedded systems"],
+  knowsAbout: skillGroups.flatMap(group => group.items).filter(name => skillProfile(name, 0).since !== null),
   sameAs: [site.github, site.linkedin, site.x, site.instagram],
 }
