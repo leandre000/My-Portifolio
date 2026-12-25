@@ -1,6 +1,6 @@
 import { portraitSources, sizes } from "@/data/portrait"
 import { DeferredCapabilities, DeferredContact, DeferredQueries } from "@/components/home-island"
-import { CapabilitiesFallback, ContactFallback, QueriesFallback } from "@/components/home-fallback"
+import { ContactFallback } from "@/components/home-fallback"
 import sections from "@/generated/home.json"
 import { FeaturedImages } from "@/components/featured-images"
 import { Suspense } from "react"
@@ -33,9 +33,9 @@ export default function HomePage() {
     <Hero />
     <Suspense fallback={null}><StatusStrip stats={stats} /></Suspense>
     <div><div dangerouslySetInnerHTML={{ __html: sections.work }} /><FeaturedImages /></div>
-    <Suspense fallback={null}><DeferredCapabilities fallback={<CapabilitiesFallback />} /></Suspense>
+    <Suspense fallback={null}><DeferredCapabilities fallback={<div dangerouslySetInnerHTML={{ __html: sections.capabilities }} />} /></Suspense>
     <div dangerouslySetInnerHTML={{ __html: sections.background }} />
-    <Suspense fallback={null}><DeferredQueries callUrl={callUrl} fallback={<QueriesFallback />} /></Suspense>
+    <Suspense fallback={null}><DeferredQueries callUrl={callUrl} fallback={<div dangerouslySetInnerHTML={{ __html: sections.queries }} />} /></Suspense>
     <div dangerouslySetInnerHTML={{ __html: sections.credentials }} />
     <DeferredContact designTargets={[...showcaseDesignTargets, ...designProjects()]}
       referenceTargets={references.map(({ slug, name }) => ({ slug, title: name }))} fallback={<ContactFallback />} />

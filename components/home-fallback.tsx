@@ -1,3 +1,4 @@
+import React from "react"
 import { skillGroups } from "@/data/skills"
 import { faq } from "@/data/faq"
 import { site } from "@/data/site"

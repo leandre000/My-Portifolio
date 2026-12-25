@@ -63,6 +63,7 @@
 }
 
 .skip-link {
+  min-height: 44px;
   position: absolute;
   left: 1rem;
   top: -3rem;
@@ -190,6 +191,7 @@ main :is(img, video) { max-width: 100%; }
 @keyframes status-pulse { 50% { transform: scale(1.25); opacity: 0; } }
 .below-fold { content-visibility: auto; contain-intrinsic-block-size: auto 430px; }
 @media (max-width: 1023px) {
+  .font-mono { font-family: ui-monospace, monospace; }
   .featured-stage .stage-card {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 640px;

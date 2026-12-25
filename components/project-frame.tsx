@@ -20,7 +20,7 @@ function FrameImage({ staticFrame, defer, blur, ...props }: ImageProps & { stati
     return <><img {...placeholder} alt={props.alt} {...{ fetchpriority: "low" }} data-image-reveal="" style={style}
       data-deferred-src={src} data-deferred-srcset={srcSet} data-deferred-sizes={sizes} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <noscript><img {...image} alt="" /></noscript>
+      <noscript><img className={image.className} width={image.width} height={image.height} loading="lazy" src={typeof props.src === "string" ? props.src : src} alt="" /></noscript>
     </>
   }
   return <Image {...props} alt={props.alt} data-image-reveal="" placeholder={blur ? "blur" : "empty"} blurDataURL={blur} />
