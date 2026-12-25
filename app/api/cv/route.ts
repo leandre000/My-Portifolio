@@ -48,7 +48,7 @@ async function db(...args: (string|number)[]) {
 async function mail(to: string, text: string) {
   const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
     from: process.env.CONTACT_FROM_EMAIL!, to, subject: "Shema Leandre · CV request", text
-  })
+  }, { signal: AbortSignal.timeout(10000) })
   if (error) throw Error("Delivery failed")
 }
 export async function POST(request: Request) {

@@ -96,7 +96,7 @@ export async function POST(request: Request) {
 ${design ? "<p><strong>Project</strong><br />" + escapeHtml(design.title) + "</p>" : ""}
 ${reference ? "<p><strong>Referee</strong><br />" + escapeHtml(reference.name) + "</p>" : ""}
 <p><strong>Message</strong><br />${safeMessage}</p>`,
-    })
+    }, { signal: AbortSignal.timeout(10000) })
     if (!error) return NextResponse.json({ ok: true })
   } catch {
     // Keep provider responses and personal details out of logs.

@@ -12,10 +12,12 @@ export async function readSubmission(request: Request, limit: number) {
   if (!reader) return Response.json({ error: "Missing data" }, { status: 400 })
   const bytes = new Uint8Array(limit)
   let size = 0
-  const timeout = setTimeout(() => { void reader.cancel().catch(() => undefined) }, 10000)
+  let expired = false
+  const timeout = setTimeout(() => { expired = true; void reader.cancel().catch(() => undefined) }, 10000)
   try {
     for (;;) {
       const { done, value } = await reader.read()
+      if (expired) return Response.json({ error: "Request timed out" }, { status: 408 })
       if (done) break
       if (size + value.byteLength > limit) {
         void reader.cancel().catch(() => undefined)
