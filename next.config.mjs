@@ -6,9 +6,6 @@ const nextConfig = {
     qualities: [75, 82],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 480],
   },
-  experimental: {
-    inlineCss: true,
-  },
   async headers() {
     const security = [
       ["Strict-Transport-Security","max-age=63072000; includeSubDomains"],

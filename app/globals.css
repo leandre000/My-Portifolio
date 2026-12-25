@@ -167,7 +167,8 @@ main :is(img, video) { max-width: 100%; }
 .nav-links[data-indicator]::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; border-radius: 999px; background: var(--surface); width: var(--nav-highlight-width); translate: var(--nav-highlight-x) 0; }
 .nav-pill[data-hidden="true"] { opacity: 0; }
 @media (max-width: 767px) {
-  .nav-pill:not([data-compact="true"]) { backdrop-filter: none; }
+  .nav-pill { background: var(--surface); backdrop-filter: none; box-shadow: 0 3px 10px var(--depth); }
+  .site-footer { content-visibility: auto; contain-intrinsic-block-size: auto 320px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .nav-pill { transition: opacity 240ms ease, transform 240ms ease, scale 240ms ease; }

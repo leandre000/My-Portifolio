@@ -16,9 +16,12 @@ function FrameImage({ staticFrame, defer, blur, ...props }: ImageProps & { stati
       background,
     }
     const { src, srcSet, sizes, ...placeholder } = image
+    // Avoid advertising upscaled variants for the small featured frames.
+    const widths = Number(image.width) <= 800 ? [384, 640, 750] : [640, 828, 1200, 1920]
+    const candidates = srcSet?.split(", ").filter(item => widths.some(w => item.endsWith(" " + w + "w"))).join(", ")
     // eslint-disable-next-line @next/next/no-img-element
     return <><img {...placeholder} alt={props.alt} {...{ fetchpriority: "low" }} data-image-reveal="" style={style}
-      data-deferred-src={src} data-deferred-srcset={srcSet} data-deferred-sizes={sizes} />
+      data-deferred-src={src} data-deferred-srcset={candidates || srcSet} data-deferred-sizes={sizes} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <noscript><img className={image.className} width={image.width} height={image.height} loading="lazy" src={typeof props.src === "string" ? props.src : src} alt="" /></noscript>
     </>

@@ -32,7 +32,7 @@ export default function HomePage() {
     <StructuredData entries={[personJsonLd, { "@type": "WebSite", name: site.name, url: site.url }, faqJsonLd]} />
     <Hero />
     <Suspense fallback={null}><StatusStrip stats={stats} /></Suspense>
-    <div><div dangerouslySetInnerHTML={{ __html: sections.work }} /><FeaturedImages /></div>
+    <Suspense fallback={null}><div><div dangerouslySetInnerHTML={{ __html: sections.work }} /><FeaturedImages /></div></Suspense>
     <Suspense fallback={null}><DeferredCapabilities fallback={<div dangerouslySetInnerHTML={{ __html: sections.capabilities }} />} /></Suspense>
     <div dangerouslySetInnerHTML={{ __html: sections.background }} />
     <Suspense fallback={null}><DeferredQueries callUrl={callUrl} fallback={<div dangerouslySetInnerHTML={{ __html: sections.queries }} />} /></Suspense>

@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { ChatLauncher } from "@/components/chat-launcher"
@@ -71,12 +72,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <a href="#content" className="skip-link">
             Skip to content
           </a>
-          <SiteHeader />
+          <Suspense fallback={null}><SiteHeader /></Suspense>
           <main id="content" tabIndex={-1} className="outline-none">
             {children}
           </main>
-          <SiteFooter />
-          <ChatLauncher />
+          <Suspense fallback={null}><SiteFooter /></Suspense>
+          <Suspense fallback={null}><ChatLauncher /></Suspense>
         </Providers>
       </body>
     </html>
