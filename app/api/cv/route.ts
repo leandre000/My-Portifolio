@@ -1,3 +1,4 @@
+import { readSubmission } from "@/lib/request-guard"
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto"
 import { get } from "@vercel/blob"
 import { Resend } from "resend"
@@ -51,10 +52,12 @@ async function mail(to: string, text: string) {
   if (error) throw Error("Delivery failed")
 }
 export async function POST(request: Request) {
+  const payload = await readSubmission(request, 12000)
+  if (payload instanceof Response) return payload
   try {
     if (request.headers.get("origin") !== site.url) return reply("Invalid origin",403)
     if (Number(request.headers.get("content-length")) > 12000) return reply("Too large",413)
-    const form = await request.formData()
+    const form = new URLSearchParams(payload)
     if (form.has("token")) {
       const decision = verify(String(form.get("token")))
       if (!decision || decision.action === "download") return invalid()

@@ -1,3 +1,4 @@
+import { readSubmission } from "@/lib/request-guard"
 import { contactSchema } from "@/lib/contact-schema"
 import { designProjects } from "@/data/projects"
 import { showcaseDesignTargets } from "@/data/design"
@@ -23,15 +24,10 @@ function clientIp(request: Request) {
   return request.headers.get("x-real-ip") || "unknown"
 }
 
-function logDeliveryError(name: string, message: string, apiKey: string) {
-  const sanitize = (value: string) => value.replaceAll(apiKey, "[redacted]")
-    .replace(/\bre_[a-z0-9_-]+/gi, "[redacted]")
-    .replace(/[\r\n]+/g, " ")
-    .slice(0, 400)
-  console.error("[contact] Resend delivery failed", { name: sanitize(name), message: sanitize(message) })
-}
 
 export async function POST(request: Request) {
+  const payload = await readSubmission(request, 20000)
+  if (payload instanceof Response) return payload
   const limit = allowContact(clientIp(request))
   if (!limit.ok) {
     return NextResponse.json(
@@ -42,7 +38,7 @@ export async function POST(request: Request) {
 
   let json: unknown
   try {
-    json = await request.json()
+    json = JSON.parse(payload)
   } catch {
     return NextResponse.json({ error: "The form could not be read. Try again." }, { status: 400 })
   }
@@ -102,10 +98,8 @@ ${reference ? "<p><strong>Referee</strong><br />" + escapeHtml(reference.name) +
 <p><strong>Message</strong><br />${safeMessage}</p>`,
     })
     if (!error) return NextResponse.json({ ok: true })
-    logDeliveryError(error.name, error.message, apiKey)
-  } catch (error) {
-    if (error instanceof Error) logDeliveryError(error.name, error.message, apiKey)
-    else console.error("[contact] Resend transport failed")
+  } catch {
+    // Keep provider responses and personal details out of logs.
   }
 
   return NextResponse.json(

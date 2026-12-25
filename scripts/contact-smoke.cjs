@@ -15,7 +15,7 @@ async function run() {
   for (const subject of ["Other", "UI/UX design access"]) {
     const payload = { subject, name: "Test User", email: "visitor@example.test",
       message: "Please review <example>", project: subject === "Other" ? undefined : "move-it" }
-    const response = await POST(new Request("https://example.test/api/contact", { method: "POST", body: JSON.stringify(payload) }))
+    const response = await POST(new Request("https://example.test/api/contact", { method: "POST", headers: { origin: "https://example.test" }, body: JSON.stringify(payload) }))
     assert.equal(response.status, 200)
     const message = messages.at(-1)
     assert.equal(message.reply_to, payload.email)

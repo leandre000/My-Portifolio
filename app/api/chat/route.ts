@@ -1,3 +1,4 @@
+import { readSubmission } from "@/lib/request-guard"
 import { supportUrl } from "@/lib/support"
 import Anthropic from "@anthropic-ai/sdk"
 import { z } from "zod"
@@ -9,6 +10,7 @@ export const runtime = "nodejs"
 export const maxDuration = 15
 
 const requestSchema = z.object({
+  website: z.string().max(0).optional(),
   messages: z.array(z.object({
     role: z.enum(["user", "assistant"]),
     content: z.string().trim().min(1).max(500),
@@ -60,13 +62,15 @@ const simpleReply = (text: string) => streamReply(async send => {
 })
 
 export async function POST(request: Request) {
+  const payload = await readSubmission(request, 20000)
+  if (payload instanceof Response) return payload
   const ip = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim()
     || request.headers.get("x-real-ip") || "unknown"
   const limit = allowChat(ip)
   if (!limit.ok) return Response.json({ error: "The chat limit has been reached. Please try again later or contact Shema." }, {
     status: 429, headers: { "Retry-After": String(Math.ceil((limit.retryAt - Date.now()) / 1000)) },
   })
-  const body = await request.text().catch(() => "")
+  const body = payload
   if (body.length > 20_000) return Response.json({ error: "That request is too large." }, { status: 413 })
   let incoming: unknown
   try { incoming = JSON.parse(body) } catch { return Response.json({ error: "The message could not be read." }, { status: 400 }) }

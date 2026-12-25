@@ -24,7 +24,7 @@ for (const [index, [question, answer, path]] of cases.entries()) {
   try {
   const response = await fetch(endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-real-ip": process.env.CHAT_SMOKE_IP ?? "198.51.100.12" },
+    headers: { origin: endpoint.origin, "Content-Type": "application/json", "x-real-ip": process.env.CHAT_SMOKE_IP ?? "198.51.100.12" },
     body: JSON.stringify({ messages: [{ role: "user", content: question }] }),
     signal: AbortSignal.timeout(20000),
   })

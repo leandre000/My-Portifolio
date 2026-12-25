@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  productionBrowserSourceMaps: false,
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 82],
@@ -9,10 +10,12 @@ const nextConfig = {
   async headers() {
     const security = [
       ["Strict-Transport-Security","max-age=63072000; includeSubDomains"],
+      ["X-Frame-Options","DENY"],
+      ["Cross-Origin-Opener-Policy","same-origin"],
       ["X-Content-Type-Options","nosniff"],
       ["Referrer-Policy","strict-origin-when-cross-origin"],
-      ["Permissions-Policy","camera=(), microphone=(), geolocation=()"],
-      ["Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "") + "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' blob:; object-src 'self' blob:; worker-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"]
+      ["Permissions-Policy","camera=(), microphone=(), geolocation=(), payment=()"],
+      ["Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "") + "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' blob:; object-src 'self' blob:; worker-src 'self' blob:; base-uri 'self'; form-action 'self'; connect-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests"]
     ].map(([key,value]) => ({key,value}))
     return [{source: "/:path*", headers: security}, ...["/robots.txt", "/sitemap.xml"].map(source => ({
       source,
