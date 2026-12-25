@@ -70,6 +70,7 @@ export function Capabilities() {
           <p className="max-w-2xl text-sm leading-6 text-mute">Learning · practising the basics. Working · building with guidance. Proficient · working independently. Advanced · guiding others.</p>
           <button type="button" className="action-pill border border-line" aria-pressed={highest} onClick={() => sort(!highest)}>{highest ? "Restore original order" : "Strongest first"}</button>
         </div>
+        <p className="mt-3 text-xs leading-5 text-mute">Years reflect dated public examples. Counts include only case studies with a confirmed stack.</p>
         <div className="grid pt-6">
           {skillGroups.map(group => <div key={group.id} role="tabpanel" id={`panel-${group.id}`} aria-labelledby={`tab-${group.id}`}
             aria-hidden={group.id !== active} tabIndex={group.id === active ? 0 : -1}
@@ -91,7 +92,7 @@ export function Capabilities() {
                           {i <= levels.indexOf(level) && <m.span className="block h-full origin-left bg-brand" initial={reduce ? false : {scaleX:0}} whileInView={{scaleX:1}} viewport={{once:true}} transition={{duration:0.18,delay:i*0.06}} />}
                         </span>)}</span>
                     </div>
-                    <span className="text-xs text-mute">{since && "Since " + since + " · "}Used in {count} {count === 1 ? "project" : "projects"}</span>
+                    <span className="text-xs text-mute">{since && "Since " + since + " · "}{count ? "Used in " + count + (count === 1 ? " project" : " projects") : "0 confirmed projects"}</span>
                   </div>
                 </li>
               })}

@@ -75,9 +75,18 @@ export const skillGroups: SkillGroup[] = [
 ]
 
 export const levels = ["Learning", "Working", "Proficient", "Advanced"] as const
+// Earliest verified public examples, not an inferred career start date.
+// leandre000/React_crud_operations-with-backend@36cc52235, Network_research@f452e5ba1,
+// Springboot-course@7812640db, AutomaticGateDemoKit@caccc932b and My-Portifolio@2f6d6c264.
+const evidence: Partial<Record<string, number>> = {
+  JavaScript: 2024, "Node.js": 2024, Python: 2024, Java: 2024, "Spring Boot": 2024,
+  TypeScript: 2025, React: 2025, "Next.js": 2025, "Tailwind CSS": 2025,
+  "Framer Motion": 2025, "C++": 2025, "Servo control": 2025, "Git and GitHub": 2024,
+}
+
 export function skillProfile(name: string, count: number) {
-  // TODO [CONFIRM] Start years require first-use evidence for each tool.
-  const since: number | null = null
-  const level = levels[count >= 3 ? 2 : count || ["TypeScript", "Java", "LangChain", "PostgreSQL"].includes(name) ? 1 : 0]
+  const since = evidence[name] ?? null
+  const working = since !== null || count > 0 || ["LangChain", "PostgreSQL"].includes(name)
+  const level = levels[count >= 3 ? 2 : working ? 1 : 0]
   return { name, count, since, level }
 }
