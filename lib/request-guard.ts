@@ -1,9 +1,12 @@
 // Limit bytes as they arrive, including chunked requests without Content-Length.
 export async function readSubmission(request: Request, limit: number) {
   const target = new URL(request.url)
+  // Next normalizes loopback addresses to localhost in request.url.
+  const host = request.headers.get("host") ?? target.host
+  const expected = target.protocol + "//" + host
   const origin = request.headers.get("origin")
   const referrer = request.headers.get("referer")
-  if (origin !== target.origin || (referrer && !referrer.startsWith(target.origin + "/"))) {
+  if (origin !== expected || (referrer && !referrer.startsWith(expected + "/"))) {
     return Response.json({ error: "Invalid origin" }, { status: 403 })
   }
   const tooLarge = () => Response.json({ error: "Request too large" }, { status: 413 })
