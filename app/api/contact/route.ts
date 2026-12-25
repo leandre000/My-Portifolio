@@ -92,7 +92,7 @@ export async function POST(request: Request) {
     const { error } = await resend.emails.send({
       from,
       to,
-      reply_to: email,
+      replyTo: email,
       subject: `[Portfolio] ${subject}${design ? " · " + design.title : ""}${reference ? " · " + reference.name : ""} from ${name.replace(/[\r\n]+/g, " ")}`,
       html: `<p><strong>Name</strong><br />${safeName}</p>
 <p><strong>Email</strong><br />${safeEmail}</p>
