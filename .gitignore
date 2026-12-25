@@ -46,3 +46,5 @@ Thumbs.db
 /generated/
 /public/Mockups/*
 config.bat
+
+/public/sw.js

@@ -6,7 +6,7 @@
     "dev": "next dev",
     "predev": "npm run chat:knowledge",
     "build": "next build",
-    "prebuild": "npm run chat:knowledge",
+    "prebuild": "npm run chat:knowledge && node scripts/build-worker.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "pretypecheck": "npm run chat:knowledge",
@@ -31,7 +31,6 @@
     "sharp": "^0.35.5",
     "tailwind-merge": "^2.2.1",
     "tailwindcss": "^3.4.1",
-    "unpdf": "1.4.0",
     "zod": "^4.6.6"
   },
   "devDependencies": {
@@ -39,11 +38,17 @@
     "@types/node": "^20.11.19",
     "@types/react": "^18.2.57",
     "@types/react-dom": "^18.2.19",
+    "esbuild": "0.28.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.29",
     "playwright-core": "^1.66.0",
     "tsx": "^4.23.16",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "workbox-core": "7.4.1",
+    "workbox-expiration": "7.4.1",
+    "workbox-precaching": "7.4.1",
+    "workbox-routing": "7.4.1",
+    "workbox-strategies": "7.4.1"
   },
   "overrides": {
     "next": {

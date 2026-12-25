@@ -8,6 +8,7 @@ async function check(path) {
   return response
 }
 
+for (const path of ["/health", "/api/health", "/offline", "/sw.js"]) await check(path)
 const sitemap = await (await check("/sitemap.xml")).text()
 const publicPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
 const cases = publicPaths.filter(path => /^\/work\/[^/]+$/.test(path))
@@ -64,6 +65,6 @@ await Promise.all([...paths].map(async path => {
   const iconType = { svg: /^image\/svg\+xml/, ico: /^image\/(?:x-icon|vnd.microsoft.icon)/, png: /^image\/png/ }[path.split(".").pop()]
   if (iconType) assert.match(response.headers.get("content-type") ?? "", iconType, path)
 }))
-console.log(`${paths.size + 5} routes returned HTTP 200, including ${cases.length} case studies, ${designs.length} designs and ${certificatePaths.size} certificate PDFs.`)
+console.log(`${paths.size + 9} routes returned HTTP 200, including ${cases.length} case studies, ${designs.length} designs and ${certificatePaths.size} certificate PDFs.`)
 
 for (const path of ["/Izere_Shema_Leandre_CV.pdf","/cv.pdf"]) assert.equal((await fetch(new URL(path,base))).status,404)

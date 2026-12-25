@@ -1,3 +1,4 @@
+import { InstallApp } from "./install-app"
 import { SocialLinks } from "./social-links"
 import { site } from "@/data/site"
 import Link from "next/link"
@@ -12,7 +13,7 @@ export function SiteFooter() {
           {([["Work", "/work"], ["Design", "/design"], ["CV", "/cv"], ["Contact", "/#contact"], ["Certifications", "/certifications"]] as const)
             .map(([label, href]) => <Link key={href} href={href} prefetch={false} className="action-pill border border-line text-brand">{label}</Link>)}
         </nav>
-        <SocialLinks />
+        <SocialLinks /><InstallApp />
       </div>
     </div>
   </footer>
