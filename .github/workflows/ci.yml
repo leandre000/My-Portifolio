@@ -1,0 +1,48 @@
+name: Portfolio checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: node --require tsx/cjs scripts/contact-smoke.cjs
+      - run: node --require tsx/cjs scripts/cv-smoke.cjs
+      - name: Verify public routes and chatbot
+        run: |
+          npm start -- -H 127.0.0.1 -p 3000 &
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:3000/health
+          node scripts/smoke.mjs http://127.0.0.1:3000
+          node scripts/chat-smoke.mjs http://127.0.0.1:3000
+  secrets:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
