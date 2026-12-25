@@ -12,21 +12,19 @@ function DesignCard({ design, featured }: { design: Design; featured: boolean })
   return <article className={"design-bento-card soft-panel flex min-w-0 flex-col " + (featured ? "design-bento-hero" : "")}>
     {cover?.artwork && <div className="design-bento-stage p-2 sm:p-3">
       <div className="design-bento-motion" style={{ viewTransitionName: "design-" + design.slug }}>
-        <DesignArtwork shot={cover} sizes={featured
-          ? "(min-width: 1280px) 770px, (min-width: 1024px) 61vw, (min-width: 640px) 46vw, 90vw"
-          : "(min-width: 1280px) 380px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 90vw"} />
+        <DesignArtwork shot={cover} sizes="(min-width: 1280px) 700px, (min-width: 1024px) 60vw, (min-width: 640px) 46vw, 90vw" />
       </div>
     </div>}
     {cover?.src && !cover.artwork && <div className="design-bento-stage p-2 sm:p-3">
       <ProjectFrame shot={cover} title={design.title} framed={false} />
     </div>}
-    <div className="flex flex-1 flex-col items-start p-5 sm:p-6">
+    <div className="flex flex-col items-start p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-mute">
         <span>{design.platform}</span><span className="rounded-full border border-line px-2.5 py-1 text-brand">{design.category}</span>
       </div>
       <h2 className={(featured ? "text-3xl lg:text-5xl" : "text-2xl") + " mt-3 font-semibold tracking-tight"}>{design.title}</h2>
       <p className="mt-2 leading-relaxed text-mute">{design.description}</p>
-      <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         <a href={path} className="action-pill border border-line text-brand" aria-label={"View " + design.title}>View <ArrowUpRight size={15} aria-hidden /></a>
         {design.caseStudy && <Link href={"/work/" + design.caseStudy} prefetch={false} className="action-pill text-mute hover:text-brand">Read the case study</Link>}
       </div>

@@ -226,10 +226,9 @@ main :is(img, video) { max-width: 100%; }
   .design-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
-  .design-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: stretch; }
+  .design-bento { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .design-bento-card { grid-column: span 2; }
-  .design-bento-hero { grid-column: span 4; grid-row: span 2; }
-  .design-bento-hero .design-bento-stage { margin-block: auto; }
+  .design-bento-card:is(:first-child, :nth-child(4), :nth-child(5)) { grid-column: span 3; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -296,8 +295,7 @@ main :is(img, video) { max-width: 100%; }
   .portrait-image { transform: none; transition: none; }
 }
 
-.design-bento-stage { --limit: min(35svh, 260px); }
-.design-bento-hero .design-bento-stage { --limit: min(70svh, 520px); }
+.design-bento-stage { --limit: clamp(260px, 32vw, 420px); }
 .design-bento-motion .design-artwork {
   height: var(--limit);
   max-height: var(--natural-height);
