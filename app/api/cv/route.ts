@@ -63,7 +63,14 @@ export async function POST(request: Request) {
       if (decision.action === "decline") return reply("Request declined.")
       const id = randomUUID()
       await db("SET","cv:file:" + id,3,"EX",week)
-      await mail(email,"Your request was approved. This link allows three downloads over seven days.\n" + link("download",id))
+      const instructions = "Your request was approved. This link allows three downloads over seven days.\n" + link("download",id)
+      const owner = process.env.CONTACT_TO_EMAIL!
+      // The Resend sandbox only delivers to the account owner.
+      if (/@resend\.dev(?:>|$)/i.test(process.env.CONTACT_FROM_EMAIL!.trim()) && email.toLowerCase() !== owner.toLowerCase()) {
+        await mail(owner, "Forward the message below only to " + email + ". Automated delivery needs a verified sender domain.\n\n" + instructions)
+        return reply("Approved. Check your inbox and forward the private download instructions to the applicant.")
+      }
+      await mail(email, instructions)
       return reply("Approved. Download instructions sent.")
     }
     if (form.get("website")) return reply("Request received.")

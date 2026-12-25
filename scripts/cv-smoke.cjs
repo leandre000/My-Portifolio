@@ -61,6 +61,13 @@ async function test() {
   }
   assert.equal((await request(details)).status,429)
   assert.equal(reads,3)
+  process.env.CONTACT_FROM_EMAIL = "Portfolio <onboarding@resend.dev>"
+  store.clear()
+  await request(details)
+  const approve = emails.at(-1).text.match(/https:\/\/\S+/)[0]
+  assert.equal((await request({token:new URL(approve).searchParams.get("t")})).status,200)
+  assert.match(emails.at(-1).text,/Forward the message below only to visitor@example.test/)
+  assert.ok([emails.at(-1).to].flat().includes("owner@example.test"))
   console.log("Simulated CV lifecycle passed")
 }
 test().catch(error => {console.error(error.message); process.exitCode=1})

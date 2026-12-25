@@ -27,7 +27,7 @@ Add each production variable interactively with `vercel env add NAME production`
 - RESEND_API_KEY, CONTACT_FROM_EMAIL and CONTACT_TO_EMAIL handle mail.
 - ANTHROPIC_API_KEY is optional. Search works without it.
 
-Redeploy after configuration. Test the owner confirmation, declined and expired links and a fourth download with dedicated test addresses.
+When using the Resend sandbox, approved external requests send forwarding instructions to the owner. A verified sender enables direct delivery. Redeploy after configuration. Test the owner confirmation, declined and expired links and a fourth download with dedicated test addresses.
 Decision links require a POST. A failed email after consuming an approval requires a new request. Redact token query strings from logging.
 Keep the public production origin in NEXT_PUBLIC_SITE_URL. Preview forms require their own matching origin and isolated test credentials.
 
