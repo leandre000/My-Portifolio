@@ -3,12 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node init && next dev",
     "predev": "npm run chat:knowledge",
-    "build": "next build",
+    "build": "node init && next build",
     "postbuild": "node scripts/static-csp.mjs",
     "prebuild": "npm run chat:knowledge && node scripts/build-worker.mjs",
-    "start": "next start",
+    "start": "node init && next start",
     "typecheck": "tsc --noEmit",
     "pretypecheck": "npm run chat:knowledge",
     "chat:knowledge": "tsx scripts/build-chat-knowledge.ts && tsx scripts/static-home.ts",
@@ -16,7 +16,7 @@
     "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.22.0",
+    "@anthropic-ai/sdk": "1.24.0",
     "@icons-pack/react-simple-icons": "13.16.0",
     "@vercel/blob": "3.0.1",
     "autoprefixer": "10.7.1",
