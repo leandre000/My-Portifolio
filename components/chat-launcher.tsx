@@ -21,7 +21,7 @@ export function ChatLauncher() {
   const pathname = usePathname()
 
   useEffect(() => {
-    const contact = document.querySelector("#contact")?.parentElement
+    const contact = document.querySelector('form[action="/api/cv"]') ?? document.querySelector("#contact")?.parentElement
     if (!contact || !("IntersectionObserver" in window)) {
       setContactVisible(false)
       return
