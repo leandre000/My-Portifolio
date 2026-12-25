@@ -6,7 +6,7 @@
 /private/
 /generated/
 /public/Mockups/*
-!/public/Mockups/Health-Link.png
+/source-assets/
 .env*
 *.pem
 *.key

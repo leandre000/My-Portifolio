@@ -12,7 +12,7 @@ const alt: Record<keyof typeof mockups, string> = {
 }
 
 const healthLinkArtwork: Shot = {
-  src: "/Mockups/Health-Link.png",
+  src: "/mockup-media/healthlink-1440.webp",
   width: 2993,
   height: 1935,
   alt: "HealthLink design board with the mobile launch screen and the desktop healthcare portal",
