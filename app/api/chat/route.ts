@@ -1,3 +1,4 @@
+import { supportUrl } from "@/lib/support"
 import Anthropic from "@anthropic-ai/sdk"
 import { z } from "zod"
 import knowledge from "@/generated/portfolio-knowledge.json"
@@ -95,6 +96,7 @@ export async function POST(request: Request) {
       send({ type: "links", links: [{ title: "Request CV", path: "/cv" }] })
     })
   }
+  if (/buy.*coffee|support (your|his|shema.s) work/i.test(question)) return simpleReply(supportUrl() ? "The optional Support my work link is in the footer. It does not buy services." : "There is no support link configured.")
   const sources = sourcesFor(question)
   if (!sources.length && /^(more|tell me more|what about that|can you elaborate|and then)[?.!\s]*$/i.test(question)) {
     const previous = messages.slice(0, -1).findLast(message => message.role === "user")

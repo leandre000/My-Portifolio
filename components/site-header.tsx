@@ -2,6 +2,7 @@
 
 import { site } from "@/data/site"
 import { ArrowUp, Menu, Monitor, Moon, Sun, X } from "lucide-react"
+import { Support } from "./support"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
@@ -122,6 +123,7 @@ export function SiteHeader() {
         <div className="flex justify-between"><span className="self-center font-semibold">{site.name}</span><button type="button" autoFocus aria-label="Close menu" className="icon-pill border border-line" onClick={() => { menu.current?.close(); menuButton.current?.focus() }}><X size={20} aria-hidden /></button></div>
         <nav className="my-8 flex flex-col" aria-label="Mobile">
           {links.map(link => <Link href={link.href} key={link.id} prefetch={false} onClick={() => menu.current?.close()} className="flex min-h-14 items-center border-b border-line text-2xl" aria-current={active === link.id ? "page" : undefined}>{link.label}</Link>)}
+          <Support compact />
         </nav>
         <div className="mb-6 flex items-center gap-3">{picker} Colour theme</div><SocialLinks />
       </dialog>
